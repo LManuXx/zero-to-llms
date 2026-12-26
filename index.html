@@ -99,7 +99,7 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 <a href="#r1" data-c="r1">26. Frameworks de entrenamiento<span class="ok">✓</span></a>
 <a href="#r2" data-c="r2">27. Recetas abiertas que copiar<span class="ok">✓</span></a>
 <a href="#r3" data-c="r3">28. Post-entrenamiento con herramientas actuales<span class="ok">✓</span></a>
-<a href="#r4" data-c="r4">29. Líneas de investigación para el proyecto<span class="ok">✓</span></a>
+<a href="#r4" data-c="r4">29. Líneas de investigación abiertas<span class="ok">✓</span></a>
 <h4>Parte VI · Práctica</h4>
 <a href="#c18" data-c="c18">30. Laboratorio de infraestructura<span class="ok">✓</span></a>
 <a href="#c19" data-c="c19">31. Cómo se organizan los equipos<span class="ok">✓</span></a>
@@ -143,7 +143,7 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 <a href="#en-r1" data-c="r1">26. Training frameworks<span class="ok">✓</span></a>
 <a href="#en-r2" data-c="r2">27. Open recipes to copy<span class="ok">✓</span></a>
 <a href="#en-r3" data-c="r3">28. Post-training with today's tools<span class="ok">✓</span></a>
-<a href="#en-r4" data-c="r4">29. Research directions for the project<span class="ok">✓</span></a>
+<a href="#en-r4" data-c="r4">29. Open research directions<span class="ok">✓</span></a>
 <h4>Part VI · Practice</h4>
 <a href="#en-c18" data-c="c18">30. Infrastructure lab<span class="ok">✓</span></a>
 <a href="#en-c19" data-c="c19">31. How the teams are organized<span class="ok">✓</span></a>
@@ -166,14 +166,16 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 .portada h1{font-weight:300;font-size:clamp(44px,11vw,84px);line-height:1;margin:0 0 12px;letter-spacing:-.02em}
 .portada .sub{font-size:clamp(18px,4vw,22px);color:var(--mut);margin:0 0 18px}
 .flujo{width:100%;height:auto;display:block;margin:10px 0 18px}
+.flujo-caja{overflow-x:auto}
+@media(max-width:700px){.flujo{width:720px;max-width:none}}
 .meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mut);font-size:15px}
 .meta b{color:var(--ink);font-size:22px;display:block}
 </style>
 <div class="l-es" lang="es">
 <section id="portada" class="portada">
 <h1>De cero a LLMs</h1>
-<p class="sub">Cómo funcionan los modelos tipo ChatGPT y, sobre todo, cómo montar la infraestructura para entrenar uno con gráficas repartidas por cientos de casas. En sencillo y con dibujos.</p>
-<svg class="flujo" viewBox="0 0 800 300" role="img" aria-label="Esquema: texto, tokens, embeddings, bloques Transformer y probabilidades del siguiente token">
+<p class="sub">Cómo funcionan los modelos tipo ChatGPT, cómo se entrenan, con qué datos y sobre qué máquinas. En sencillo y con dibujos.</p>
+<div class="flujo-caja" tabindex="0"><svg class="flujo" viewBox="0 0 800 300" role="img" aria-label="Esquema: texto, tokens, embeddings, bloques Transformer y probabilidades del siguiente token">
 <defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#4f9fd6"/></linearGradient></defs>
 <g font-family="Hanken Grotesk,sans-serif" font-size="15" fill="#eaf3fb">
 <rect x="10" y="110" width="120" height="70" rx="10" fill="#0e2d4d" stroke="#1f456b"/>
@@ -200,20 +202,20 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 <text x="457" y="265" text-anchor="middle" fill="#a9c3dc" font-size="13">Transformer</text>
 <path d="M567 155h24" stroke="#8fd3ff" stroke-width="2"/>
 <g font-size="14">
-<rect x="600" y="95" width="150" height="22" rx="4" fill="#8fd3ff"/><text x="606" y="111" fill="#0a2540" font-weight="700">␣silla 41%</text>
+<rect x="600" y="95" width="150" height="22" rx="4" fill="#8fd3ff"/><text x="606" y="111" fill="#0a2540" font-weight="700">␣silla 42%</text>
 <rect x="600" y="125" width="96" height="22" rx="4" fill="#8fd3ff" opacity=".75"/><text x="606" y="141" fill="#0a2540">␣cama 26%</text>
 <rect x="600" y="155" width="60" height="22" rx="4" fill="#8fd3ff" opacity=".55"/><text x="666" y="171">␣mesa 15%</text>
 <rect x="600" y="185" width="30" height="22" rx="4" fill="#8fd3ff" opacity=".35"/><text x="636" y="201">␣alfombra 7%</text>
 </g>
 <text x="680" y="240" text-anchor="middle" fill="#a9c3dc" font-size="13">siguiente token</text>
 </g>
-</svg>
+</svg></div>
 <div class="meta"><div><b>34</b>capítulos</div><div><b>6</b>partes</div><div><b>13</b>capítulos de infraestructura</div><div><b>168</b>términos en el glosario</div></div>
 </section>
 <section class="cap" id="c0" data-t="0. Cómo usar este libro">
 <p class="kicker">Empezar</p>
 <h2>Cómo usar este libro</h2>
-<div class="corto"><b>En pocas palabras</b>Un libro para cualquiera que quiera ayudar a entrenar un modelo de lenguaje abierto con gráficas repartidas por muchas casas. Primero lo justo de inteligencia artificial; después, a fondo, cómo se monta todo; y al final, las herramientas que se usan hoy en datos, evaluación e investigación.</div>
+<div class="corto"><b>En pocas palabras</b>Un libro para cualquiera que quiera entender los modelos de lenguaje, desde cero. Primero, las bases; después, la infraestructura, con un ejemplo que recorre varios capítulos: entrenar un modelo entre muchas casas; y al final, datos, evaluación e investigación. Es un ejemplo para aprender, no el único camino.</div>
 <p>No necesitas saber nada de inteligencia artificial. Ayuda saber usar un ordenador con soltura y algo de programación, pero se explica todo desde cero.</p>
 <h3>Qué leer y cómo</h3>
 <figure>
@@ -225,9 +227,9 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 <rect x="190" y="134" width="150" height="24" rx="5" class="pk" opacity=".8"/>
 <rect x="190" y="172" width="150" height="24" rx="5" class="pk" opacity=".8"/>
 <rect x="190" y="210" width="170" height="24" rx="5" class="pk" opacity=".65"/>
-<g class="s b" style="fill:var(--bg)"><text x="196" y="37">base</text><text x="196" y="75">base</text><text x="196" y="113">a fondo</text><text x="196" y="151">según tu equipo</text><text x="196" y="189">según tu equipo</text><text x="196" y="227">haciendo</text></g>
+<g class="s b" style="fill:var(--bg)"><text x="196" y="37">base</text><text x="196" y="75">base</text><text x="196" y="113">a fondo</text><text x="196" y="151">según tu interés</text><text x="196" y="189">según tu interés</text><text x="196" y="227">haciendo</text></g>
 </svg>
-<figcaption>Longitud de la barra = tiempo recomendado. Las partes IV y V se leen según en qué equipo quieras ayudar.</figcaption>
+<figcaption>Longitud de la barra = tiempo orientativo. Después de las bases, lee lo que te interese y en el orden que prefieras.</figcaption>
 </figure>
 <ul>
 <li><b>Parte I · Lo mínimo de machine learning (cap. 1–4):</b> qué es entrenar, qué es un gradiente y por qué entrenar gasta tanta memoria. Léela con calma.</li>
@@ -235,12 +237,12 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 <li><b>Parte III · Infraestructura (cap. 10–22):</b> la GPU, el ordenador de cada voluntario, contenedores, red, entrenamiento por internet, cola de tareas, datos, checkpoints, monitorización, seguridad e inferencia.</li>
 <li><b>Parte IV · Datos y evaluación (cap. 23–25):</b> de dónde sacar datos en español, las herramientas para limpiarlos y cómo medir si el modelo mejora.</li>
 <li><b>Parte V · Investigación y entrenamiento (cap. 26–29):</b> los frameworks que se usan hoy, las recetas abiertas que se pueden copiar, el post-entrenamiento y las líneas de investigación más prometedoras.</li>
-<li><b>Parte VI · Práctica (cap. 30–33):</b> laboratorios, cómo se organizan los equipos, un glosario y lecturas.</li>
+<li><b>Parte VI · Práctica (cap. 30–33):</b> laboratorios, cómo se puede organizar un proyecto, un glosario y lecturas.</li>
 </ul>
 <h3>Los recuadros</h3>
 <div class="ej"><b>Ejemplo.</b> Una situación de la vida real que explica la idea.</div>
 <div class="nota"><b>Importante.</b> Lo que no deberías olvidar.</div>
-<p>El código de los primeros capítulos es opcional. El de los laboratorios, no: es donde se aprende de verdad. El libro está en español y en inglés: el botón de arriba cambia de idioma.</p>
+<p>Todo el código es opcional, aunque probar los laboratorios ayuda mucho a fijar las ideas. El libro está en español y en inglés: el botón de arriba cambia de idioma.</p>
 <div class="pie"><button class="lei" data-c="c0">Marcar como leído</button><a href="#c1">Siguiente: Qué es que una máquina aprenda →</a></div>
 </section>
 
@@ -370,7 +372,7 @@ section.cap{padding-top:48px;border-top:1px solid var(--line);margin-top:48px}
 <p>Se llama <b>entropía cruzada</b> (cross-entropy). Castiga mucho estar muy seguro de la respuesta equivocada. Es literalmente lo único que intenta bajar un LLM durante su entrenamiento principal.</p>
 <p>Si quieres verlo en código:</p>
 <pre><code>import torch, torch.nn.functional as F
-logits = torch.tensor([2.0, 1.5, 1.0, 0.2])   # silla, cama, mesa, alfombra
+logits = torch.tensor([2.0, 1.5, 1.0, 0.2, 0.56])   # silla, cama, mesa, alfombra y «el resto»
 print(F.softmax(logits, dim=0))              # porcentajes
 correcta = torch.tensor([0])                 # la respuesta era "silla"
 print(F.cross_entropy(logits[None], correcta))  # la pérdida</code></pre>
@@ -542,7 +544,7 @@ for paso in range(2000):
 <li>Repites miles de veces. Salen piezas como «ción», «mente», «constitu»…</li>
 </ol>
 <p>El conjunto de todas las piezas es el <b>vocabulario</b>. Suele tener entre 32.000 y 256.000.</p>
-<div class="nota"><b>Importante para el proyecto.</b> Si el tokenizador se hizo con texto en inglés, parte el español en más trozos. Eso tiene dos costes: con el mismo cómputo el modelo lee menos texto real, y la memoria de la conversación se llena antes. Hacer un tokenizador propio para el español es de las mejoras más baratas que hay.</div>
+<div class="nota"><b>Importante.</b> Si el tokenizador se hizo con texto en inglés, parte el español en más trozos. Eso tiene dos costes: con el mismo cómputo el modelo lee menos texto real, y la memoria de la conversación se llena antes. Si entrenas desde cero para el español, un tokenizador propio puede ser una mejora barata.</div>
 <h3>De pieza a lista de números</h3>
 <p>Cada token del vocabulario tiene asignada una lista de números: su <b>embedding</b>. Es como unas coordenadas en un mapa. Al principio son al azar. Con el entrenamiento, los tokens que se usan en contextos parecidos acaban cerca.</p>
 <figure>
@@ -807,7 +809,7 @@ class Atencion(nn.Module):
 <p>El modelo lee billones de tokens intentando adivinar el siguiente. Es la fase cara: se lleva casi todo el cómputo. Y es la única en que todas las gráficas tienen que ponerse de acuerdo cada cierto tiempo, porque todas entrenan <i>el mismo</i> modelo.</p>
 <p>La cuenta que hay que saberse de memoria:</p>
 <div class="f">operaciones ≈ 6 × parámetros × tokens</div>
-<p>Los modelos pequeños actuales leen muchísimo: SmolLM3 (3.000 millones de parámetros) leyó 11 billones de tokens; LFM2.5-350M, 28 billones. Nosotros, con gráficas de casa, podremos leer bastante menos. Por eso la calidad de los datos importa tanto.</p>
+<p>Los modelos pequeños actuales leen muchísimo: SmolLM3 (3.000 millones de parámetros) leyó 11 billones de tokens; LFM2.5-350M, 28 billones. Con gráficas de casa se puede leer bastante menos. Por eso la calidad de los datos importa tanto.</p>
 <p>Se hace por etapas: primero mucho texto general, luego una fase con los mejores datos (código, matemáticas, textos muy buenos) y al final textos largos para ampliar la memoria del modelo.</p>
 <h3>3. Post-entrenar</h3>
 <p>Convierte el modelo, que solo sabe continuar textos, en un asistente. Tiene tres partes típicas:</p>
@@ -864,7 +866,7 @@ class Atencion(nn.Module):
 <tr><td>Registro de imágenes</td><td>Distribuye el software firmado que ejecutan los nodos</td><td>No se pueden unir nodos nuevos</td><td>13, 21</td></tr>
 <tr><td>Monitorización</td><td>Métricas de cada nodo y del entrenamiento</td><td>Vas a ciegas, pero todo sigue funcionando</td><td>20</td></tr>
 </tbody></table></div>
-<h3>Cinco principios que lo guían todo</h3>
+<h3>Cinco ideas útiles para este tipo de sistema</h3>
 <ol>
 <li><b>Todo falla.</b> Con 500 ordenadores en casas, cada hora se apagará alguno. El sistema tiene que tratarlo como algo normal, no como un error.</li>
 <li><b>Los nodos llaman; el centro no llama.</b> Los routers de casa no dejan entrar conexiones. Todo lo inicia el nodo.</li>
@@ -1037,7 +1039,7 @@ sudo nvidia-smi -pl 250</code></pre>
 <rect x="10" y="10" width="380" height="150" rx="12" class="sk" opacity=".15"/>
 <text x="20" y="30" class="s b sk">dentro del contenedor (igual para todos)</text>
 <g text-anchor="middle">
-<rect x="30" y="40" width="340" height="30" rx="6" class="pk"/><text x="200" y="61" class="t b" style="fill:var(--bg)">nuestro código: cliente del nodo</text>
+<rect x="30" y="40" width="340" height="30" rx="6" class="pk"/><text x="200" y="61" class="t b" style="fill:var(--bg)">código propio: cliente del nodo</text>
 <rect x="30" y="76" width="340" height="30" rx="6" class="sk"/><text x="200" y="97" class="t b" style="fill:var(--bg)">PyTorch y librerías</text>
 <rect x="30" y="112" width="340" height="30" rx="6" class="sk" opacity=".7"/><text x="200" y="133" class="t b" style="fill:var(--bg)">CUDA (parte de usuario)</text>
 </g>
@@ -1047,21 +1049,23 @@ sudo nvidia-smi -pl 250</code></pre>
 <rect x="30" y="228" width="340" height="30" rx="6" class="bx"/><text x="200" y="249" class="t b">Linux (o Windows + WSL2) y la gráfica</text>
 </g>
 </svg>
-<figcaption>Lo de arriba lo controlamos nosotros. Lo de abajo depende de cada voluntario, y debe ser lo mínimo posible.</figcaption>
+<figcaption>Lo de arriba lo controla quien organiza el proyecto. Lo de abajo depende de cada voluntario, y debe ser lo mínimo posible.</figcaption>
 </figure>
 <ul>
 <li><b>Driver NVIDIA:</b> el módulo del kernel que habla con la gráfica. Va en el sistema del voluntario. Cada versión de CUDA exige un driver mínimo: un driver demasiado viejo es el error más típico.</li>
 <li><b>NVIDIA Container Toolkit:</b> permite que un contenedor Docker use la gráfica (<code>docker run --gpus all …</code>).</li>
-<li><b>CUDA, PyTorch y nuestro código:</b> dentro del contenedor, con versiones fijas.</li>
+<li><b>CUDA, PyTorch y el código propio:</b> dentro del contenedor, con versiones fijas.</li>
 </ul>
 <h3>Un contenedor de ejemplo</h3>
-<pre><code># Dockerfile (versiones de ejemplo: fijad siempre versiones exactas)
-FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+<pre><code># Dockerfile (versiones de ejemplo: fija siempre versiones exactas)
+FROM nvidia/cuda:12.8.1-runtime-ubuntu22.04
 RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip \
     &amp;&amp; rm -rf /var/lib/apt/lists/*
-RUN pip3 install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+RUN pip3 install --no-cache-dir torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
 COPY nodo/ /opt/nodo/
-USER 1000                      # nunca como root
+# carpeta de caché del usuario 1000, y nunca ejecutar como root
+RUN mkdir -p /cache &amp;&amp; chown 1000:1000 /cache
+USER 1000
 ENTRYPOINT ["python3", "/opt/nodo/main.py"]</code></pre>
 <pre><code># ejecutarlo con la gráfica, sin red de entrada y con límites
 docker run --gpus all --restart unless-stopped \
@@ -1069,6 +1073,7 @@ docker run --gpus all --restart unless-stopped \
   -v nodo-cache:/cache \
   registro.ejemplo/nodo@sha256:&lt;resumen-de-la-imagen&gt;</code></pre>
 <p>Fíjate en el final: se usa la imagen por su <b>resumen (digest)</b>, no por una etiqueta como <code>latest</code>. Así es imposible que dos nodos ejecuten versiones distintas sin saberlo.</p>
+<p>Las versiones importan: las gráficas RTX 50 necesitan PyTorch 2.7 o posterior con CUDA 12.8 o posterior. Con versiones más antiguas, PyTorch no puede usarlas.</p>
 <h3>Windows y WSL2</h3>
 <p>Mucha gente con buenas gráficas usa Windows. WSL2 permite ejecutar Linux dentro de Windows con acceso a la gráfica. El driver se instala en Windows, no dentro de WSL. Funciona, pero hay que probarlo bien: el rendimiento y la red se comportan algo distinto que en Linux nativo.</p>
 <h3>Reproducibilidad</h3>
@@ -1079,7 +1084,7 @@ docker run --gpus all --restart unless-stopped \
 </ul>
 <h3>Actualizar sin romper nada</h3>
 <p>Los nodos tienen que poder actualizarse solos. Lo normal: el coordinador anuncia qué imagen toca; el nodo la descarga, comprueba su firma y se reinicia con ella al acabar su tarea actual. Durante un entrenamiento largo, la imagen del código que entrena no se cambia salvo que sea imprescindible.</p>
-<details><summary>Repaso: ¿qué va dentro del contenedor y qué fuera?</summary><p>Dentro: CUDA de usuario, PyTorch y nuestro código. Fuera: el driver NVIDIA y el kit que deja al contenedor usar la gráfica.</p></details>
+<details><summary>Repaso: ¿qué va dentro del contenedor y qué fuera?</summary><p>Dentro: CUDA de usuario, PyTorch y el código propio. Fuera: el driver NVIDIA y el kit que deja al contenedor usar la gráfica.</p></details>
 <details><summary>Repaso: ¿por qué usar el digest de la imagen y no una etiqueta?</summary><p>Porque el digest identifica exactamente una versión. Una etiqueta puede apuntar a cosas distintas con el tiempo.</p></details>
 <div class="pie"><button class="lei" data-c="i3">Marcar como leído</button><a href="#c15">Siguiente: Entrenar en un clúster →</a></div>
 </section>
@@ -1348,7 +1353,7 @@ while True:
         requests.post(f"{COORD}/tareas/{tarea['id']}/fallo",
                       json={"error": str(e)[:500]}, timeout=30)</code></pre>
 <h3>No hace falta empezar de cero</h3>
-<p><b>BOINC</b>, el sistema detrás de muchos proyectos científicos con voluntarios, resuelve justo este problema desde hace dos décadas. También hay colas de tareas genéricas (Celery, Redis, colas en PostgreSQL). Merece la pena estudiarlos antes de escribir la nuestra, aunque al final se haga algo a medida.</p>
+<p><b>BOINC</b>, el sistema detrás de muchos proyectos científicos con voluntarios, resuelve justo este problema desde hace dos décadas. También hay colas de tareas genéricas (Celery, Redis, colas en PostgreSQL). Pueden bastar tal cual o servir de inspiración para hacer algo a medida.</p>
 <details><summary>Repaso: ¿qué pasa si un nodo se apaga a mitad de una tarea?</summary><p>Deja de mandar latidos, el préstamo caduca y la tarea vuelve a la cola para otro nodo.</p></details>
 <details><summary>Repaso: ¿por qué conviene que las tareas sean idempotentes?</summary><p>Porque así hacer la misma tarea dos veces (por un reintento o un error) no estropea nada.</p></details>
 <div class="pie"><button class="lei" data-c="i5">Marcar como leído</button><a href="#i6">Siguiente: Datos a escala →</a></div>
@@ -1506,7 +1511,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li>La pérdida sube de golpe o aparece «NaN» (no es un número): algo ha explotado.</li>
 <li>Los cambios que manda un nodo son mucho más grandes que los del resto: nodo averiado o tramposo.</li>
 <li>Una ronda de sincronización tarda el triple de lo normal.</li>
-<li>Caen más del 20% de los nodos en poco tiempo: probablemente un fallo nuestro (una actualización mala, el coordinador), no de ellos.</li>
+<li>Caen más del 20% de los nodos en poco tiempo: probablemente un fallo central (una actualización mala, el coordinador), no de ellos.</li>
 <li>Una gráfica pasa de 85 °C o baja el ritmo por calor: avisar al voluntario.</li>
 </ul>
 <h3>Un panel para los voluntarios</h3>
@@ -1523,7 +1528,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <svg viewBox="0 0 400 200" role="img" aria-label="Seguridad en dos direcciones entre el proyecto y los voluntarios">
 <rect x="10" y="60" width="120" height="80" rx="12" class="pk"/><text x="70" y="96" text-anchor="middle" class="t b" style="fill:var(--bg)">proyecto</text><text x="70" y="116" text-anchor="middle" class="s b" style="fill:var(--bg)">modelo y datos</text>
 <rect x="270" y="60" width="120" height="80" rx="12" class="sk"/><text x="330" y="96" text-anchor="middle" class="t b" style="fill:var(--bg)">voluntarios</text><text x="330" y="116" text-anchor="middle" class="s b" style="fill:var(--bg)">sus ordenadores</text>
-<path d="M134 80H266" class="ls" stroke-width="2.5" marker-end="url(#a)"/><text x="200" y="40" text-anchor="middle" class="s">nuestro software en su casa:</text><text x="200" y="56" text-anchor="middle" class="s">no puede hacer daño</text>
+<path d="M134 80H266" class="ls" stroke-width="2.5" marker-end="url(#a)"/><text x="200" y="40" text-anchor="middle" class="s">el software en su casa:</text><text x="200" y="56" text-anchor="middle" class="s">no puede hacer daño</text>
 <path d="M266 120H134" class="lp" stroke-width="2.5" marker-end="url(#ap)"/><text x="200" y="152" text-anchor="middle" class="s">sus resultados en el modelo:</text><text x="200" y="168" text-anchor="middle" class="s">no pueden estropearlo</text>
 </svg>
 <figcaption>Dos problemas distintos, con soluciones distintas.</figcaption>
@@ -1559,7 +1564,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <ul>
 <li><b>Ninguna clave en los nodos:</b> para subir resultados se usan enlaces firmados de un solo uso y con caducidad, no credenciales del almacén.</li>
 <li><b>Mínimos datos personales:</b> si el proyecto guarda correos, IPs o nombres de usuarios europeos, aplica el RGPD. Lo más sencillo es guardar lo mínimo y explicarlo claramente.</li>
-<li><b>Licencias:</b> datos y modelos profesores con licencias que permitan lo que hacemos, y apuntadas en el manifiesto.</li>
+<li><b>Licencias:</b> datos y modelos profesores con licencias que permitan el uso previsto, y apuntadas en el manifiesto.</li>
 </ul>
 <details><summary>Repaso: ¿por qué la mediana protege mejor que la media?</summary><p>Porque un solo valor extremo apenas la mueve, mientras que la media se va hacia él.</p></details>
 <details><summary>Repaso: ¿cómo sube un nodo resultados sin tener claves del almacén?</summary><p>Con enlaces firmados de un solo uso y caducidad que le da el coordinador.</p></details>
@@ -1587,7 +1592,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <figcaption>Un modelo de 1.000 millones de perillas. El de 4 bits cabe en casi cualquier móvil.</figcaption>
 </figure>
 <ul>
-<li><b>GGUF</b> es el formato de llama.cpp. Sus versiones tipo Q4_K_M usan unos 4,5 bits por perilla y apenas pierden calidad.</li>
+<li><b>GGUF</b> es el formato de llama.cpp. Sus versiones tipo Q4_K_M usan casi 5 bits por perilla y apenas pierden calidad.</li>
 <li>Si se entrena sabiendo que luego se va a comprimir, se pierde todavía menos.</li>
 <li>Hay modelos con perillas que solo valen −1, 0 o 1. Las multiplicaciones se convierten en sumas y restas.</li>
 </ul>
@@ -1611,8 +1616,8 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <figcaption>Decodificación especulativa. El resultado es idéntico al del modelo grande, solo que más rápido.</figcaption>
 </figure>
 <p>Un modelo pequeño y rápido adivina varias palabras. El grande las revisa todas a la vez, que le cuesta casi lo mismo que escribir una. Se queda con las que coinciden. Si el pequeño acierta a menudo, todo va 2 o 3 veces más rápido.</p>
-<h3>Por qué importa para el proyecto</h3>
-<p>Un modelo pequeño pensado para hardware normal (portátiles, gráficas de gama media, móviles, placas ARM) lo puede usar cualquiera, gratis y sin internet. Liquid AI diseñó sus modelos midiendo la velocidad directamente en esos aparatos. Nosotros podríamos hacer lo mismo con el hardware que tiene la gente de la comunidad.</p>
+<h3>Por qué importan los modelos pequeños</h3>
+<p>Un modelo pequeño pensado para hardware normal (portátiles, gráficas de gama media, móviles, placas ARM) lo puede usar cualquiera, gratis y sin internet. Liquid AI diseñó sus modelos midiendo la velocidad directamente en esos aparatos. Es una forma de diseñar; otra es partir de un modelo grande y comprimirlo.</p>
 <details><summary>Repaso: ¿por qué escribir la respuesta depende de la velocidad de la memoria?</summary><p>Porque por cada palabra hay que leer el modelo entero, y apenas se calcula nada con cada dato leído.</p></details>
 <details><summary>Repaso: un modelo de 1.000 millones en 4 bits, ¿cuánto ocupa?</summary><p>Algo más de medio GB.</p></details>
 <div class="pie"><button class="lei" data-c="c17">Marcar como leído</button><a href="#d1">Siguiente: Datos en español: de dónde salen →</a></div>
@@ -1626,7 +1631,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <thead><tr><th>Conjunto</th><th>Qué es</th><th>Por qué interesa</th></tr></thead>
 <tbody>
 <tr><td><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">FineWeb2</a> (Hugging Face)</td><td>Texto web de casi 100 copias de Common Crawl en más de 1.000 idiomas: unos 20 TB y 5.000 millones de documentos</td><td>La base más grande y documentada. El español es el subconjunto <code>spa_Latn</code></td></tr>
-<tr><td><a href="https://huggingface.co/datasets/epfml/FineWeb2-HQ">FineWeb2-HQ</a> (EPFL)</td><td>El 10% mejor de FineWeb2 en 20 idiomas, elegido por un clasificador. El español ocupa unos 515 GB</td><td>Rinde como FineWeb2 leyendo muchos menos tokens. Ideal si tenemos poco cómputo</td></tr>
+<tr><td><a href="https://huggingface.co/datasets/epfml/FineWeb2-HQ">FineWeb2-HQ</a> (EPFL)</td><td>El 10% mejor de FineWeb2 en 20 idiomas, elegido por un clasificador. El español ocupa unos 515 GB</td><td>Rinde como FineWeb2 leyendo muchos menos tokens. Interesante si hay poco cómputo</td></tr>
 <tr><td>Corpus de Salamandra / ALIA (BSC)</td><td>Los datos que usó el Barcelona Supercomputing Center para sus modelos en lenguas de España y Europa</td><td>Mucho cuidado en español y lenguas cooficiales</td></tr>
 <tr><td>Wikipedia en español</td><td>Enciclopedia</td><td>Pequeña, pero de mucha calidad y muy variada</td></tr>
 </tbody></table></div>
@@ -1649,15 +1654,15 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 </svg>
 <figcaption>Un punto de partida razonable. En las últimas fases suele subir la proporción de código, matemáticas y datos de mucha calidad.</figcaption>
 </figure>
-<div class="nota"><b>Importante.</b> Apunta la licencia de cada fuente en el manifiesto. FineWeb2 y FineWeb2-HQ usan ODC-By, pero no todas las fuentes permiten lo mismo, y eso decide qué podemos publicar al final.</div>
-<h3>Lo que falta en español (y podríamos aportar)</h3>
+<div class="nota"><b>Importante.</b> Apunta la licencia de cada fuente en el manifiesto. FineWeb2 y FineWeb2-HQ usan ODC-By, pero no todas las fuentes permiten lo mismo, y eso decide qué se puede publicar al final.</div>
+<h3>Lo que falta en español</h3>
 <ul>
 <li>Un clasificador de calidad «educativa» pensado para el español, al estilo de FineWeb-Edu.</li>
 <li>Más matemáticas, código comentado y razonamiento en español.</li>
 <li>Variedad real: textos de México, Argentina, Colombia, Chile, el Caribe… y no solo de España.</li>
 <li>Conversaciones de calidad escritas o revisadas por hablantes nativos.</li>
 </ul>
-<details><summary>Repaso: ¿qué ventaja tiene FineWeb2-HQ si tenemos poco cómputo?</summary><p>Que ofrece el 10% mejor de FineWeb2: con muchos menos tokens se llega a un resultado parecido.</p></details>
+<details><summary>Repaso: ¿qué ventaja tiene FineWeb2-HQ si hay poco cómputo?</summary><p>Que ofrece el 10% mejor de FineWeb2: con muchos menos tokens se llega a un resultado parecido.</p></details>
 <details><summary>Repaso: ¿por qué meter inglés y código en un modelo para hablar español?</summary><p>Porque hay mucho contenido técnico de calidad en inglés y el código mejora el razonamiento.</p></details>
 <div class="pie"><button class="lei" data-c="d1">Marcar como leído</button><a href="#d2">Siguiente: Herramientas para preparar datos →</a></div>
 </section>
@@ -1665,7 +1670,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <section class="cap" id="d2" data-t="24. Herramientas para preparar datos">
 <p class="kicker">Parte IV · Datos y evaluación</p>
 <h2>Herramientas para preparar datos</h2>
-<div class="corto"><b>En pocas palabras</b>Casi todo el embudo de limpieza ya está programado en herramientas abiertas. Nuestro trabajo es adaptarlas al español y repartirlas por la cola de tareas.</div>
+<div class="corto"><b>En pocas palabras</b>Casi todo el embudo de limpieza ya está programado en herramientas abiertas. Se pueden usar en un solo ordenador, en un clúster o repartidas en una cola de tareas.</div>
 <h3>Las herramientas grandes</h3>
 <div class="tw"><table class="stack">
 <thead><tr><th>Herramienta</th><th>De quién</th><th>Para qué</th></tr></thead>
@@ -1681,7 +1686,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>trafilatura:</b> saca el texto principal de una página HTML.</li>
 <li><b>Detectores de idioma:</b> fastText y GlotLID. Distinguen el español de idiomas cercanos como el gallego o el catalán, algo que importa mucho aquí.</li>
 <li><b>datasketch:</b> MinHash en Python, para entender y prototipar la deduplicación.</li>
-<li><b>tokenizers</b> (Hugging Face) y <b>SentencePiece:</b> para entrenar nuestro propio tokenizador.</li>
+<li><b>tokenizers</b> (Hugging Face) y <b>SentencePiece:</b> para entrenar un tokenizador propio.</li>
 <li><b>datasets</b> (Hugging Face): leer conjuntos enormes por partes (streaming), sin descargarlos enteros.</li>
 <li><b>distilabel:</b> pipelines de datos sintéticos con modelos (reescribir, generar, puntuar).</li>
 <li><b>Argilla:</b> anotación por personas. Ideal para que la comunidad revise muestras, puntúe calidad o escriba ejemplos.</li>
@@ -1702,18 +1707,18 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 </svg>
 <figcaption>Solo la deduplicación necesita ver datos de varios fragmentos a la vez; todo lo demás es trabajo independiente.</figcaption>
 </figure>
-<p>La idea es no reinventar: tomar los pasos de datatrove o del pipeline de FineWeb2, envolver cada paso para que procese un fragmento, y meter esos trabajos en nuestra cola. Los nodos sin gráfica o con gráficas pequeñas hacen casi todo.</p>
+<p>Una opción es no reinventar: tomar los pasos de datatrove o del pipeline de FineWeb2, envolver cada paso para que procese un fragmento, y meter esos trabajos en una cola. Los nodos sin gráfica o con gráficas pequeñas hacen casi todo.</p>
 <h3>Proteger los exámenes</h3>
-<p>Antes de entrenar, hay que buscar en los datos cualquier trozo de los exámenes que usaremos (capítulo 25) y quitarlo. Herramientas como decon (Ai2) o los módulos de descontaminación de NeMo Curator lo automatizan.</p>
+<p>Antes de entrenar, hay que buscar en los datos cualquier trozo de los exámenes que se vayan a usar (capítulo 25) y quitarlo. Herramientas como decon (Ai2) o los módulos de descontaminación de NeMo Curator lo automatizan.</p>
 <details><summary>Repaso: ¿qué herramienta usarías para copiar el pipeline de FineWeb2 tal cual?</summary><p>El repositorio fineweb-2 de Hugging Face, basado en datatrove.</p></details>
-<details><summary>Repaso: ¿para qué sirve Argilla en este proyecto?</summary><p>Para que personas de la comunidad revisen, puntúen o escriban ejemplos de datos.</p></details>
+<details><summary>Repaso: ¿para qué sirve Argilla?</summary><p>Para que personas de la comunidad revisen, puntúen o escriban ejemplos de datos.</p></details>
 <div class="pie"><button class="lei" data-c="d2">Marcar como leído</button><a href="#d3">Siguiente: Evaluar en la práctica →</a></div>
 </section>
 
 <section class="cap" id="d3" data-t="25. Evaluar en la práctica">
 <p class="kicker">Parte IV · Datos y evaluación</p>
 <h2>Evaluar en la práctica</h2>
-<div class="corto"><b>En pocas palabras</b>Para saber si vamos bien hay que pasar exámenes a cada checkpoint, con herramientas estándar y con exámenes en español. Ya existen tablas de clasificación en español; hay que elegir bien qué medir en cada fase.</div>
+<div class="corto"><b>En pocas palabras</b>Para saber si un entrenamiento va bien se pasan exámenes a cada checkpoint, con herramientas estándar y con exámenes en español. Ya existen tablas de clasificación en español; hay que elegir bien qué medir en cada fase.</div>
 <h3>Para qué sirve evaluar</h3>
 <ul>
 <li><b>Exámenes del modelo:</b> qué sabe y qué sabe hacer. Pruebas tipo test, problemas de matemáticas, código, seguir instrucciones.</li>
@@ -1757,17 +1762,17 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>Varios formatos de pregunta:</b> los resultados cambian según cómo se pregunte. Probar varias formulaciones da medidas más fiables.</li>
 <li><b>Mismas condiciones siempre:</b> misma versión de la herramienta, mismo número de ejemplos en el enunciado, misma semilla.</li>
 </ul>
-<h3>Nuestro propio examen</h3>
-<p>Una gran aportación del proyecto sería un examen escrito por hablantes de muchos países: preguntas de cultura, expresiones locales, comprensión, redacción. Con Argilla la comunidad puede escribir y revisar preguntas. Lo importante: guardar una parte en secreto para que nunca acabe en datos de entrenamiento.</p>
+<h3>Crear un examen propio</h3>
+<p>Algo que se echa en falta es un examen escrito por hablantes de muchos países: preguntas de cultura, expresiones locales, comprensión, redacción. Con Argilla la comunidad puede escribir y revisar preguntas. Lo importante: guardar una parte en secreto para que nunca acabe en datos de entrenamiento.</p>
 <details><summary>Repaso: ¿qué es La Leaderboard?</summary><p>Una tabla de clasificación abierta para modelos en las variedades del español y lenguas de España y Latinoamérica, impulsada por la comunidad.</p></details>
-<details><summary>Repaso: ¿por qué guardar en secreto parte de nuestro examen?</summary><p>Para que no se filtre a datos de entrenamiento y la nota siga siendo fiable.</p></details>
+<details><summary>Repaso: ¿por qué guardar en secreto parte de un examen propio?</summary><p>Para que no se filtre a datos de entrenamiento y la nota siga siendo fiable.</p></details>
 <div class="pie"><button class="lei" data-c="d3">Marcar como leído</button><a href="#r1">Siguiente: Frameworks de entrenamiento →</a></div>
 </section>
 
 <section class="cap" id="r1" data-t="26. Frameworks de entrenamiento">
 <p class="kicker">Parte V · Investigación y entrenamiento</p>
 <h2>Frameworks de entrenamiento</h2>
-<div class="corto"><b>En pocas palabras</b>Hay una escalera de herramientas: desde repositorios de pocos cientos de líneas para aprender, hasta plataformas para miles de gráficas. Lo sensato es aprender con las pequeñas y construir sobre una mediana.</div>
+<div class="corto"><b>En pocas palabras</b>Hay una escalera de herramientas: desde repositorios de pocos cientos de líneas para aprender, hasta plataformas para miles de gráficas. Cada una sirve para algo distinto, según lo que quieras hacer.</div>
 <figure>
 <svg viewBox="0 0 400 230" role="img" aria-label="Escalera de frameworks de entrenamiento de más sencillo a más complejo">
 <g>
@@ -1787,19 +1792,19 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <figcaption>Cuanto más a la derecha, más escala y más cosas que entender.</figcaption>
 </figure>
 <div class="tw"><table class="stack">
-<thead><tr><th>Repositorio</th><th>Qué es</th><th>Para nosotros</th></tr></thead>
+<thead><tr><th>Repositorio</th><th>Qué es</th><th>Cuándo encaja</th></tr></thead>
 <tbody>
 <tr><td><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></td><td>Un GPT en unos cientos de líneas. Solo preentrenamiento</td><td>Para entender cada pieza</td></tr>
 <tr><td><a href="https://github.com/karpathy/nanochat">nanochat</a></td><td>Todo el ciclo en unas 8.000 líneas: tokenizador, preentrenamiento, ajuste, RL opcional e interfaz de chat. Publicado por Karpathy en octubre de 2025</td><td>El mejor punto de partida para aprender y para tener una referencia con la que comparar. Alguien lo ha entrenado en una sola RTX 5070 Ti en unos 13 días</td></tr>
 <tr><td><a href="https://github.com/KellerJordan/modded-nanogpt">modded-nanogpt</a></td><td>Competición para entrenar un GPT-2 pequeño lo más rápido posible</td><td>Aquí nació el optimizador Muon. Un catálogo vivo de trucos que funcionan</td></tr>
 <tr><td><a href="https://github.com/huggingface/nanotron">nanotron</a></td><td>El framework de Hugging Face para preentrenar</td><td>Con él se hizo SmolLM3, y sus configuraciones son públicas</td></tr>
-<tr><td><a href="https://github.com/pytorch/torchtitan">torchtitan</a></td><td>Plataforma de PyTorch para entrenar a gran escala con todos los tipos de paralelismo, FP8 y checkpoints distribuidos</td><td>Código limpio y nativo de PyTorch; buena base si queremos añadir DiLoCo</td></tr>
+<tr><td><a href="https://github.com/pytorch/torchtitan">torchtitan</a></td><td>Plataforma de PyTorch para entrenar a gran escala con todos los tipos de paralelismo, FP8 y checkpoints distribuidos</td><td>Código limpio y nativo de PyTorch; buena base para añadir cosas propias</td></tr>
 <tr><td><a href="https://github.com/allenai/OLMo-core">OLMo-core</a></td><td>El código de preentrenamiento de los modelos Olmo de Ai2</td><td>Todo abierto: código, datos y registros</td></tr>
-<tr><td><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a></td><td>El framework de NVIDIA para miles de gráficas</td><td>Probablemente excesivo para nosotros, pero muchas ideas salen de aquí</td></tr>
+<tr><td><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a></td><td>El framework de NVIDIA para miles de gráficas</td><td>Excesivo para proyectos pequeños, pero muchas ideas salen de aquí</td></tr>
 </tbody></table></div>
 <h3>Y para entrenar por internet</h3>
 <ul>
-<li><b>prime y PCCL</b> (Prime Intellect): comunicación tolerante a caídas y DiLoCo.</li>
+<li><b>PCCL</b> (Prime Intellect): librería de comunicación tolerante a caídas, útil como base para DiLoCo.</li>
 <li><b>Psyche</b> (Nous Research): red completa para entrenar con hardware mezclado.</li>
 <li><b>Hivemind:</b> la librería veterana para entrenar con voluntarios.</li>
 </ul>
@@ -1807,9 +1812,9 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <ol>
 <li><b>Para aprender:</b> nanoGPT y después nanochat.</li>
 <li><b>Para los experimentos pequeños:</b> nanochat o un fork propio. Es corto, se entiende entero y es fácil de cambiar.</li>
-<li><b>Para el entrenamiento grande:</b> torchtitan o nanotron con una capa de DiLoCo encima (PCCL), o Psyche si encaja.</li>
+<li><b>Para entrenamientos grandes:</b> torchtitan, nanotron u OLMo-core en un clúster; por internet, una capa de DiLoCo encima o Psyche.</li>
 </ol>
-<div class="nota"><b>Importante.</b> Elegir framework es elegir con qué vamos a pelearnos durante meses. Mejor algo que el equipo entienda entero que algo potentísimo que nadie domina.</div>
+<div class="nota"><b>Importante.</b> No hay un framework mejor para todo. Uno sencillo se entiende y se cambia rápido; uno potente escala más, pero cuesta más dominarlo.</div>
 <details><summary>Repaso: ¿qué cubre nanochat que no cubre nanoGPT?</summary><p>Todo el ciclo: tokenizador, ajuste fino, RL opcional y una interfaz para chatear, no solo el preentrenamiento.</p></details>
 <details><summary>Repaso: ¿dónde nació el optimizador Muon?</summary><p>En la competición modded-nanogpt.</p></details>
 <div class="pie"><button class="lei" data-c="r1">Marcar como leído</button><a href="#r2">Siguiente: Recetas abiertas que copiar →</a></div>
@@ -1839,16 +1844,17 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>Destilación y datos sintéticos</b> en casi todos los modelos pequeños.</li>
 <li><b>Evaluación continua</b> con exámenes elegidos por dar señal pronto.</li>
 </ol>
-<h3>Una receta inicial para nosotros</h3>
+<h3>Un ejemplo de receta inicial</h3>
+<p>Así podría empezar un modelo pequeño en español. Es una combinación razonable entre muchas:</p>
 <ul>
-<li>Arquitectura estándar tipo Llama/Qwen (RoPE, RMSNorm, SwiGLU, GQA), que es lo que usa Alfa 1 y casi todos. Las ideas exóticas, después y como ablación.</li>
+<li>Arquitectura estándar tipo Llama/Qwen (RoPE, RMSNorm, SwiGLU, GQA), que es lo que usa Alfa 1 y casi todos. Las ideas menos probadas se pueden comparar después con ablaciones.</li>
 <li>Tokenizador propio para español e inglés.</li>
 <li>Datos: FineWeb2-HQ en español como base, más inglés de calidad, código y matemáticas.</li>
 <li>Calendario WSD, contexto corto al principio y ampliado al final.</li>
 <li>Un modelo piloto de ~350–500M para validar la infraestructura antes de ir a por el grande.</li>
 </ul>
 <details><summary>Repaso: ¿por qué Olmo 3 es especialmente útil como referencia?</summary><p>Porque publica todo: datos de cada fase, código de entrenamiento, evaluación y descontaminación.</p></details>
-<details><summary>Repaso: ¿qué tiene Alfa 1 de especial para este proyecto?</summary><p>Es un modelo pequeño en español e inglés entrenado en una sola gráfica de consumo: demuestra que se puede hacer algo útil con poco.</p></details>
+<details><summary>Repaso: ¿qué tiene Alfa 1 de especial?</summary><p>Es un modelo pequeño en español e inglés entrenado en una sola gráfica de consumo: demuestra que se puede hacer algo útil con poco.</p></details>
 <div class="pie"><button class="lei" data-c="r2">Marcar como leído</button><a href="#r3">Siguiente: Post-entrenamiento con herramientas actuales →</a></div>
 </section>
 
@@ -1862,7 +1868,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <tbody>
 <tr><td><a href="https://github.com/huggingface/trl">TRL</a></td><td>Hugging Face</td><td>Ajuste con ejemplos (SFT), preferencias (DPO) y RL (GRPO). La puerta de entrada</td></tr>
 <tr><td><a href="https://github.com/allenai/open-instruct">Open Instruct</a></td><td>Ai2</td><td>El post-entrenamiento de Tulu y Olmo 3, con recetas completas</td></tr>
-<tr><td><a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> + <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a></td><td>Prime Intellect</td><td>RL asíncrono y repartido. Los entornos (problemas + forma de puntuar) son paquetes de Python que se comparten en un Environments Hub. Así entrenaron INTELLECT-3</td></tr>
+<tr><td><a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> + <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a></td><td>Prime Intellect</td><td>RL asíncrono a gran escala. Los entornos (problemas + forma de puntuar) son paquetes de Python que se comparten en un Environments Hub. Así entrenaron INTELLECT-3</td></tr>
 <tr><td><a href="https://github.com/volcengine/verl">verl</a> y <a href="https://github.com/OpenRLHF/OpenRLHF">OpenRLHF</a></td><td>Comunidad</td><td>Frameworks de RL muy usados en investigación</td></tr>
 <tr><td><a href="https://github.com/unslothai/unsloth">Unsloth</a></td><td>Comunidad</td><td>Ajuste con LoRA muy eficiente en memoria: modelos medianos en gráficas de casa</td></tr>
 </tbody></table></div>
@@ -1894,15 +1900,15 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 </figure>
 <details><summary>Repaso: ¿qué es un «entorno» en verifiers?</summary><p>Un paquete con problemas y una forma de puntuar las respuestas, que se usa para evaluar o para entrenar con RL.</p></details>
 <details><summary>Repaso: ¿por qué el RL encaja bien con gráficas repartidas?</summary><p>Porque casi todo el trabajo es generar intentos, y eso se reparte sin apenas sincronización.</p></details>
-<div class="pie"><button class="lei" data-c="r3">Marcar como leído</button><a href="#r4">Siguiente: Líneas de investigación para el proyecto →</a></div>
+<div class="pie"><button class="lei" data-c="r3">Marcar como leído</button><a href="#r4">Siguiente: Líneas de investigación abiertas →</a></div>
 </section>
 
-<section class="cap" id="r4" data-t="29. Líneas de investigación para el proyecto">
+<section class="cap" id="r4" data-t="29. Líneas de investigación abiertas">
 <p class="kicker">Parte V · Investigación y entrenamiento</p>
-<h2>Líneas de investigación para el proyecto</h2>
+<h2>Líneas de investigación abiertas</h2>
 <div class="corto"><b>En pocas palabras</b>Con poco cómputo, la ventaja está en ser más listos: optimizadores que aprenden con menos datos, mejor selección de datos, destilación, comunicación comprimida y experimentos pequeños bien diseñados.</div>
 <div class="tw"><table class="stack">
-<thead><tr><th>Línea</th><th>Idea</th><th>Por qué nos interesa</th><th>Dónde mirar</th></tr></thead>
+<thead><tr><th>Línea</th><th>Idea</th><th>Por qué interesa</th><th>Dónde mirar</th></tr></thead>
 <tbody>
 <tr><td>Muon y variantes</td><td>Optimizador que ortogonaliza las actualizaciones</td><td>Aprende con menos datos y gasta menos memoria que AdamW</td><td>modded-nanogpt (NorMuon), Kimi K2 (MuonClip)</td></tr>
 <tr><td>Comunicación mínima</td><td>DiLoCo, Streaming DiLoCo, SparseLoCo, MuLoCo</td><td>Es lo que hace viable entrenar por internet</td><td><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>, <a href="https://arxiv.org/abs/2508.15706">SparseLoCo</a></td></tr>
@@ -1921,8 +1927,8 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>Evaluación fiable:</b> exámenes con señal temprana, varias formulaciones y varias semillas.</li>
 <li><b>Todo apuntado y publicado:</b> configuración, código, resultados y fallos. Un experimento que no se puede repetir no cuenta.</li>
 </ul>
-<div class="ej"><b>Ejemplo.</b> Una gráfica de 16 GB puede entrenar un modelo de 150M con 3.000 millones de tokens en pocas horas. Con 200 gráficas así, son cientos de experimentos al día: algo que muchos laboratorios pequeños no pueden hacer.</div>
-<h3>Una propuesta de primeros experimentos</h3>
+<div class="ej"><b>Ejemplo.</b> Una gráfica de 16 GB puede entrenar un modelo de 150M con 3.000 millones de tokens en un día y medio, si rinde 20 TFLOPS reales (6 × 150 millones × 3.000 millones ≈ 2,7 × 10¹⁸ operaciones). Con 200 gráficas así, son unos 130 experimentos al día.</div>
+<h3>Ideas para primeros experimentos</h3>
 <ol>
 <li>AdamW frente a Muon en un modelo de 150M en español.</li>
 <li>Tokenizador propio frente al de un modelo existente: misma pérdida, ¿cuántos menos tokens?</li>
@@ -1931,7 +1937,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li>DiLoCo con 4, 16 y 64 nodos simulados: ¿cuánto se pierde frente a entrenar normal?</li>
 </ol>
 <details><summary>Repaso: ¿por qué hay que ajustar bien la base antes de comparar una idea nueva?</summary><p>Porque con una base mal ajustada cualquier cambio parece una mejora.</p></details>
-<details><summary>Repaso: ¿qué ventaja tiene una comunidad con muchas gráficas pequeñas para investigar?</summary><p>Que puede lanzar cientos de experimentos pequeños en paralelo cada día.</p></details>
+<details><summary>Repaso: ¿qué ventaja tiene una comunidad con muchas gráficas pequeñas para investigar?</summary><p>Que puede lanzar muchos experimentos pequeños en paralelo.</p></details>
 <div class="pie"><button class="lei" data-c="r4">Marcar como leído</button><a href="#c18">Siguiente: Laboratorio de infraestructura →</a></div>
 </section>
 
@@ -1964,16 +1970,16 @@ def tflops(n=4096, dtype=torch.bfloat16, reps=20):
     return 2 * n**3 * reps / (time.time() - t) / 1e12
 
 print(f"BF16: {tflops():.1f} TFLOPS reales")</code></pre>
-<p>Repítelo con distintos límites de potencia (<code>nvidia-smi -pl</code>) y dibuja rendimiento frente a vatios. Ese gráfico, para cada modelo de tarjeta, es oro para el proyecto.</p>
+<p>Repítelo con distintos límites de potencia (<code>nvidia-smi -pl</code>) y dibuja rendimiento frente a vatios. Ese gráfico, para cada modelo de tarjeta, es muy útil para elegir un buen límite.</p>
 <h3>Lab 2 · Un contenedor reproducible</h3>
 <ul>
-<li>Instala Docker y el NVIDIA Container Toolkit. Comprueba con <code>docker run --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code>.</li>
+<li>Instala Docker y el NVIDIA Container Toolkit. Comprueba con <code>docker run --gpus all nvidia/cuda:12.8.1-base-ubuntu22.04 nvidia-smi</code>.</li>
 <li>Construye la imagen del capítulo 13 con tu script del lab 1 dentro. Ejecútala por su digest.</li>
 <li>Si tienes Windows a mano, pruébala en WSL2 y apunta las diferencias.</li>
 </ul>
 <h3>Lab 3 · Una red mala a propósito</h3>
 <ul>
-<li>Levanta dos contenedores en una red de Docker y mide entre ellos con <code>iperf3</code>.</li>
+<li>Levanta dos contenedores en una red de Docker con <code>--cap-add NET_ADMIN</code> (sin ese permiso, <code>tc</code> no funciona dentro) y mide entre ellos con <code>iperf3</code>.</li>
 <li>Estropea la red con <code>tc netem</code> (capítulo 15): latencia, límite de velocidad y pérdidas. Mide otra vez.</li>
 <li>Calcula cuánto tardaría en pasar un modelo de 2 GB con esa red. Compáralo con lo que mides.</li>
 </ul>
@@ -2026,15 +2032,15 @@ dist.destroy_process_group()</code></pre>
 <li>Corrompe un byte del checkpoint y comprueba que tu código lo detecta por la huella.</li>
 <li>Haz que un nodo del lab 4 mande basura (multiplica su cambio por 1.000). Compara la media con la mediana.</li>
 </ul>
-<div class="nota"><b>Importante.</b> Apunta cada laboratorio en un repositorio: qué hiciste, qué mediste y qué falló. Esos apuntes son la base de la documentación del proyecto.</div>
+<div class="nota"><b>Consejo.</b> Apunta qué hiciste, qué mediste y qué falló en cada laboratorio. Te servirá para repetirlo o compartirlo.</div>
 <div class="pie"><button class="lei" data-c="c18">Marcar como leído</button><a href="#c19">Siguiente: Cómo se organizan los equipos →</a></div>
 </section>
 <section class="cap" id="c19" data-t="31. Cómo se organizan los equipos">
 <p class="kicker">Parte VI · Práctica</p>
 <h2>Cómo se organizan los equipos</h2>
-<div class="corto"><b>En pocas palabras</b>El proyecto se divide en equipos que avanzan en paralelo: infraestructura, datos y evaluación, e investigación y entrenamiento. Todos dependen unos de otros, y en todos hay sitio para quien está aprendiendo.</div>
+<div class="corto"><b>En pocas palabras</b>Una forma de organizar un proyecto colaborativo es dividirlo en equipos que avanzan en paralelo: infraestructura, datos y evaluación, e investigación y entrenamiento. Todos dependen unos de otros, y en todos hay sitio para quien está aprendiendo.</div>
 <figure>
-<svg viewBox="0 0 400 230" role="img" aria-label="Equipos del proyecto: datos y evaluación, investigación y entrenamiento, sobre la infraestructura">
+<svg viewBox="0 0 400 230" role="img" aria-label="Ejemplo de equipos de un proyecto: datos y evaluación, investigación y entrenamiento, sobre la infraestructura">
 <g text-anchor="middle">
 <rect x="10" y="20" width="180" height="80" rx="12" class="sk"/><text x="100" y="52" class="t b" style="fill:var(--bg)">datos y evaluación</text><text x="100" y="72" class="s b" style="fill:var(--bg)">qué aprende el modelo</text><text x="100" y="88" class="s b" style="fill:var(--bg)">y cómo se mide</text>
 <rect x="210" y="20" width="180" height="80" rx="12" class="pk"/><text x="300" y="52" class="t b" style="fill:var(--bg)">investigación</text><text x="300" y="72" class="s b" style="fill:var(--bg)">cómo se entrena:</text><text x="300" y="88" class="s b" style="fill:var(--bg)">receta y experimentos</text>
@@ -2054,7 +2060,7 @@ dist.destroy_process_group()</code></pre>
 <tr><td>Investigación y entrenamiento</td><td>Receta base, ablaciones, elección de framework, entrenamiento principal y post-entrenamiento</td><td>26–29</td></tr>
 <tr><td>Comunidad (quien presta su gráfica)</td><td>Ejecuta el cliente, informa de problemas y mide su hardware</td><td>12, 30</td></tr>
 </tbody></table></div>
-<h3>Primeras tareas que alguien podría coger mañana</h3>
+<h3>Ideas para practicar, según lo que te interese</h3>
 <p><b>Infraestructura</b></p>
 <ul>
 <li>Un script que genere el perfil de un nodo (gráfica, VRAM libre, rendimiento real, subida, sistema) y lo mande como JSON.</li>
@@ -2073,7 +2079,7 @@ dist.destroy_process_group()</code></pre>
 <li>Primera ablación: AdamW frente a Muon en un modelo de 150M.</li>
 <li>Simular DiLoCo con varios procesos y medir cuánto se pierde frente a entrenar normal.</li>
 </ul>
-<div class="nota"><b>Importante.</b> Cada tarea debería acabar en algo que otros puedan reutilizar: un script, una tabla, un informe corto. Así el conocimiento no se queda en una sola cabeza.</div>
+<div class="nota"><b>Importante.</b> En un proyecto compartido ayuda que cada tarea acabe en algo que otros puedan reutilizar: un script, una tabla, un informe corto. Así el conocimiento no se queda en una sola cabeza.</div>
 <div class="pie"><button class="lei" data-c="c19">Marcar como leído</button><a href="#c20">Siguiente: Glosario →</a></div>
 </section>
 
@@ -2270,7 +2276,7 @@ dist.destroy_process_group()</code></pre>
 </ul>
 <h3>Entrenar modelos de verdad</h3>
 <ul>
-<li><a href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook">The Smol Training Playbook</a>: cómo se entrenó SmolLM3 de principio a fin, con errores incluidos. Lectura obligada.</li>
+<li><a href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook">The Smol Training Playbook</a>: cómo se entrenó SmolLM3 de principio a fin, con errores incluidos.</li>
 <li><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">The Ultra-Scale Playbook</a>: paralelismo y entrenamiento en muchas GPUs.</li>
 <li><a href="https://huggingface.co/blog/smollm3">SmolLM3 · blog</a> y <a href="https://arxiv.org/abs/2502.02737">SmolLM2 · paper</a>.</li>
 <li><a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1">FineWeb · cómo se construyó</a>: el pipeline de datos explicado paso a paso.</li>
@@ -2332,7 +2338,7 @@ dist.destroy_process_group()</code></pre>
 <li><a href="https://arxiv.org/abs/2512.13961">Olmo 3</a>: informe de un modelo completamente abierto.</li>
 <li><a href="https://arxiv.org/abs/2612.14880">Alfa 1</a>: un modelo pequeño en español e inglés entrenado en una gráfica de consumo.</li>
 <li><a href="https://github.com/huggingface/trl">TRL</a>, <a href="https://github.com/allenai/open-instruct">Open Instruct</a>, <a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> y <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a>.</li>
-<li><a href="https://arxiv.org/abs/2512.16144">INTELLECT-3</a>: RL repartido a gran escala.</li>
+<li><a href="https://arxiv.org/abs/2512.16144">INTELLECT-3</a>: RL asíncrono a gran escala en un clúster.</li>
 </ul>
 <h3>Inferencia y edge</h3>
 <ul>
@@ -2345,8 +2351,8 @@ dist.destroy_process_group()</code></pre>
 <div class="l-en" lang="en">
 <section class="portada" id="en-portada">
 <h1>From Zero to LLMs</h1>
-<p class="sub">How ChatGPT-style models work and, above all, how to build the infrastructure to train one on graphics cards spread across hundreds of homes. In plain language, with drawings.</p>
-<svg aria-label="Diagram: text, tokens, embeddings, Transformer blocks and next-token probabilities" class="flujo" role="img" viewBox="0 0 800 300">
+<p class="sub">How ChatGPT-style models work, how they are trained, on what data and on which machines. In plain language, with drawings.</p>
+<div class="flujo-caja" tabindex="0"><svg aria-label="Diagram: text, tokens, embeddings, Transformer blocks and next-token probabilities" class="flujo" role="img" viewBox="0 0 800 300">
 <defs><lineargradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff"></stop><stop offset="1" stop-color="#4f9fd6"></stop></lineargradient></defs>
 <g fill="#eaf3fb" font-family="Hanken Grotesk,sans-serif" font-size="15">
 <rect fill="#0e2d4d" height="70" rx="10" stroke="#1f456b" width="120" x="10" y="110"></rect>
@@ -2373,20 +2379,20 @@ dist.destroy_process_group()</code></pre>
 <text fill="#a9c3dc" font-size="13" text-anchor="middle" x="457" y="265">Transformer</text>
 <path d="M567 155h24" stroke="#8fd3ff" stroke-width="2"></path>
 <g font-size="14">
-<rect fill="#8fd3ff" height="22" rx="4" width="150" x="600" y="95"></rect><text fill="#0a2540" font-weight="700" x="606" y="111">␣mat 41%</text>
+<rect fill="#8fd3ff" height="22" rx="4" width="150" x="600" y="95"></rect><text fill="#0a2540" font-weight="700" x="606" y="111">␣mat 42%</text>
 <rect fill="#8fd3ff" height="22" opacity=".75" rx="4" width="96" x="600" y="125"></rect><text fill="#0a2540" x="606" y="141">␣bed 26%</text>
 <rect fill="#8fd3ff" height="22" opacity=".55" rx="4" width="60" x="600" y="155"></rect><text x="666" y="171">␣table 15%</text>
 <rect fill="#8fd3ff" height="22" opacity=".35" rx="4" width="30" x="600" y="185"></rect><text x="636" y="201">␣rug 7%</text>
 </g>
 <text fill="#a9c3dc" font-size="13" text-anchor="middle" x="680" y="240">next token</text>
 </g>
-</svg>
+</svg></div>
 <div class="meta"><div><b>34</b>chapters</div><div><b>6</b>parts</div><div><b>13</b>infrastructure chapters</div><div><b>168</b>glossary terms</div></div>
 </section>
 <section class="cap" id="en-c0" data-t="0. How to use this book">
 <p class="kicker">Getting started</p>
 <h2>How to use this book</h2>
-<div class="corto"><b>In a nutshell</b>A book for anyone who wants to help train an open language model on graphics cards spread across many homes. First, just enough AI; then, in depth, how everything is set up; and finally, the tools used today for data, evaluation and research.</div>
+<div class="corto"><b>In a nutshell</b>A book for anyone who wants to understand language models from scratch. First, the basics; then infrastructure, with an example that runs through several chapters: training a model across many homes; and finally, data, evaluation and research. It is an example to learn from, not the only path.</div>
 <p>You don't need to know anything about AI. It helps to be comfortable with a computer and to know a little programming, but everything is explained from scratch.</p>
 <h3>What to read and how</h3>
 <figure>
@@ -2398,9 +2404,9 @@ dist.destroy_process_group()</code></pre>
 <rect class="pk" height="24" opacity=".8" rx="5" width="150" x="190" y="134"></rect>
 <rect class="pk" height="24" opacity=".8" rx="5" width="150" x="190" y="172"></rect>
 <rect class="pk" height="24" opacity=".65" rx="5" width="170" x="190" y="210"></rect>
-<g class="s b" style="fill:var(--bg)"><text x="196" y="37">basics</text><text x="196" y="75">basics</text><text x="196" y="113">in depth</text><text x="196" y="151">depends on your team</text><text x="196" y="189">depends on your team</text><text x="196" y="227">hands-on</text></g>
+<g class="s b" style="fill:var(--bg)"><text x="196" y="37">basics</text><text x="196" y="75">basics</text><text x="196" y="113">in depth</text><text x="196" y="151">up to your interests</text><text x="196" y="189">up to your interests</text><text x="196" y="227">hands-on</text></g>
 </svg>
-<figcaption>Bar length = recommended time. Read parts IV and V depending on which team you want to help.</figcaption>
+<figcaption>Bar length = rough time. After the basics, read whatever interests you, in any order you like.</figcaption>
 </figure>
 <ul>
 <li><b>Part I · Just enough machine learning (ch. 1–4):</b> what training is, what a gradient is and why training uses so much memory. Read it carefully.</li>
@@ -2408,12 +2414,12 @@ dist.destroy_process_group()</code></pre>
 <li><b>Part III · Infrastructure (ch. 10–22):</b> the GPU, each volunteer's computer, containers, networking, training over the internet, the task queue, data, checkpoints, monitoring, security and inference.</li>
 <li><b>Part IV · Data and evaluation (ch. 23–25):</b> where to get Spanish data, the tools to clean it and how to measure whether the model is improving.</li>
 <li><b>Part V · Research and training (ch. 26–29):</b> the frameworks used today, the open recipes you can copy, post-training and the most promising research directions.</li>
-<li><b>Part VI · Practice (ch. 30–33):</b> labs, how the teams are organized, a glossary and further reading.</li>
+<li><b>Part VI · Practice (ch. 30–33):</b> labs, how a project can be organized, a glossary and further reading.</li>
 </ul>
 <h3>The boxes</h3>
 <div class="ej"><b>Example.</b> A real-life situation that explains the idea.</div>
 <div class="nota"><b>Important.</b> What you shouldn't forget.</div>
-<p>The code in the first chapters is optional. The code in the labs is not: that's where the real learning happens. The book is available in Spanish and English: the button at the top switches language.</p>
+<p>All the code is optional, though trying the labs really helps the ideas stick. The book is available in Spanish and English: the button at the top switches language.</p>
 <div class="pie"><button class="lei" data-c="c0">Mark as read</button><a href="#en-c1">Next: What it means for a machine to learn →</a></div>
 </section>
 
@@ -2543,7 +2549,7 @@ dist.destroy_process_group()</code></pre>
 <p>It's called <b>cross-entropy</b>. It heavily punishes being very sure of the wrong answer. It's literally the only thing an LLM tries to lower during its main training.</p>
 <p>If you want to see it in code:</p>
 <pre><code>import torch, torch.nn.functional as F
-logits = torch.tensor([2.0, 1.5, 1.0, 0.2])   # mat, bed, table, rug
+logits = torch.tensor([2.0, 1.5, 1.0, 0.2, 0.56])   # mat, bed, table, rug and "the rest"
 print(F.softmax(logits, dim=0))              # percentages
 correct = torch.tensor([0])                  # the answer was "mat"
 print(F.cross_entropy(logits[None], correct))  # the loss</code></pre>
@@ -2715,7 +2721,7 @@ for step in range(2000):
 <li>You repeat thousands of times. Pieces like "tion", "ing" or "con" appear.</li>
 </ol>
 <p>The set of all the pieces is the <b>vocabulary</b>. It usually has between 32,000 and 256,000.</p>
-<div class="nota"><b>Important for the project.</b> If the tokenizer was built from English text, it splits Spanish into more pieces. That has two costs: with the same compute the model reads less real text, and the conversation's memory fills up sooner. Building our own tokenizer for Spanish is one of the cheapest improvements there is.</div>
+<div class="nota"><b>Important.</b> If the tokenizer was built from English text, it splits Spanish into more pieces. That has two costs: with the same compute the model reads less real text, and the conversation's memory fills up sooner. If you train from scratch for Spanish, a custom tokenizer can be a cheap improvement.</div>
 <h3>From piece to list of numbers</h3>
 <p>Each token in the vocabulary is assigned a list of numbers: its <b>embedding</b>. It's like coordinates on a map. At first they're random. With training, tokens used in similar contexts end up close together.</p>
 <figure>
@@ -2980,7 +2986,7 @@ class Attention(nn.Module):
 <p>The model reads trillions of tokens trying to guess the next one. This is the expensive stage: it takes almost all the compute. And it's the only one where all the graphics cards have to agree every so often, because they're all training <i>the same</i> model.</p>
 <p>The calculation to know by heart:</p>
 <div class="f">operaciones ≈ 6 × parámetros × tokens</div>
-<p>Today's small models read an enormous amount: SmolLM3 (3 billion parameters) read 11 trillion tokens; LFM2.5-350M, 28 trillion. We, with home graphics cards, will be able to read quite a bit less. That's why data quality matters so much.</p>
+<p>Today's small models read an enormous amount: SmolLM3 (3 billion parameters) read 11 trillion tokens; LFM2.5-350M, 28 trillion. With home graphics cards you can read quite a bit less. That's why data quality matters so much.</p>
 <p>It's done in stages: first lots of general text, then a phase with the best data (code, math, very good texts) and finally long texts to extend the model's memory.</p>
 <h3>3. Post-training</h3>
 <p>Turns the model, which can only continue texts, into an assistant. It has three typical parts:</p>
@@ -3037,7 +3043,7 @@ class Attention(nn.Module):
 <tr><td>Image registry</td><td>Distributes the signed software the nodes run</td><td>New nodes can't join</td><td>13, 21</td></tr>
 <tr><td>Monitoring</td><td>Metrics for each node and for training</td><td>You're flying blind, but everything keeps working</td><td>20</td></tr>
 </tbody></table></div>
-<h3>Five principles that guide everything</h3>
+<h3>Five useful ideas for this kind of system</h3>
 <ol>
 <li><b>Everything fails.</b> With 500 computers in homes, some will switch off every hour. The system has to treat that as normal, not as an error.</li>
 <li><b>Nodes call; the centre doesn't.</b> Home routers don't let connections in. The node starts everything.</li>
@@ -3210,7 +3216,7 @@ sudo nvidia-smi -pl 250</code></pre>
 <rect class="sk" height="150" opacity=".15" rx="12" width="380" x="10" y="10"></rect>
 <text class="s b sk" x="20" y="30">inside the container (the same for everyone)</text>
 <g text-anchor="middle">
-<rect class="pk" height="30" rx="6" width="340" x="30" y="40"></rect><text class="t b" style="fill:var(--bg)" x="200" y="61">our code: the node client</text>
+<rect class="pk" height="30" rx="6" width="340" x="30" y="40"></rect><text class="t b" style="fill:var(--bg)" x="200" y="61">your code: the node client</text>
 <rect class="sk" height="30" rx="6" width="340" x="30" y="76"></rect><text class="t b" style="fill:var(--bg)" x="200" y="97">PyTorch and libraries</text>
 <rect class="sk" height="30" opacity=".7" rx="6" width="340" x="30" y="112"></rect><text class="t b" style="fill:var(--bg)" x="200" y="133">CUDA (user-space part)</text>
 </g>
@@ -3220,21 +3226,23 @@ sudo nvidia-smi -pl 250</code></pre>
 <rect class="bx" height="30" rx="6" width="340" x="30" y="228"></rect><text class="t b" x="200" y="249">Linux (or Windows + WSL2) and the card</text>
 </g>
 </svg>
-<figcaption>We control the top part. The bottom depends on each volunteer, and should be as small as possible.</figcaption>
+<figcaption>Whoever runs the project controls the top part. The bottom depends on each volunteer, and should be as small as possible.</figcaption>
 </figure>
 <ul>
 <li><b>NVIDIA driver:</b> the kernel module that talks to the card. It lives on the volunteer's system. Each CUDA version requires a minimum driver: a driver that's too old is the most common error.</li>
 <li><b>NVIDIA Container Toolkit:</b> lets a Docker container use the card (<code>docker run --gpus all …</code>).</li>
-<li><b>CUDA, PyTorch and our code:</b> inside the container, with pinned versions.</li>
+<li><b>CUDA, PyTorch and your code:</b> inside the container, with pinned versions.</li>
 </ul>
 <h3>An example container</h3>
 <pre><code># Dockerfile (example versions: always pin exact versions)
-FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+FROM nvidia/cuda:12.8.1-runtime-ubuntu22.04
 RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip \
     &amp;&amp; rm -rf /var/lib/apt/lists/*
-RUN pip3 install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+RUN pip3 install --no-cache-dir torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
 COPY node/ /opt/node/
-USER 1000                      # never as root
+# cache folder owned by user 1000, and never run as root
+RUN mkdir -p /cache &amp;&amp; chown 1000:1000 /cache
+USER 1000
 ENTRYPOINT ["python3", "/opt/node/main.py"]</code></pre>
 <pre><code># run it with the GPU, no incoming network and with limits
 docker run --gpus all --restart unless-stopped \
@@ -3242,6 +3250,7 @@ docker run --gpus all --restart unless-stopped \
   -v node-cache:/cache \
   registry.example/node@sha256:&lt;image-digest&gt;</code></pre>
 <p>Note the end: the image is referenced by its <b>digest</b>, not by a tag like <code>latest</code>. That makes it impossible for two nodes to run different versions without knowing.</p>
+<p>Versions matter: RTX 50 cards need PyTorch 2.7 or later with CUDA 12.8 or later. With older versions, PyTorch can't use them.</p>
 <h3>Windows and WSL2</h3>
 <p>Many people with good cards use Windows. WSL2 lets you run Linux inside Windows with access to the card. The driver is installed in Windows, not inside WSL. It works, but needs thorough testing: performance and networking behave somewhat differently from native Linux.</p>
 <h3>Reproducibility</h3>
@@ -3252,7 +3261,7 @@ docker run --gpus all --restart unless-stopped \
 </ul>
 <h3>Updating without breaking anything</h3>
 <p>Nodes must be able to update themselves. The usual way: the coordinator announces which image is current; the node downloads it, checks its signature and restarts with it after finishing its current task. During a long training run, the image of the training code isn't changed unless absolutely necessary.</p>
-<details><summary>Review: what goes inside the container and what outside?</summary><p>Inside: user-space CUDA, PyTorch and our code. Outside: the NVIDIA driver and the toolkit that lets the container use the card.</p></details>
+<details><summary>Review: what goes inside the container and what outside?</summary><p>Inside: user-space CUDA, PyTorch and your code. Outside: the NVIDIA driver and the toolkit that lets the container use the card.</p></details>
 <details><summary>Review: why use the image digest and not a tag?</summary><p>Because the digest identifies exactly one version. A tag can point to different things over time.</p></details>
 <div class="pie"><button class="lei" data-c="i3">Mark as read</button><a href="#en-c15">Next: Training on a cluster →</a></div>
 </section>
@@ -3521,7 +3530,7 @@ while True:
         requests.post(f"{COORD}/tasks/{task['id']}/failed",
                       json={"error": str(e)[:500]}, timeout=30)</code></pre>
 <h3>No need to start from scratch</h3>
-<p><b>BOINC</b>, the system behind many volunteer science projects, has been solving exactly this problem for two decades. There are also generic task queues (Celery, Redis, PostgreSQL-based queues). They're worth studying before writing our own, even if we end up building something custom.</p>
+<p><b>BOINC</b>, the system behind many volunteer science projects, has been solving exactly this problem for two decades. There are also generic task queues (Celery, Redis, PostgreSQL-based queues). They may be enough as they are, or serve as inspiration for something custom.</p>
 <details><summary>Review: what happens if a node switches off in the middle of a task?</summary><p>It stops sending heartbeats, the lease expires and the task goes back into the queue for another node.</p></details>
 <details><summary>Review: why should tasks be idempotent?</summary><p>Because then doing the same task twice (through a retry or a mistake) breaks nothing.</p></details>
 <div class="pie"><button class="lei" data-c="i5">Mark as read</button><a href="#en-i6">Next: Data at scale →</a></div>
@@ -3679,7 +3688,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li>The loss jumps suddenly or "NaN" (not a number) appears: something has blown up.</li>
 <li>The changes a node sends are much bigger than everyone else's: faulty or cheating node.</li>
 <li>A sync round takes three times longer than usual.</li>
-<li>More than 20% of nodes drop out in a short time: probably our fault (a bad update, the coordinator), not theirs.</li>
+<li>More than 20% of nodes drop out in a short time: probably a central fault (a bad update, the coordinator), not theirs.</li>
 <li>A card goes above 85 °C or slows down from heat: warn the volunteer.</li>
 </ul>
 <h3>A dashboard for volunteers</h3>
@@ -3696,7 +3705,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <svg aria-label="Security in two directions between the project and the volunteers" role="img" viewBox="0 0 400 200">
 <rect class="pk" height="80" rx="12" width="120" x="10" y="60"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="70" y="96">project</text><text class="s b" style="fill:var(--bg)" text-anchor="middle" x="70" y="116">model and data</text>
 <rect class="sk" height="80" rx="12" width="120" x="270" y="60"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="330" y="96">volunteers</text><text class="s b" style="fill:var(--bg)" text-anchor="middle" x="330" y="116">their computers</text>
-<path class="ls" d="M134 80H266" marker-end="url(#a)" stroke-width="2.5"></path><text class="s" text-anchor="middle" x="200" y="40">our software in their home:</text><text class="s" text-anchor="middle" x="200" y="56">must do no harm</text>
+<path class="ls" d="M134 80H266" marker-end="url(#a)" stroke-width="2.5"></path><text class="s" text-anchor="middle" x="200" y="40">the software in their home:</text><text class="s" text-anchor="middle" x="200" y="56">must do no harm</text>
 <path class="lp" d="M266 120H134" marker-end="url(#ap)" stroke-width="2.5"></path><text class="s" text-anchor="middle" x="200" y="152">their results in the model:</text><text class="s" text-anchor="middle" x="200" y="168">must not break it</text>
 </svg>
 <figcaption>Two different problems, with different solutions.</figcaption>
@@ -3732,7 +3741,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <ul>
 <li><b>No keys on the nodes:</b> results are uploaded with single-use, expiring signed links, not storage credentials.</li>
 <li><b>Minimal personal data:</b> if the project stores emails, IPs or usernames of people in Europe, GDPR applies. The simplest approach is to store the minimum and explain it clearly.</li>
-<li><b>Licences:</b> data and teacher models with licences that allow what we do, recorded in the manifest.</li>
+<li><b>Licences:</b> data and teacher models with licences that allow the intended use, recorded in the manifest.</li>
 </ul>
 <details><summary>Review: why does the median protect better than the mean?</summary><p>Because a single extreme value barely moves it, whereas the mean shifts towards it.</p></details>
 <details><summary>Review: how does a node upload results without having storage keys?</summary><p>With single-use, expiring signed links given to it by the coordinator.</p></details>
@@ -3760,7 +3769,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <figcaption>A 1-billion-knob model. The 4-bit one fits on almost any phone.</figcaption>
 </figure>
 <ul>
-<li><b>GGUF</b> is the llama.cpp format. Its Q4_K_M-style variants use about 4.5 bits per knob and lose very little quality.</li>
+<li><b>GGUF</b> is the llama.cpp format. Its Q4_K_M-style variants use almost 5 bits per knob and lose very little quality.</li>
 <li>If you train knowing it will be compressed later, even less is lost.</li>
 <li>There are models whose knobs can only be −1, 0 or 1. Multiplications turn into additions and subtractions.</li>
 </ul>
@@ -3784,8 +3793,8 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <figcaption>Speculative decoding. The result is identical to the big model's, just faster.</figcaption>
 </figure>
 <p>A small, fast model guesses several words. The big one checks them all at once, which costs it about the same as writing one. It keeps the ones that match. If the small one is often right, everything runs 2 or 3 times faster.</p>
-<h3>Why it matters for the project</h3>
-<p>A small model designed for ordinary hardware (laptops, mid-range graphics cards, phones, ARM boards) can be used by anyone, for free and offline. Liquid AI designed its models by measuring speed directly on those devices. We could do the same with the hardware the community actually has.</p>
+<h3>Why small models matter</h3>
+<p>A small model designed for ordinary hardware (laptops, mid-range graphics cards, phones, ARM boards) can be used by anyone, for free and offline. Liquid AI designed its models by measuring speed directly on those devices. That is one way to design; another is to start from a large model and compress it.</p>
 <details><summary>Review: why does writing the answer depend on memory speed?</summary><p>Because the whole model has to be read for each word, and hardly any computation is done per byte read.</p></details>
 <details><summary>Review: how much space does a 1-billion model take at 4 bits?</summary><p>A little over half a GB.</p></details>
 <div class="pie"><button class="lei" data-c="c17">Mark as read</button><a href="#en-d1">Next: Spanish data: where it comes from →</a></div>
@@ -3799,7 +3808,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <thead><tr><th>Dataset</th><th>What it is</th><th>Why it's interesting</th></tr></thead>
 <tbody>
 <tr><td><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">FineWeb2</a> (Hugging Face)</td><td>Web text from almost 100 Common Crawl snapshots in more than 1,000 languages: about 20 TB and 5 billion documents</td><td>The largest and best-documented base. Spanish is the <code>spa_Latn</code> subset</td></tr>
-<tr><td><a href="https://huggingface.co/datasets/epfml/FineWeb2-HQ">FineWeb2-HQ</a> (EPFL)</td><td>The best 10% of FineWeb2 in 20 languages, chosen by a classifier. Spanish takes up about 515 GB</td><td>Performs like FineWeb2 while reading far fewer tokens. Ideal if compute is scarce</td></tr>
+<tr><td><a href="https://huggingface.co/datasets/epfml/FineWeb2-HQ">FineWeb2-HQ</a> (EPFL)</td><td>The best 10% of FineWeb2 in 20 languages, chosen by a classifier. Spanish takes up about 515 GB</td><td>Performs like FineWeb2 while reading far fewer tokens. Interesting if compute is scarce</td></tr>
 <tr><td>Salamandra / ALIA corpora (BSC)</td><td>The data the Barcelona Supercomputing Center used for its models in the languages of Spain and Europe</td><td>Great care for Spanish and Spain's co-official languages</td></tr>
 <tr><td>Spanish Wikipedia</td><td>Encyclopedia</td><td>Small, but very high quality and very varied</td></tr>
 </tbody></table></div>
@@ -3822,8 +3831,8 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 </svg>
 <figcaption>A reasonable starting point. In the final stages the share of code, math and very high-quality data usually goes up.</figcaption>
 </figure>
-<div class="nota"><b>Important.</b> Record each source's licence in the manifest. FineWeb2 and FineWeb2-HQ use ODC-By, but not every source allows the same things, and that decides what we can publish in the end.</div>
-<h3>What Spanish is missing (and we could contribute)</h3>
+<div class="nota"><b>Important.</b> Record each source's licence in the manifest. FineWeb2 and FineWeb2-HQ use ODC-By, but not every source allows the same things, and that decides what can be published in the end.</div>
+<h3>What Spanish is missing</h3>
 <ul>
 <li>An "educational" quality classifier designed for Spanish, in the style of FineWeb-Edu.</li>
 <li>More math, commented code and reasoning in Spanish.</li>
@@ -3838,7 +3847,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <section class="cap" id="en-d2" data-t="24. Tools for preparing data">
 <p class="kicker">Part IV · Data and evaluation</p>
 <h2>Tools for preparing data</h2>
-<div class="corto"><b>In a nutshell</b>Almost the whole cleaning funnel is already implemented in open tools. Our job is to adapt them to Spanish and spread them across the task queue.</div>
+<div class="corto"><b>In a nutshell</b>Almost the whole cleaning funnel is already implemented in open tools. You can use them on one computer, on a cluster or spread across a task queue.</div>
 <h3>The big tools</h3>
 <div class="tw"><table class="stack">
 <thead><tr><th>Tool</th><th>By</th><th>What for</th></tr></thead>
@@ -3854,7 +3863,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>trafilatura:</b> extracts the main text from an HTML page.</li>
 <li><b>Language detectors:</b> fastText and GlotLID. They tell Spanish apart from close languages like Galician or Catalan, which matters a lot here.</li>
 <li><b>datasketch:</b> MinHash in Python, for understanding and prototyping deduplication.</li>
-<li><b>tokenizers</b> (Hugging Face) and <b>SentencePiece:</b> for training our own tokenizer.</li>
+<li><b>tokenizers</b> (Hugging Face) and <b>SentencePiece:</b> for training a custom tokenizer.</li>
 <li><b>datasets</b> (Hugging Face): read huge datasets in parts (streaming), without downloading them whole.</li>
 <li><b>distilabel:</b> synthetic data pipelines with models (rewrite, generate, score).</li>
 <li><b>Argilla:</b> human annotation. Ideal for the community to review samples, score quality or write examples.</li>
@@ -3875,18 +3884,18 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 </svg>
 <figcaption>Only deduplication needs to see data from several shards at once; everything else is independent work.</figcaption>
 </figure>
-<p>The idea is not to reinvent: take the steps from datatrove or the FineWeb2 pipeline, wrap each step so it processes one shard, and put those jobs in our queue. Nodes without a graphics card or with small ones do almost all of it.</p>
+<p>One option is not to reinvent: take the steps from datatrove or the FineWeb2 pipeline, wrap each step so it processes one shard, and put those jobs in a queue. Nodes without a graphics card or with small ones do almost all of it.</p>
 <h3>Protecting the exams</h3>
-<p>Before training, search the data for any piece of the exams we'll use (chapter 25) and remove it. Tools like decon (Ai2) or NeMo Curator's decontamination modules automate this.</p>
+<p>Before training, search the data for any piece of the exams that will be used (chapter 25) and remove it. Tools like decon (Ai2) or NeMo Curator's decontamination modules automate this.</p>
 <details><summary>Review: which tool would you use to copy the FineWeb2 pipeline as is?</summary><p>Hugging Face's fineweb-2 repository, built on datatrove.</p></details>
-<details><summary>Review: what is Argilla for in this project?</summary><p>For community members to review, score or write data examples.</p></details>
+<details><summary>Review: what is Argilla for?</summary><p>For community members to review, score or write data examples.</p></details>
 <div class="pie"><button class="lei" data-c="d2">Mark as read</button><a href="#en-d3">Next: Evaluation in practice →</a></div>
 </section>
 
 <section class="cap" id="en-d3" data-t="25. Evaluation in practice">
 <p class="kicker">Part IV · Data and evaluation</p>
 <h2>Evaluation in practice</h2>
-<div class="corto"><b>In a nutshell</b>To know whether we're on track, every checkpoint has to sit exams, with standard tools and with Spanish exams. Spanish leaderboards already exist; the key is choosing what to measure at each stage.</div>
+<div class="corto"><b>In a nutshell</b>To know whether training is on track, every checkpoint has to sit exams, with standard tools and with Spanish exams. Spanish leaderboards already exist; the key is choosing what to measure at each stage.</div>
 <h3>What evaluation is for</h3>
 <ul>
 <li><b>Testing the model:</b> what it knows and what it can do. Multiple-choice tests, math problems, code, following instructions.</li>
@@ -3930,17 +3939,17 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>Several question formats:</b> results change depending on how you ask. Trying several phrasings gives more reliable measurements.</li>
 <li><b>Always the same conditions:</b> same tool version, same number of examples in the prompt, same seed.</li>
 </ul>
-<h3>Our own exam</h3>
-<p>A great contribution from the project would be an exam written by speakers from many countries: questions on culture, local expressions, comprehension, writing. With Argilla the community can write and review questions. The key: keep part of it secret so it never ends up in training data.</p>
+<h3>Creating your own exam</h3>
+<p>Something still missing is an exam written by speakers from many countries: questions on culture, local expressions, comprehension, writing. With Argilla the community can write and review questions. The key: keep part of it secret so it never ends up in training data.</p>
 <details><summary>Review: what is La Leaderboard?</summary><p>An open leaderboard for models in the varieties of Spanish and the languages of Spain and Latin America, driven by the community.</p></details>
-<details><summary>Review: why keep part of our exam secret?</summary><p>So it doesn't leak into training data and the score stays reliable.</p></details>
+<details><summary>Review: why keep part of your own exam secret?</summary><p>So it doesn't leak into training data and the score stays reliable.</p></details>
 <div class="pie"><button class="lei" data-c="d3">Mark as read</button><a href="#en-r1">Next: Training frameworks →</a></div>
 </section>
 
 <section class="cap" id="en-r1" data-t="26. Training frameworks">
 <p class="kicker">Part V · Research and training</p>
 <h2>Training frameworks</h2>
-<div class="corto"><b>In a nutshell</b>There's a ladder of tools: from repositories of a few hundred lines for learning, up to platforms for thousands of GPUs. The sensible path is to learn on the small ones and build on a mid-sized one.</div>
+<div class="corto"><b>In a nutshell</b>There's a ladder of tools: from repositories of a few hundred lines for learning, up to platforms for thousands of GPUs. Each one suits something different, depending on what you want to do.</div>
 <figure>
 <svg aria-label="Ladder of training frameworks from simplest to most complex" role="img" viewBox="0 0 400 230">
 <g>
@@ -3960,29 +3969,29 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <figcaption>The further right, the more scale and the more there is to understand.</figcaption>
 </figure>
 <div class="tw"><table class="stack">
-<thead><tr><th>Repository</th><th>What it is</th><th>For us</th></tr></thead>
+<thead><tr><th>Repository</th><th>What it is</th><th>When it fits</th></tr></thead>
 <tbody>
 <tr><td><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></td><td>A GPT in a few hundred lines. Pretraining only</td><td>To understand every piece</td></tr>
 <tr><td><a href="https://github.com/karpathy/nanochat">nanochat</a></td><td>The full cycle in about 8,000 lines: tokenizer, pretraining, fine-tuning, optional RL and a chat interface. Released by Karpathy in October 2025</td><td>The best starting point for learning and for having a baseline to compare against. Someone has trained it on a single RTX 5070 Ti in about 13 days</td></tr>
 <tr><td><a href="https://github.com/KellerJordan/modded-nanogpt">modded-nanogpt</a></td><td>A competition to train a small GPT-2 as fast as possible</td><td>The Muon optimizer was born here. A living catalogue of tricks that work</td></tr>
 <tr><td><a href="https://github.com/huggingface/nanotron">nanotron</a></td><td>Hugging Face's pretraining framework</td><td>SmolLM3 was built with it, and its configurations are public</td></tr>
-<tr><td><a href="https://github.com/pytorch/torchtitan">torchtitan</a></td><td>PyTorch's platform for large-scale training with every kind of parallelism, FP8 and distributed checkpoints</td><td>Clean, native PyTorch code; a good base if we want to add DiLoCo</td></tr>
+<tr><td><a href="https://github.com/pytorch/torchtitan">torchtitan</a></td><td>PyTorch's platform for large-scale training with every kind of parallelism, FP8 and distributed checkpoints</td><td>Clean, native PyTorch code; a good base for adding your own ideas</td></tr>
 <tr><td><a href="https://github.com/allenai/OLMo-core">OLMo-core</a></td><td>The pretraining code for Ai2's Olmo models</td><td>Fully open: code, data and logs</td></tr>
-<tr><td><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a></td><td>NVIDIA's framework for thousands of GPUs</td><td>Probably overkill for us, but many ideas come from here</td></tr>
+<tr><td><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a></td><td>NVIDIA's framework for thousands of GPUs</td><td>Overkill for small projects, but many ideas come from here</td></tr>
 </tbody></table></div>
 <h3>And for training over the internet</h3>
 <ul>
-<li><b>prime and PCCL</b> (Prime Intellect): failure-tolerant communication and DiLoCo.</li>
+<li><b>PCCL</b> (Prime Intellect): a failure-tolerant communication library, useful as a base for DiLoCo.</li>
 <li><b>Psyche</b> (Nous Research): a complete network for training on mixed hardware.</li>
 <li><b>Hivemind:</b> the veteran library for training with volunteers.</li>
 </ul>
 <h3>How to choose</h3>
 <ol>
 <li><b>For learning:</b> nanoGPT, then nanochat.</li>
-<li><b>For small experiments:</b> nanochat or our own fork. It's short, can be understood in full and is easy to change.</li>
-<li><b>For the big training run:</b> torchtitan or nanotron with a DiLoCo layer on top (PCCL), or Psyche if it fits.</li>
+<li><b>For small experiments:</b> nanochat or your own fork. It's short, can be understood in full and is easy to change.</li>
+<li><b>For large training runs:</b> torchtitan, nanotron or OLMo-core on a cluster; over the internet, a DiLoCo layer on top, or Psyche.</li>
 </ol>
-<div class="nota"><b>Important.</b> Choosing a framework means choosing what we'll be wrestling with for months. Better something the team understands fully than something super-powerful that nobody masters.</div>
+<div class="nota"><b>Important.</b> No framework is best for everything. A simple one is quick to understand and change; a powerful one scales further but is harder to master.</div>
 <details><summary>Review: what does nanochat cover that nanoGPT doesn't?</summary><p>The full cycle: tokenizer, fine-tuning, optional RL and a chat interface, not just pretraining.</p></details>
 <details><summary>Review: where was the Muon optimizer born?</summary><p>In the modded-nanogpt competition.</p></details>
 <div class="pie"><button class="lei" data-c="r1">Mark as read</button><a href="#en-r2">Next: Open recipes to copy →</a></div>
@@ -4012,16 +4021,17 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>Distillation and synthetic data</b> in almost every small model.</li>
 <li><b>Continuous evaluation</b> with exams chosen for giving an early signal.</li>
 </ol>
-<h3>A starting recipe for us</h3>
+<h3>An example starting recipe</h3>
+<p>This is how a small Spanish model could start. It is one reasonable combination among many:</p>
 <ul>
-<li>Standard Llama/Qwen-style architecture (RoPE, RMSNorm, SwiGLU, GQA), which is what Alfa 1 and almost everyone uses. Exotic ideas later, as ablations.</li>
-<li>Our own tokenizer for Spanish and English.</li>
+<li>Standard Llama/Qwen-style architecture (RoPE, RMSNorm, SwiGLU, GQA), which is what Alfa 1 and almost everyone uses. Less proven ideas can be compared later with ablations.</li>
+<li>A custom tokenizer for Spanish and English.</li>
 <li>Data: Spanish FineWeb2-HQ as the base, plus quality English, code and math.</li>
 <li>WSD schedule, short context at first and extended at the end.</li>
 <li>A ~350–500M pilot model to validate the infrastructure before going for the big one.</li>
 </ul>
 <details><summary>Review: why is Olmo 3 especially useful as a reference?</summary><p>Because it publishes everything: data for each stage, training code, evaluation and decontamination.</p></details>
-<details><summary>Review: what's special about Alfa 1 for this project?</summary><p>It's a small Spanish and English model trained on a single consumer GPU: it shows you can do something useful with little.</p></details>
+<details><summary>Review: what's special about Alfa 1?</summary><p>It's a small Spanish and English model trained on a single consumer GPU: it shows you can do something useful with little.</p></details>
 <div class="pie"><button class="lei" data-c="r2">Mark as read</button><a href="#en-r3">Next: Post-training with today's tools →</a></div>
 </section>
 
@@ -4035,7 +4045,7 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <tbody>
 <tr><td><a href="https://github.com/huggingface/trl">TRL</a></td><td>Hugging Face</td><td>Fine-tuning on examples (SFT), preferences (DPO) and RL (GRPO). The way in</td></tr>
 <tr><td><a href="https://github.com/allenai/open-instruct">Open Instruct</a></td><td>Ai2</td><td>Post-training for Tulu and Olmo 3, with complete recipes</td></tr>
-<tr><td><a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> + <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a></td><td>Prime Intellect</td><td>Asynchronous, distributed RL. Environments (problems + a way of scoring) are Python packages shared on an Environments Hub. INTELLECT-3 was trained this way</td></tr>
+<tr><td><a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> + <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a></td><td>Prime Intellect</td><td>Large-scale asynchronous RL. Environments (problems + a way of scoring) are Python packages shared on an Environments Hub. INTELLECT-3 was trained this way</td></tr>
 <tr><td><a href="https://github.com/volcengine/verl">verl</a> and <a href="https://github.com/OpenRLHF/OpenRLHF">OpenRLHF</a></td><td>Community</td><td>RL frameworks widely used in research</td></tr>
 <tr><td><a href="https://github.com/unslothai/unsloth">Unsloth</a></td><td>Community</td><td>Very memory-efficient LoRA fine-tuning: mid-sized models on home graphics cards</td></tr>
 </tbody></table></div>
@@ -4067,15 +4077,15 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 </figure>
 <details><summary>Review: what is an "environment" in verifiers?</summary><p>A package with problems and a way of scoring the answers, used for evaluation or for RL training.</p></details>
 <details><summary>Review: why does RL suit distributed graphics cards?</summary><p>Because almost all the work is generating attempts, and that can be spread out with almost no synchronization.</p></details>
-<div class="pie"><button class="lei" data-c="r3">Mark as read</button><a href="#en-r4">Next: Research directions for the project →</a></div>
+<div class="pie"><button class="lei" data-c="r3">Mark as read</button><a href="#en-r4">Next: Open research directions →</a></div>
 </section>
 
-<section class="cap" id="en-r4" data-t="29. Research directions for the project">
+<section class="cap" id="en-r4" data-t="29. Open research directions">
 <p class="kicker">Part V · Research and training</p>
-<h2>Research directions for the project</h2>
+<h2>Open research directions</h2>
 <div class="corto"><b>In a nutshell</b>With little compute, the edge comes from being smarter: optimizers that learn with less data, better data selection, distillation, compressed communication and well-designed small experiments.</div>
 <div class="tw"><table class="stack">
-<thead><tr><th>Direction</th><th>Idea</th><th>Why it matters to us</th><th>Where to look</th></tr></thead>
+<thead><tr><th>Direction</th><th>Idea</th><th>Why it matters</th><th>Where to look</th></tr></thead>
 <tbody>
 <tr><td>Muon and variants</td><td>Optimizer that orthogonalizes the updates</td><td>Learns with less data and uses less memory than AdamW</td><td>modded-nanogpt (NorMuon), Kimi K2 (MuonClip)</td></tr>
 <tr><td>Minimal communication</td><td>DiLoCo, Streaming DiLoCo, SparseLoCo, MuLoCo</td><td>It's what makes training over the internet viable</td><td><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>, <a href="https://arxiv.org/abs/2508.15706">SparseLoCo</a></td></tr>
@@ -4094,17 +4104,17 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memo
 <li><b>Reliable evaluation:</b> exams with an early signal, several phrasings and several seeds.</li>
 <li><b>Everything recorded and published:</b> configuration, code, results and failures. An experiment that can't be repeated doesn't count.</li>
 </ul>
-<div class="ej"><b>Example.</b> A 16 GB card can train a 150M model on 3 billion tokens in a few hours. With 200 cards like that, that's hundreds of experiments a day: something many small labs can't do.</div>
-<h3>A proposal for first experiments</h3>
+<div class="ej"><b>Example.</b> A 16 GB card can train a 150M model on 3 billion tokens in about a day and a half, if it delivers 20 real TFLOPS (6 × 150 million × 3 billion ≈ 2.7 × 10¹⁸ operations). With 200 cards like that, that's about 130 experiments a day.</div>
+<h3>Ideas for first experiments</h3>
 <ol>
 <li>AdamW versus Muon on a 150M model in Spanish.</li>
-<li>Our own tokenizer versus an existing model's: same loss, how many fewer tokens?</li>
+<li>A custom tokenizer versus an existing model's: same loss, how many fewer tokens?</li>
 <li>Spanish FineWeb2 versus FineWeb2-HQ: how much is the quality filter worth?</li>
 <li>Share of English: 0%, 20%, 40%.</li>
 <li>DiLoCo with 4, 16 and 64 simulated nodes: how much is lost compared with normal training?</li>
 </ol>
 <details><summary>Review: why must the baseline be well tuned before comparing a new idea?</summary><p>Because with a poorly tuned baseline any change looks like an improvement.</p></details>
-<details><summary>Review: what advantage does a community with many small cards have for research?</summary><p>It can launch hundreds of small experiments in parallel every day.</p></details>
+<details><summary>Review: what advantage does a community with many small cards have for research?</summary><p>It can run many small experiments in parallel.</p></details>
 <div class="pie"><button class="lei" data-c="r4">Mark as read</button><a href="#en-c18">Next: Infrastructure lab →</a></div>
 </section>
 
@@ -4137,16 +4147,16 @@ def tflops(n=4096, dtype=torch.bfloat16, reps=20):
     return 2 * n**3 * reps / (time.time() - t) / 1e12
 
 print(f"BF16: {tflops():.1f} real TFLOPS")</code></pre>
-<p>Repeat it with different power limits (<code>nvidia-smi -pl</code>) and plot performance against watts. That chart, for each card model, is gold for the project.</p>
+<p>Repeat it with different power limits (<code>nvidia-smi -pl</code>) and plot performance against watts. That chart, for each card model, is very useful for choosing a good limit.</p>
 <h3>Lab 2 · A reproducible container</h3>
 <ul>
-<li>Install Docker and the NVIDIA Container Toolkit. Check with <code>docker run --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code>.</li>
+<li>Install Docker and the NVIDIA Container Toolkit. Check with <code>docker run --gpus all nvidia/cuda:12.8.1-base-ubuntu22.04 nvidia-smi</code>.</li>
 <li>Build the image from chapter 13 with your lab 1 script inside. Run it by its digest.</li>
 <li>If you have Windows handy, try it on WSL2 and note the differences.</li>
 </ul>
 <h3>Lab 3 · A deliberately bad network</h3>
 <ul>
-<li>Start two containers on a Docker network and measure between them with <code>iperf3</code>.</li>
+<li>Start two containers on a Docker network with <code>--cap-add NET_ADMIN</code> (without it, <code>tc</code> won't work inside) and measure between them with <code>iperf3</code>.</li>
 <li>Break the network with <code>tc netem</code> (chapter 15): latency, a speed limit and packet loss. Measure again.</li>
 <li>Work out how long a 2 GB model would take over that network. Compare with what you measure.</li>
 </ul>
@@ -4199,15 +4209,15 @@ dist.destroy_process_group()</code></pre>
 <li>Corrupt one byte of the checkpoint and check that your code detects it via the fingerprint.</li>
 <li>Make one lab 4 node send garbage (multiply its change by 1,000). Compare the mean with the median.</li>
 </ul>
-<div class="nota"><b>Important.</b> Record each lab in a repository: what you did, what you measured and what failed. Those notes are the basis of the project's documentation.</div>
+<div class="nota"><b>Tip.</b> Write down what you did, what you measured and what failed in each lab. It will help you repeat it or share it.</div>
 <div class="pie"><button class="lei" data-c="c18">Mark as read</button><a href="#en-c19">Next: How the teams are organized →</a></div>
 </section>
 <section class="cap" id="en-c19" data-t="31. How the teams are organized">
 <p class="kicker">Part VI · Practice</p>
 <h2>How the teams are organized</h2>
-<div class="corto"><b>In a nutshell</b>The project is split into teams that move forward in parallel: infrastructure, data and evaluation, and research and training. They all depend on each other, and in every one there's room for people who are still learning.</div>
+<div class="corto"><b>In a nutshell</b>One way to organize a collaborative project is to split it into teams that move forward in parallel: infrastructure, data and evaluation, and research and training. They all depend on each other, and in every one there's room for people who are still learning.</div>
 <figure>
-<svg aria-label="Project teams: data and evaluation, research and training, on top of infrastructure" role="img" viewBox="0 0 400 230">
+<svg aria-label="Example project teams: data and evaluation, research and training, on top of infrastructure" role="img" viewBox="0 0 400 230">
 <g text-anchor="middle">
 <rect class="sk" height="80" rx="12" width="180" x="10" y="20"></rect><text class="t b" style="fill:var(--bg)" x="100" y="52">data and evaluation</text><text class="s b" style="fill:var(--bg)" x="100" y="72">what the model learns</text><text class="s b" style="fill:var(--bg)" x="100" y="88">and how it's measured</text>
 <rect class="pk" height="80" rx="12" width="180" x="210" y="20"></rect><text class="t b" style="fill:var(--bg)" x="300" y="52">research</text><text class="s b" style="fill:var(--bg)" x="300" y="72">how it's trained:</text><text class="s b" style="fill:var(--bg)" x="300" y="88">recipe and experiments</text>
@@ -4227,7 +4237,7 @@ dist.destroy_process_group()</code></pre>
 <tr><td>Research and training</td><td>Base recipe, ablations, choice of framework, main training run and post-training</td><td>26–29</td></tr>
 <tr><td>Community (people lending their GPU)</td><td>Run the client, report problems and measure their hardware</td><td>12, 30</td></tr>
 </tbody></table></div>
-<h3>First tasks someone could pick up tomorrow</h3>
+<h3>Practice ideas, depending on your interests</h3>
 <p><b>Infrastructure</b></p>
 <ul>
 <li>A script that generates a node profile (card, free VRAM, real performance, upload, system) and sends it as JSON.</li>
@@ -4246,7 +4256,7 @@ dist.destroy_process_group()</code></pre>
 <li>First ablation: AdamW versus Muon on a 150M model.</li>
 <li>Simulate DiLoCo with several processes and measure how much is lost compared with normal training.</li>
 </ul>
-<div class="nota"><b>Important.</b> Every task should end in something others can reuse: a script, a table, a short report. That way knowledge doesn't stay in one person's head.</div>
+<div class="nota"><b>Important.</b> In a shared project it helps if every task ends in something others can reuse: a script, a table, a short report. That way knowledge doesn't stay in one person's head.</div>
 <div class="pie"><button class="lei" data-c="c19">Mark as read</button><a href="#en-c20">Next: Glossary →</a></div>
 </section>
 
@@ -4443,7 +4453,7 @@ dist.destroy_process_group()</code></pre>
 </ul>
 <h3>Training models for real</h3>
 <ul>
-<li><a href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook">The Smol Training Playbook</a>: how SmolLM3 was trained from start to finish, mistakes included. Required reading.</li>
+<li><a href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook">The Smol Training Playbook</a>: how SmolLM3 was trained from start to finish, mistakes included.</li>
 <li><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">The Ultra-Scale Playbook</a>: parallelism and training on many GPUs.</li>
 <li><a href="https://huggingface.co/blog/smollm3">SmolLM3 · blog</a> and <a href="https://arxiv.org/abs/2502.02737">SmolLM2 · paper</a>.</li>
 <li><a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1">FineWeb · how it was built</a>: the data pipeline explained step by step.</li>
@@ -4505,7 +4515,7 @@ dist.destroy_process_group()</code></pre>
 <li><a href="https://arxiv.org/abs/2512.13961">Olmo 3</a>: report on a fully open model.</li>
 <li><a href="https://arxiv.org/abs/2612.14880">Alfa 1</a>: a small Spanish and English model trained on a consumer GPU.</li>
 <li><a href="https://github.com/huggingface/trl">TRL</a>, <a href="https://github.com/allenai/open-instruct">Open Instruct</a>, <a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> and <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a>.</li>
-<li><a href="https://arxiv.org/abs/2512.16144">INTELLECT-3</a>: large-scale distributed RL.</li>
+<li><a href="https://arxiv.org/abs/2512.16144">INTELLECT-3</a>: large-scale asynchronous RL on a cluster.</li>
 </ul>
 <h3>Inference and edge devices</h3>
 <ul>
