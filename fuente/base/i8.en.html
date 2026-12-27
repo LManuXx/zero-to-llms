@@ -1,0 +1,50 @@
+<section class="cap" id="en-i8" data-t="20. Monitoring: seeing what's going on">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Monitoring: seeing what's going on</h2>
+<div class="corto"><b>In a nutshell</b>Three layers need watching: each node's card, each node's computer and network, and training itself. And since nodes are behind routers, they push their data; the server doesn't pull it.</div>
+<figure>
+<svg aria-label="Mock-up of a monitoring dashboard with active nodes, tokens per second, a loss curve and a node list" role="img" viewBox="0 0 400 280">
+<rect class="bx" height="270" rx="12" width="390" x="5" y="5"></rect>
+<g>
+<rect fill="var(--bg2)" height="62" rx="8" width="115" x="18" y="18"></rect><text class="s" x="28" y="38">active nodes</text><text class="t b sk" style="font-size:24px" x="28" y="68">287</text>
+<rect fill="var(--bg2)" height="62" rx="8" width="115" x="142" y="18"></rect><text class="s" x="152" y="38">total tokens/s</text><text class="t b sk" style="font-size:24px" x="152" y="68">1.9 M</text>
+<rect fill="var(--bg2)" height="62" rx="8" width="115" x="266" y="18"></rect><text class="s" x="276" y="38">last sync</text><text class="t b pk" style="font-size:24px" x="276" y="68">41 s</text>
+</g>
+<rect fill="var(--bg2)" height="170" rx="8" width="200" x="18" y="92"></rect>
+<text class="s" x="28" y="112">loss</text>
+<path class="ls" d="M30 130 C 60 210, 100 225, 205 238" stroke-width="2.5"></path>
+<path class="lp" d="M120 228l4 -12 4 12" stroke-width="2"></path><text class="s pk" x="132" y="212">spike</text>
+<rect fill="var(--bg2)" height="170" rx="8" width="153" x="228" y="92"></rect>
+<text class="s" x="238" y="112">nodes</text>
+<g class="s"><text x="238" y="138">madrid-07</text><text x="238" y="162">cdmx-31</text><text x="238" y="186">bsas-12</text><text x="238" y="210">sevilla-02</text><text x="238" y="234">bogota-09</text></g>
+<g><circle class="sk" cx="368" cy="134" r="5"></circle><circle class="sk" cx="368" cy="158" r="5"></circle><circle cx="368" cy="182" fill="#ffd166" r="5"></circle><circle class="sk" cx="368" cy="206" r="5"></circle><circle class="pk" cx="368" cy="230" r="5"></circle></g>
+</svg>
+<figcaption>A mock-up of what the dashboard could look like. The data is made up. Yellow: slow node. Pink: node down.</figcaption>
+</figure>
+<h3>The three layers</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Layer</th><th>What to measure</th><th>Typical tool</th></tr></thead>
+<tbody>
+<tr><td>GPU</td><td>Temperature, power, utilization, memory, clock speed, whether it's slowing down from heat (throttling)</td><td>nvidia-smi, DCGM exporter</td></tr>
+<tr><td>Computer and network</td><td>CPU, RAM, disk, upload and download, latency to the coordinator</td><td>node_exporter</td></tr>
+<tr><td>Training</td><td>Loss, tokens per second, sync time, size of each node's changes, live nodes</td><td>Custom metrics, W&amp;B</td></tr>
+</tbody></table></div>
+<pre><code># quickest way to start: query the card every 5 seconds
+nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memory.used,clocks.sm \
+  --format=csv -l 5</code></pre>
+<h3>Push instead of pull</h3>
+<p>Prometheus, the most widely used metrics system, normally <i>pulls</i> from each machine. But the server can't get into people's homes (the router won't let it). So here it works the other way round: the node <b>pushes</b> its metrics to the server every so often. Options: an agent on the node that forwards (remote write), a gateway that receives metrics (Pushgateway) or sending them to the coordinator along with the heartbeats.</p>
+<h3>Alerts that are useful</h3>
+<ul>
+<li>The loss jumps suddenly or "NaN" (not a number) appears: something has blown up.</li>
+<li>The changes a node sends are much bigger than everyone else's: faulty or cheating node.</li>
+<li>A sync round takes three times longer than usual.</li>
+<li>More than 20% of nodes drop out in a short time: probably a central fault (a bad update, the coordinator), not theirs.</li>
+<li>A card goes above 85 °C or slows down from heat: warn the volunteer.</li>
+</ul>
+<h3>A dashboard for volunteers</h3>
+<p>As well as the internal dashboard, a public one is very motivating: how many cards there are, tokens processed, how the loss is falling and a leaderboard of who contributes most. But carefully: no IPs, precise locations or real names without permission.</p>
+<details><summary>Review: why do nodes push their metrics instead of the server pulling them?</summary><p>Because the server can't open connections to the nodes: home routers don't allow it.</p></details>
+<details><summary>Review: what does it mean if a node sends much bigger changes than the others?</summary><p>That it may be faulty or cheating. It should be checked and set aside if necessary.</p></details>
+<div class="pie"><button class="lei" data-c="i8">Mark as read</button><a href="#en-i9">Next: Security and trust →</a></div>
+</section>

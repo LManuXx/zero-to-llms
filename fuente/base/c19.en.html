@@ -1,0 +1,47 @@
+<section class="cap" id="en-c19" data-t="31. How the teams are organized">
+<p class="kicker">Part VI · Practice</p>
+<h2>How the teams are organized</h2>
+<div class="corto"><b>In a nutshell</b>One way to organize a collaborative project is to split it into teams that move forward in parallel: infrastructure, data and evaluation, and research and training. They all depend on each other, and in every one there's room for people who are still learning.</div>
+<figure>
+<svg aria-label="Example project teams: data and evaluation, research and training, on top of infrastructure" role="img" viewBox="0 0 400 230">
+<g text-anchor="middle">
+<rect class="sk" height="80" rx="12" width="180" x="10" y="20"></rect><text class="t b" style="fill:var(--bg)" x="100" y="52">data and evaluation</text><text class="s b" style="fill:var(--bg)" x="100" y="72">what the model learns</text><text class="s b" style="fill:var(--bg)" x="100" y="88">and how it's measured</text>
+<rect class="pk" height="80" rx="12" width="180" x="210" y="20"></rect><text class="t b" style="fill:var(--bg)" x="300" y="52">research</text><text class="s b" style="fill:var(--bg)" x="300" y="72">how it's trained:</text><text class="s b" style="fill:var(--bg)" x="300" y="88">recipe and experiments</text>
+<rect fill="#4f7aa3" height="60" rx="12" width="380" x="10" y="130"></rect><text class="t b" x="200" y="157">infrastructure</text><text class="s" x="200" y="177">nodes, network, queue, storage, monitoring</text>
+</g>
+<path class="ls" d="M190 60h20" marker-end="url(#a)"></path><path class="lp" d="M210 70h-20" marker-end="url(#ap)"></path>
+<path class="lm" d="M100 102v26M300 102v26"></path>
+<text class="s" text-anchor="middle" x="200" y="215">data feeds the experiments; experiments ask for new data</text>
+</svg>
+<figcaption>The two teams at the top decide what gets done; infrastructure makes it possible.</figcaption>
+</figure>
+<div class="tw"><table class="stack">
+<thead><tr><th>Team</th><th>What it builds</th><th>Chapters</th></tr></thead>
+<tbody>
+<tr><td>Infrastructure</td><td>Node client, image and updates, coordinator and queue, network, checkpoints, monitoring, security</td><td>[[xgpu]]–[[xrl]], [[i1]]–[[i9]]</td></tr>
+<tr><td>Data and evaluation</td><td>Sources and licences, cleaning pipeline, tokenizer, synthetic data, Spanish exams and results dashboard</td><td>[[i6]]–[[yage]]</td></tr>
+<tr><td>Research and training</td><td>Base recipe, ablations, choice of framework, main training run and post-training</td><td>[[r1]]–[[zpap]]</td></tr>
+<tr><td>Community (people lending their GPU)</td><td>Run the client, report problems and measure their hardware</td><td>[[i2]], [[c18]]</td></tr>
+</tbody></table></div>
+<h3>Practice ideas, depending on your interests</h3>
+<p><b>Infrastructure</b></p>
+<ul>
+<li>A script that generates a node profile (card, free VRAM, real performance, upload, system) and sends it as JSON.</li>
+<li>The node's base Docker image, with installation guides for Linux and WSL2.</li>
+<li>A test environment with docker compose: a fake coordinator, 10 nodes and <code>tc netem</code> to simulate homes.</li>
+</ul>
+<p><b>Data and evaluation</b></p>
+<ul>
+<li>Download a sample of Spanish FineWeb2 and FineWeb2-HQ, and compare them by eye and with statistics.</li>
+<li>Train a tokenizer for Spanish and English and measure how many tokens per word it produces compared with others.</li>
+<li>Run Spanish Bench and part of IberoBench on two existing small models, to have reference points.</li>
+</ul>
+<p><b>Research and training</b></p>
+<ul>
+<li>Train a small nanochat on Spanish data and document everything.</li>
+<li>First ablation: AdamW versus Muon on a 150M model.</li>
+<li>Simulate DiLoCo with several processes and measure how much is lost compared with normal training.</li>
+</ul>
+<div class="nota"><b>Important.</b> In a shared project it helps if every task ends in something others can reuse: a script, a table, a short report. That way knowledge doesn't stay in one person's head.</div>
+<div class="pie"><button class="lei" data-c="c19">Mark as read</button><a href="#en-c20">Next: Glossary →</a></div>
+</section>

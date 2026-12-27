@@ -1,0 +1,51 @@
+<section class="cap" id="en-m1" data-t="9. A model's life, seen from the infrastructure">
+<p class="kicker">Part II · Just enough LLMs</p>
+<h2>A model's life, seen from the infrastructure</h2>
+<div class="corto"><b>In a nutshell</b>A model goes through four stages: preparing data, pretraining, post-training and evaluation. Each one asks very different things of the infrastructure, and only one needs the graphics cards to be synchronized.</div>
+<figure>
+<svg aria-label="Stages of a model's life and what each asks of the infrastructure" role="img" viewBox="0 0 400 250">
+<g text-anchor="middle">
+<rect class="sk" height="50" opacity=".75" rx="10" width="90" x="5" y="20"></rect><text class="t b" style="fill:var(--bg)" x="50" y="50">data</text>
+<path class="ls" d="M97 45h6" marker-end="url(#a)"></path>
+<rect class="pk" height="50" rx="10" width="90" x="105" y="20"></rect><text class="t b" style="fill:var(--bg)" x="150" y="42">pre-</text><text class="t b" style="fill:var(--bg)" x="150" y="60">training</text>
+<path class="ls" d="M197 45h6" marker-end="url(#a)"></path>
+<rect class="sk" height="50" rx="10" width="90" x="205" y="20"></rect><text class="t b" style="fill:var(--bg)" x="250" y="42">post-</text><text class="t b" style="fill:var(--bg)" x="250" y="60">training</text>
+<path class="ls" d="M297 45h6" marker-end="url(#a)"></path>
+<rect class="sk" height="50" opacity=".75" rx="10" width="90" x="305" y="20"></rect><text class="t b" style="fill:var(--bg)" x="350" y="50">evaluate</text>
+</g>
+<g class="s" text-anchor="middle">
+<text x="50" y="100">separate tasks</text><text x="50" y="118">lots of disk</text><text x="50" y="136">CPU and GPU</text><text x="50" y="154">any GPU</text>
+<text class="pk b" x="150" y="100">synchronized</text><text x="150" y="118">network-heavy</text><text x="150" y="136">16 GB+ GPUs</text><text x="150" y="154">weeks</text>
+<text x="250" y="100">mix:</text><text x="250" y="118">generation</text><text x="250" y="136">+ training</text><text x="250" y="154">synchronized</text>
+<text x="350" y="100">separate tasks</text><text x="350" y="118">little network</text><text x="350" y="136">any GPU</text><text x="350" y="154">hours</text>
+</g>
+<rect class="bx" height="56" rx="10" width="390" x="5" y="180"></rect>
+<text class="t" text-anchor="middle" x="200" y="204">only pretraining requires all the</text><text class="t" text-anchor="middle" x="200" y="224">graphics cards to work in step</text>
+</svg>
+<figcaption>Almost all the work can be split into independent tasks. Only one part needs fine coordination.</figcaption>
+</figure>
+<h3>1. Preparing data</h3>
+<p>A huge chunk of the internet is downloaded, cleaned, deduplicated, filtered for quality and split into tokens. Each document is processed separately, so it distributes easily. What it needs most is disk and download bandwidth. You'll see it in depth in chapter [[i6]].</p>
+<h3>2. Pretraining</h3>
+<p>The model reads trillions of tokens trying to guess the next one. This is the expensive stage: it takes almost all the compute. And it's the only one where all the graphics cards have to agree every so often, because they're all training <i>the same</i> model.</p>
+<p>The calculation to know by heart:</p>
+<div class="f">operaciones ≈ 6 × parámetros × tokens</div>
+<p>Today's small models read an enormous amount: SmolLM3 (3 billion parameters) read 11 trillion tokens; LFM2.5-350M, 28 trillion. With home graphics cards you can read quite a bit less. That's why data quality matters so much.</p>
+<p>It's done in stages: first lots of general text, then a phase with the best data (code, math, very good texts) and finally long texts to extend the model's memory.</p>
+<h3>3. Post-training</h3>
+<p>Turns the model, which can only continue texts, into an assistant. It has three typical parts:</p>
+<ul>
+<li><b>Examples (SFT):</b> thousands of sample conversations. It's normal training, but short.</li>
+<li><b>Preferences (DPO):</b> pairs of answers and which one is better.</li>
+<li><b>Practice with rewards (RL):</b> the model tries to solve problems whose answers can be checked (math, code) and whatever gets it right is reinforced. Here most of the work is <i>generating</i> attempts, and that can be split into separate tasks.</li>
+</ul>
+<h3>Distillation: the shortcut</h3>
+<p>A large model (teacher) teaches a small one (student). Instead of giving it just the correct word, it passes on the probabilities of all the options. The student learns much more from each token. That's how almost all good small models are made today.</p>
+<p>For the infrastructure this means two things: computing what the teacher would say is separate work (good for small cards), but storing it takes a huge amount of space. The 32 most likely options per token are about 200 bytes. For a trillion tokens, about 200 TB.</p>
+<h3>4. Evaluation</h3>
+<p>Batteries of exams (multiple-choice questions, math problems, code) are run to see whether the model is improving. Each exam is independent, so it distributes well. It's done many times during training, on the intermediate checkpoints.</p>
+<div class="nota"><b>Important for the infrastructure.</b> There are two very different kinds of work. <b>Separate work</b> (data, teacher, generation, exams) is distributed like SETI@home: each node does its task and returns it. <b>Synchronized work</b> (training the model) needs everyone to agree. They're two different systems, and it's best to build them separately.</div>
+<details><summary>Review: which stage needs the graphics cards to be synchronized?</summary><p>Training the model (pretraining above all). The rest can be split into independent tasks.</p></details>
+<details><summary>Review: how many operations does it cost to train 1 billion parameters on a trillion tokens?</summary><p>6 × 10⁹ × 10¹² = 6 × 10²¹.</p></details>
+<div class="pie"><button class="lei" data-c="m1">Mark as read</button><a href="#en-i1">Next: The infrastructure map →</a></div>
+</section>

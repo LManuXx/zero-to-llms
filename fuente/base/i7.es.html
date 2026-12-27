@@ -1,0 +1,50 @@
+<section class="cap" id="i7" data-t="19. Checkpoints y reparto de pesos">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Checkpoints y reparto de pesos</h2>
+<div class="corto"><b>En pocas palabras</b>Un checkpoint es una foto completa del entrenamiento para poder seguir si algo falla. Ocupa varias veces el modelo. Y repartir los pesos nuevos a cientos de nodos es un problema de red en sí mismo.</div>
+<h3>Qué hay en un checkpoint</h3>
+<div class="tw"><table>
+<thead><tr><th>Contenido</th><th>Modelo de 1.000 millones</th></tr></thead>
+<tbody>
+<tr><td>Pesos en BF16</td><td>2 GB</td></tr>
+<tr><td>Copia de pesos en FP32</td><td>4 GB</td></tr>
+<tr><td>Estado de AdamW (dos números por peso)</td><td>8 GB</td></tr>
+<tr><td>Paso, posición en los datos, semillas, configuración</td><td>unos KB</td></tr>
+<tr><td><b>Total</b></td><td><b>~14 GB</b></td></tr>
+</tbody></table></div>
+<p>Con DiLoCo hay dos tipos. El <b>global</b> (pesos comunes y la inercia del optimizador externo) lo guarda el coordinador. El <b>local</b> (el estado del optimizador de cada nodo) puede perderse sin drama: un nodo que vuelve empieza desde los pesos comunes.</p>
+<h3>Cada cuánto</h3>
+<p>Guardar cada poco protege más pero cuesta tiempo y disco. Una regla práctica: después de cada ronda de sincronización, el global; y conservar los últimos N más algunos «hitos» (cada 10.000 pasos, por ejemplo) para siempre.</p>
+<ul>
+<li><b>Guardado en segundo plano:</b> se copia el estado a la RAM y se escribe a disco mientras el entrenamiento sigue.</li>
+<li><b>Huella de cada fichero:</b> un checkpoint corrupto es peor que no tenerlo. Siempre SHA-256, siempre comprobado al cargar.</li>
+<li><b>Probar la recuperación:</b> un checkpoint que nunca se ha cargado no es un checkpoint. Hay que ensayar «matar todo y seguir».</li>
+</ul>
+<div class="ej"><b>Ejemplo.</b> Es como actualizar el móvil: el sistema nuevo se instala aparte y solo se cambia cuando está completo y comprobado. Si algo falla, sigues con el anterior.</div><h3>Repartir los pesos nuevos</h3>
+<p>Tras cada ronda, todos los nodos necesitan los pesos comunes nuevos. Si todos los piden a un servidor:</p>
+<figure>
+<svg viewBox="0 0 400 220" role="img" aria-label="Reparto en estrella desde un servidor frente a reparto en árbol entre nodos">
+<text x="100" y="20" text-anchor="middle" class="t b">Todos al servidor</text>
+<rect x="75" y="35" width="50" height="30" rx="6" class="pk"/>
+<g class="sk"><circle cx="20" cy="150" r="10"/><circle cx="50" cy="150" r="10"/><circle cx="80" cy="150" r="10"/><circle cx="110" cy="150" r="10"/><circle cx="140" cy="150" r="10"/><circle cx="170" cy="150" r="10"/></g>
+<path d="M90 67L22 138M95 67L52 138M98 67L80 138M102 67L110 138M105 67L140 138M110 67L168 138" class="lp"/>
+<text x="100" y="185" text-anchor="middle" class="s">el servidor manda</text><text x="100" y="201" text-anchor="middle" class="s">N copias</text>
+<text x="300" y="20" text-anchor="middle" class="t b">En árbol</text>
+<rect x="275" y="35" width="50" height="30" rx="6" class="pk"/>
+<g class="sk"><circle cx="250" cy="100" r="10"/><circle cx="350" cy="100" r="10"/><circle cx="225" cy="150" r="10"/><circle cx="270" cy="150" r="10"/><circle cx="330" cy="150" r="10"/><circle cx="375" cy="150" r="10"/></g>
+<path d="M290 67L254 90M310 67L346 90M246 110L229 140M254 110L267 140M346 110L333 140M354 110L372 140" class="ls"/>
+<text x="300" y="185" text-anchor="middle" class="s">cada nodo reenvía</text><text x="300" y="201" text-anchor="middle" class="s">a otros dos</text>
+</svg>
+<figcaption>En árbol, el servidor solo manda un par de copias y los propios nodos se reparten el trabajo.</figcaption>
+</figure>
+<p>Las cuentas: 300 nodos × 2 GB = 600 GB por ronda. Con un servidor de 1 Gbit/s de subida (125 MB/s), son 80 minutos. Inviable si las rondas duran media hora.</p>
+<ul>
+<li><b>Árbol:</b> el servidor manda a unos pocos, que reenvían a otros. Prime Intellect usó un sistema así (shardcast) en INTELLECT-2.</li>
+<li><b>Entre pares, tipo BitTorrent:</b> el fichero se parte en trozos y cada nodo descarga y sirve trozos a la vez.</li>
+<li><b>Mandar solo la diferencia:</b> si los nodos ya tienen los pesos anteriores, basta con mandar el cambio, que además se puede comprimir.</li>
+<li><b>Almacenamiento con CDN:</b> subir los pesos a un almacenamiento de objetos con red de distribución, y que cada nodo descargue de ahí.</li>
+</ul>
+<details><summary>Repaso: ¿por qué el checkpoint ocupa unas 7 veces más que los pesos en BF16?</summary><p>Porque incluye la copia en FP32 y el estado del optimizador, además de los pesos.</p></details>
+<details><summary>Repaso: ¿por qué no basta con que todos descarguen los pesos de un servidor?</summary><p>Porque el servidor tendría que mandar una copia por nodo: con 300 nodos y 2 GB, 600 GB por ronda.</p></details>
+<div class="pie"><button class="lei" data-c="i7">Marcar como leído</button><a href="#i8">Siguiente: Monitorización: ver qué pasa →</a></div>
+</section>

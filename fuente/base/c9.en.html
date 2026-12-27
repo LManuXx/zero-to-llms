@@ -1,0 +1,40 @@
+<section class="cap" id="en-c9" data-t="8. Architecture variants">
+<p class="kicker">Part II · Just enough LLMs</p>
+<h2>Architecture variants</h2>
+<div class="corto"><b>In a nutshell</b>Almost every improvement to the Transformer aims at the same thing: using less memory, computing less or running faster on small devices.</div>
+<h3>Attention that takes up less</h3>
+<ul>
+<li><b>GQA:</b> several heads share the same keys and values. If 4 heads share, the KV cache is 4 times smaller. It's the norm today.</li>
+<li><b>MLA</b> (DeepSeek): compresses keys and values, like a ZIP, and decompresses them when used.</li>
+<li><b>Sliding window:</b> some layers only look at the last N words, not the whole text.</li>
+</ul>
+<h3>Mixture of Experts: many specialists</h3>
+<p>Instead of a single "MLP" network per block, there are many: the <b>experts</b>. A small <b>router</b> decides, for each word, which 2 or 3 experts process it. The rest sit idle.</p>
+<figure>
+<svg aria-label="A router sends a token to two of eight experts" role="img" viewBox="0 0 400 210">
+<rect class="pk" height="40" rx="8" width="70" x="10" y="85"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="45" y="110">"cat"</text>
+<path class="ls" d="M82 105h28" marker-end="url(#a)"></path>
+<rect class="bx" height="50" rx="10" width="80" x="112" y="80"></rect><text class="t b" text-anchor="middle" x="152" y="110">router</text>
+<g class="bx"><rect height="18" rx="5" width="130" x="250" y="8"></rect><rect height="18" rx="5" width="130" x="250" y="56"></rect><rect height="18" rx="5" width="130" x="250" y="80"></rect><rect height="18" rx="5" width="130" x="250" y="128"></rect><rect height="18" rx="5" width="130" x="250" y="152"></rect><rect height="18" rx="5" width="130" x="250" y="176"></rect></g>
+<g class="sk"><rect height="18" rx="5" width="130" x="250" y="32"></rect><rect height="18" rx="5" width="130" x="250" y="104"></rect></g>
+<g class="s"><text text-anchor="middle" x="315" y="21">expert 1</text><text text-anchor="middle" x="315" y="69">expert 3</text><text text-anchor="middle" x="315" y="93">expert 4</text><text text-anchor="middle" x="315" y="141">expert 6</text><text text-anchor="middle" x="315" y="165">expert 7</text><text text-anchor="middle" x="315" y="189">expert 8</text></g>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle"><text x="315" y="45">2 · animals</text><text x="315" y="117">5 · nouns</text></g>
+<path class="ls" d="M194 98L246 44M194 108L246 112" marker-end="url(#a)"></path>
+</svg>
+<figcaption>Only 2 of the 8 experts work. The specialties in the drawing are illustrative: in reality they aren't so clear-cut.</figcaption>
+</figure>
+<div class="ej"><b>Example.</b> A hospital with lots of specialists. Reception (the router) sends you to the cardiologist and the gastroenterologist, not to all 40 doctors. The hospital "knows" a huge amount, but only two doctors see you.</div>
+<p>So DeepSeek-V3 has 671 billion knobs, but each word only uses about 37 billion. It computes like a mid-sized model and knows like a huge one.</p>
+<p>The catch: all the experts have to be loaded in memory, even when idle. On home graphics cards with little memory, that's a problem.</p>
+<h3>Hybrids: it's not all attention</h3>
+<p>Since attention gets more expensive with the square of the text, people look for alternatives that carry a kind of fixed-size "summary" instead of looking at everything:</p>
+<ul>
+<li><b>SSM</b> (like Mamba): they read along and update a state, like someone taking notes.</li>
+<li><b>Short convolutions:</b> each word only looks at its close neighbours, through a filter. Liquid AI built its LFM2 models mainly from these plus a few attention layers. It measured speed directly on phones and laptops, and got up to twice the CPU speed of other models its size.</li>
+</ul>
+<h3>Predicting several words at once</h3>
+<p>With <b>MTP</b> (multi-token prediction), the model learns to guess the next word and also the 2 or 3 after it. DeepSeek found it learns better that way. And at inference time it helps go faster (you'll see it in chapter [[c17]]).</p>
+<details><summary>Review: an MoE model has 30 billion knobs and 3 billion active. What does it use like a big model and what like a small one?</summary><p>Memory like a big one (everything has to be loaded). Compute per word like a small one.</p></details>
+<details><summary>Review: what are GQA and MLA trying to achieve?</summary><p>A smaller KV cache.</p></details>
+<div class="pie"><button class="lei" data-c="c9">Mark as read</button><a href="#en-m1">Next: A model's life, seen from the infrastructure →</a></div>
+</section>

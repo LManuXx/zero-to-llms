@@ -1,0 +1,4 @@
+lr         0.001    0.003     0.01     0.03
+adamw      2.224    1.968    1.784    1.781
+muon       2.175    1.869    1.668    1.694
+AdamW lr=3e-3 schedules: const 1.968   cosine 2.138   WSD 1.968

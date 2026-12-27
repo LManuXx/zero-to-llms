@@ -1,0 +1,47 @@
+<section class="cap" id="en-d2" data-t="24. Tools for preparing data">
+<p class="kicker">Part IV · Data and evaluation</p>
+<h2>Tools for preparing data</h2>
+<div class="corto"><b>In a nutshell</b>Almost the whole cleaning funnel is already implemented in open tools. You can use them on one computer, on a cluster or spread across a task queue.</div>
+<h3>The big tools</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Tool</th><th>By</th><th>What for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/huggingface/datatrove">datatrove</a></td><td>Hugging Face</td><td>Data pipelines at scale: read, filter, deduplicate and write. FineWeb and FineWeb2 were built with it</td></tr>
+<tr><td><a href="https://github.com/huggingface/fineweb-2">fineweb-2</a></td><td>Hugging Face</td><td>The exact FineWeb2 pipeline, with per-language settings. Perfect for copying</td></tr>
+<tr><td><a href="https://github.com/NVIDIA-NeMo/Curator">NeMo Curator</a></td><td>NVIDIA</td><td>The same, GPU-accelerated: exact, near-duplicate (MinHash) and semantic deduplication, quality classifiers, personal data and decontamination</td></tr>
+<tr><td><a href="https://github.com/epfml/fineweb2-hq">fineweb2-hq</a></td><td>EPFL</td><td>The code for FineWeb2-HQ's multilingual quality classifier</td></tr>
+<tr><td>Olmo 3 tools</td><td>Ai2</td><td>datamap-rs (data processing), duplodocus (duplicates), decon (removing exams from the data)</td></tr>
+</tbody></table></div>
+<h3>Useful odds and ends</h3>
+<ul>
+<li><b>trafilatura:</b> extracts the main text from an HTML page.</li>
+<li><b>Language detectors:</b> fastText and GlotLID. They tell Spanish apart from close languages like Galician or Catalan, which matters a lot here.</li>
+<li><b>datasketch:</b> MinHash in Python, for understanding and prototyping deduplication.</li>
+<li><b>tokenizers</b> (Hugging Face) and <b>SentencePiece:</b> for training a custom tokenizer.</li>
+<li><b>datasets</b> (Hugging Face): read huge datasets in parts (streaming), without downloading them whole.</li>
+<li><b>distilabel:</b> synthetic data pipelines with models (rewrite, generate, score).</li>
+<li><b>Argilla:</b> human annotation. Ideal for the community to review samples, score quality or write examples.</li>
+</ul>
+<h3>How it fits the task queue</h3>
+<figure>
+<svg aria-label="The data pipeline split into tasks for the queue" role="img" viewBox="0 0 400 200">
+<g text-anchor="middle">
+<rect class="bx" height="44" rx="8" width="90" x="5" y="20"></rect><text class="t b" x="50" y="40">extract</text><text class="s" x="50" y="56">CPU</text>
+<rect class="bx" height="44" rx="8" width="90" x="105" y="20"></rect><text class="t b" x="150" y="40">language</text><text class="s" x="150" y="56">CPU</text>
+<rect class="bx" height="44" rx="8" width="90" x="205" y="20"></rect><text class="t b" x="250" y="40">filters</text><text class="s" x="250" y="56">CPU</text>
+<rect class="sk" height="44" rx="8" width="90" x="305" y="20"></rect><text class="t b" style="fill:var(--bg)" x="350" y="40">quality</text><text class="s b" style="fill:var(--bg)" x="350" y="56">small GPU</text>
+<rect class="pk" height="44" rx="8" width="190" x="105" y="110"></rect><text class="t b" style="fill:var(--bg)" x="200" y="130">remove duplicates</text><text class="s b" style="fill:var(--bg)" x="200" y="146">fingerprints + buckets</text>
+</g>
+<path class="ls" d="M97 42h6M197 42h6M297 42h6" marker-end="url(#a)"></path>
+<path class="ls" d="M350 66 C 350 100, 320 120, 298 128" marker-end="url(#a)"></path>
+<text class="s" text-anchor="middle" x="200" y="185">each box: thousands of separate tasks, one per shard</text>
+</svg>
+<figcaption>Only deduplication needs to see data from several shards at once; everything else is independent work.</figcaption>
+</figure>
+<p>One option is not to reinvent: take the steps from datatrove or the FineWeb2 pipeline, wrap each step so it processes one shard, and put those jobs in a queue. Nodes without a graphics card or with small ones do almost all of it.</p>
+<h3>Protecting the exams</h3>
+<p>Before training, search the data for any piece of the exams that will be used (chapter [[d3]]) and remove it. Tools like decon (Ai2) or NeMo Curator's decontamination modules automate this.</p>
+<details><summary>Review: which tool would you use to copy the FineWeb2 pipeline as is?</summary><p>Hugging Face's fineweb-2 repository, built on datatrove.</p></details>
+<details><summary>Review: what is Argilla for?</summary><p>For community members to review, score or write data examples.</p></details>
+<div class="pie"><button class="lei" data-c="d2">Mark as read</button><a href="#en-d3">Next: Evaluation in practice →</a></div>
+</section>

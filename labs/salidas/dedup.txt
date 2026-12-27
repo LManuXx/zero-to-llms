@@ -1,0 +1,10 @@
+documents: 1782 (1582 originals + 100 exact + 100 near copies)
+exact dedup removes: 100
+MinHash LSH threshold 0.5 removes 198 copies of 200, and 0 originals by mistake
+MinHash LSH threshold 0.7 removes 130 copies of 200, and 0 originals by mistake
+MinHash LSH threshold 0.9 removes 100 copies of 200, and 0 originals by mistake
+b=14 r=8  similarity 0.3 -> caught with p = 0.001
+b=14 r=8  similarity 0.5 -> caught with p = 0.053
+b=14 r=8  similarity 0.7 -> caught with p = 0.565
+b=14 r=8  similarity 0.8 -> caught with p = 0.924
+b=14 r=8  similarity 0.9 -> caught with p = 1.000

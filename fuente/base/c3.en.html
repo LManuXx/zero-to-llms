@@ -1,0 +1,82 @@
+<section class="cap" id="en-c3" data-t="3. Neural networks and backprop">
+<p class="kicker">Part I · Just enough machine learning</p>
+<h2>Neural networks and backprop</h2>
+<div class="corto"><b>In a nutshell</b>A neural network is several layers of multiplications with a "bend" between them. To train it, the error is passed backwards, layer by layer, to work out how much each knob is to blame.</div>
+<h3>Stacked layers</h3>
+<p>A neural network is a chain of linear layers like the ones in the previous chapter. Each circle in the drawing is a "neuron": a number. Each line is a weight connecting two neurons.</p>
+<figure>
+<svg aria-label="Neural network with an input, two hidden layers and an output" role="img" viewBox="0 0 400 220">
+<g class="lm" opacity=".8">
+<path d="M60 60L170 40M60 60L170 90M60 60L170 140M60 60L170 190M60 110L170 40M60 110L170 90M60 110L170 140M60 110L170 190M60 160L170 40M60 160L170 90M60 160L170 140M60 160L170 190"></path>
+<path d="M170 40L280 65M170 40L280 115M170 40L280 165M170 90L280 65M170 90L280 115M170 90L280 165M170 140L280 65M170 140L280 115M170 140L280 165M170 190L280 65M170 190L280 115M170 190L280 165"></path>
+<path d="M280 65L370 90M280 115L370 90M280 165L370 90M280 65L370 140M280 115L370 140M280 165L370 140"></path>
+</g>
+<g class="sk"><circle cx="60" cy="60" r="13"></circle><circle cx="60" cy="110" r="13"></circle><circle cx="60" cy="160" r="13"></circle></g>
+<g class="pk"><circle cx="170" cy="40" r="13"></circle><circle cx="170" cy="90" r="13"></circle><circle cx="170" cy="140" r="13"></circle><circle cx="170" cy="190" r="13"></circle><circle cx="280" cy="65" r="13"></circle><circle cx="280" cy="115" r="13"></circle><circle cx="280" cy="165" r="13"></circle></g>
+<g class="sk"><circle cx="370" cy="90" r="13"></circle><circle cx="370" cy="140" r="13"></circle></g>
+<g class="s" text-anchor="middle"><text x="60" y="210">input</text><text x="225" y="216">hidden layers</text><text x="370" y="180">output</text></g>
+</svg>
+<figcaption>Each line is a weight. Here there are 3·4 + 4·3 + 3·2 = 30. An LLM has billions.</figcaption>
+</figure>
+<h3>The "bend": the activation</h3>
+<p>If you only stack multiplications, all together they're still a single multiplication. It's like putting two magnifying glasses in a row: they're equivalent to one stronger glass. You gain nothing new.</p>
+<p>That's why, between layers, each number goes through a function that "bends" the line. The simplest is called <b>ReLU</b>: if the number is negative, it sets it to zero; if it's positive, it leaves it as is.</p>
+<figure>
+<svg aria-label="Plot of a straight line and of the ReLU function" role="img" viewBox="0 0 400 160">
+<g transform="translate(20 10)">
+<path class="lm" d="M0 120H160M80 0V140"></path><path class="ls" d="M10 135L150 5" stroke-width="3"></path>
+<text class="s" text-anchor="middle" x="80" y="150">line: no bend</text>
+</g>
+<g transform="translate(220 10)">
+<path class="lm" d="M0 120H160M80 0V140"></path><path class="lp" d="M5 120H80L150 50" stroke-width="3"></path>
+<text class="s" text-anchor="middle" x="80" y="150">ReLU: bends at zero</text>
+</g>
+</svg>
+<figcaption>With many small bends combined, the network can imitate almost any shape.</figcaption>
+</figure>
+<p>LLMs use smoother versions (GELU, SiLU, SwiGLU), but the idea is the same. With enough layers and bends, the network can approximate almost anything. Just as with enough straight segments you can draw a curve.</p>
+<h3>Forwards and backwards</h3>
+<figure>
+<svg aria-label="Forward from left to right and backward from right to left" role="img" viewBox="0 0 400 170">
+<g><rect class="bx" height="50" rx="8" width="70" x="10" y="55"></rect><text class="t" text-anchor="middle" x="45" y="85">layer 1</text>
+<rect class="bx" height="50" rx="8" width="70" x="110" y="55"></rect><text class="t" text-anchor="middle" x="145" y="85">layer 2</text>
+<rect class="bx" height="50" rx="8" width="70" x="210" y="55"></rect><text class="t" text-anchor="middle" x="245" y="85">layer 3</text>
+<rect class="pk" height="50" rx="8" width="80" x="310" y="55"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="350" y="85">error</text></g>
+<path class="ls" d="M45 48 C 80 10, 110 10, 140 48M145 48 C 180 10, 210 10, 240 48M245 48 C 280 10, 310 10, 345 48" marker-end="url(#a)"></path>
+<text class="t" text-anchor="middle" x="200" y="20">forward: compute the answer</text>
+<path class="lp" d="M345 112 C 310 150, 280 150, 250 112M240 112 C 210 150, 180 150, 150 112M140 112 C 110 150, 80 150, 50 112" marker-end="url(#ap)"></path>
+<text class="t" text-anchor="middle" x="200" y="165">backward: share out the blame</text>
+</svg>
+<figcaption>First you compute forwards. Then the error travels backwards to work out how much to adjust each layer.</figcaption>
+</figure>
+<ul>
+<li><b>Forward:</b> the example goes in, passes through every layer and an answer comes out. It's compared with the correct one and you get the error. Along the way the intermediate results, the <b>activations</b>, are saved.</li>
+<li><b>Backward:</b> the error propagates from the last layer to the first. Each layer works out how much each of its weights is to blame. This sharing out of blame is called <b>backpropagation</b> or <b>backprop</b>.</li>
+</ul>
+<div class="ej"><b>Example.</b> An assembly line produces a car with a crooked door. To fix it, you go backwards: did the person who fitted it bend it, was the panel already bad, or was the mould wrong? Each station gets its share of the blame and corrects a little.</div>
+<div class="nota"><b>Important.</b> The backward pass costs roughly twice as much as the forward one. And storing the activations takes a lot of memory. That's why training is much more expensive than using the model.</div>
+<h3>You don't have to compute anything by hand</h3>
+<p>PyTorch records every operation you do. When you call <code>loss.backward()</code>, it walks that list in reverse and computes all the gradients on its own. This is called <b>autograd</b>. You only write the forward path.</p>
+<h3>A complete training run in 20 lines</h3>
+<p>This code teaches a small network to draw a sine wave. It has the same five steps as training an LLM:</p>
+<pre><code>import torch, torch.nn as nn
+x = torch.linspace(-3, 3, 512).unsqueeze(1)
+y = torch.sin(x)                            # what we want it to learn
+
+net = nn.Sequential(nn.Linear(1, 64), nn.GELU(),
+                    nn.Linear(64, 64), nn.GELU(),
+                    nn.Linear(64, 1))
+opt = torch.optim.AdamW(net.parameters(), lr=1e-2)
+
+for step in range(2000):
+    pred = net(x)                           # 1. forward
+    loss = ((pred - y)**2).mean()           # 2. measure the error
+    opt.zero_grad()                         # 3. clear old gradients
+    loss.backward()                         # 4. backward
+    opt.step()                              # 5. turn the knobs
+    if step % 500 == 0:
+        print(step, round(loss.item(), 4))  # watch it go down</code></pre>
+<details><summary>Review: why do you need an activation between layers?</summary><p>Because two multiplications in a row are equivalent to one. The "bend" makes it possible to represent complicated shapes.</p></details>
+<details><summary>Review: what does the backward pass do?</summary><p>It passes the error backwards, layer by layer, to work out how much each weight needs adjusting.</p></details>
+<div class="pie"><button class="lei" data-c="c3">Mark as read</button><a href="#en-c4">Next: Training for real →</a></div>
+</section>

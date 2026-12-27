@@ -1,0 +1,9 @@
+real data: 10683 distinct words in 100000
+replace    gen  1:  8289 distinct words in the model
+replace    gen  2:  7031 distinct words in the model
+replace    gen  5:  5068 distinct words in the model
+replace    gen 10:  3679 distinct words in the model
+accumulate gen  1: 10683 distinct words in the model
+accumulate gen  2: 10683 distinct words in the model
+accumulate gen  5: 10683 distinct words in the model
+accumulate gen 10: 10683 distinct words in the model

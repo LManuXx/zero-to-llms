@@ -1,0 +1,1 @@
+trainable params: 1,163,264 || all params: 56,484,352 || trainable%: 2.0594

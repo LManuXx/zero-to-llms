@@ -1,0 +1,37 @@
+<section class="cap" id="en-r4" data-t="29. Open research directions">
+<p class="kicker">Part V · Research and training</p>
+<h2>Open research directions</h2>
+<div class="corto"><b>In a nutshell</b>With little compute, the edge comes from being smarter: optimizers that learn with less data, better data selection, distillation, compressed communication and well-designed small experiments.</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Direction</th><th>Idea</th><th>Why it matters</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><td>Muon and variants</td><td>Optimizer that orthogonalizes the updates</td><td>Learns with less data and uses less memory than AdamW</td><td>modded-nanogpt (NorMuon), Kimi K2 (MuonClip)</td></tr>
+<tr><td>Minimal communication</td><td>DiLoCo, Streaming DiLoCo, SparseLoCo, MuLoCo</td><td>It's what makes training over the internet viable</td><td><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>, <a href="https://arxiv.org/abs/2508.15706">SparseLoCo</a></td></tr>
+<tr><td>Data selection</td><td>Quality classifiers and searching for the best mix</td><td>With few tokens, every token has to count</td><td>FineWeb2-HQ, RegMix, CLIMB, Olmix</td></tr>
+<tr><td>Tokenizer</td><td>Vocabulary designed for Spanish and English</td><td>More real text for the same compute</td><td>Alfa 1, work on multilingual tokenizers</td></tr>
+<tr><td>Distillation</td><td>Learning from a teacher's probabilities</td><td>More learning per token</td><td>LFM2, Ministral 3</td></tr>
+<tr><td>Hybrid architectures</td><td>Short convolutions or SSMs with little attention</td><td>Faster models on ordinary hardware</td><td>LFM2</td></tr>
+<tr><td>Predicting several tokens</td><td>MTP</td><td>Better learning and faster decoding</td><td>DeepSeek-V3</td></tr>
+<tr><td>Automated research</td><td>Agents that propose and test changes on their own</td><td>Many separate cards = many small experiments in parallel</td><td>"Autoresearch" rounds in nanochat; Prime Intellect with the nanoGPT speedrun</td></tr>
+</tbody></table></div>
+<h3>How to do good research with little</h3>
+<ul>
+<li><b>One thing at a time:</b> each experiment changes a single factor relative to a base recipe.</li>
+<li><b>Well-tuned baselines:</b> modded-nanogpt has shown that a new idea can look better only because the baseline was poorly tuned. Before comparing, tune the baseline.</li>
+<li><b>Proxy models:</b> test on 100–300M what will later be used at 1B, and check in a few cases that the findings hold as it grows.</li>
+<li><b>Reliable evaluation:</b> exams with an early signal, several phrasings and several seeds.</li>
+<li><b>Everything recorded and published:</b> configuration, code, results and failures. An experiment that can't be repeated doesn't count.</li>
+</ul>
+<div class="ej"><b>Example.</b> A 16 GB card can train a 150M model on 3 billion tokens in about a day and a half, if it delivers 20 real TFLOPS (6 × 150 million × 3 billion ≈ 2.7 × 10¹⁸ operations). With 200 cards like that, that's about 130 experiments a day.</div>
+<h3>Ideas for first experiments</h3>
+<ol>
+<li>AdamW versus Muon on a 150M model in Spanish.</li>
+<li>A custom tokenizer versus an existing model's: same loss, how many fewer tokens?</li>
+<li>Spanish FineWeb2 versus FineWeb2-HQ: how much is the quality filter worth?</li>
+<li>Share of English: 0%, 20%, 40%.</li>
+<li>DiLoCo with 4, 16 and 64 simulated nodes: how much is lost compared with normal training?</li>
+</ol>
+<details><summary>Review: why must the baseline be well tuned before comparing a new idea?</summary><p>Because with a poorly tuned baseline any change looks like an improvement.</p></details>
+<details><summary>Review: what advantage does a community with many small cards have for research?</summary><p>It can run many small experiments in parallel.</p></details>
+<div class="pie"><button class="lei" data-c="r4">Mark as read</button><a href="#en-c18">Next: Infrastructure lab →</a></div>
+</section>

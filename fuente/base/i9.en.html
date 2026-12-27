@@ -1,0 +1,50 @@
+<section class="cap" id="en-i9" data-t="21. Security and trust">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Security and trust</h2>
+<div class="corto"><b>In a nutshell</b>Security goes both ways: protecting volunteers from the software they run, and protecting training from bad results some nodes may send.</div>
+<figure>
+<svg aria-label="Security in two directions between the project and the volunteers" role="img" viewBox="0 0 400 200">
+<rect class="pk" height="80" rx="12" width="120" x="10" y="60"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="70" y="96">project</text><text class="s b" style="fill:var(--bg)" text-anchor="middle" x="70" y="116">model and data</text>
+<rect class="sk" height="80" rx="12" width="120" x="270" y="60"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="330" y="96">volunteers</text><text class="s b" style="fill:var(--bg)" text-anchor="middle" x="330" y="116">their computers</text>
+<path class="ls" d="M134 80H266" marker-end="url(#a)" stroke-width="2.5"></path><text class="s" text-anchor="middle" x="200" y="40">the software in their home:</text><text class="s" text-anchor="middle" x="200" y="56">must do no harm</text>
+<path class="lp" d="M266 120H134" marker-end="url(#ap)" stroke-width="2.5"></path><text class="s" text-anchor="middle" x="200" y="152">their results in the model:</text><text class="s" text-anchor="middle" x="200" y="168">must not break it</text>
+</svg>
+<figcaption>Two different problems, with different solutions.</figcaption>
+</figure>
+<h3>Protecting volunteers</h3>
+<ul>
+<li><b>Container and no root:</b> the software runs isolated, as a normal user, with memory and CPU limits, and with access only to a cache folder.</li>
+<li><b>Outgoing connections only:</b> the node doesn't open ports on anyone's router.</li>
+<li><b>Signed images:</b> the node only runs images signed by the project (for example, with cosign). If someone impersonates the registry, the node rejects it.</li>
+<li><b>Open, reviewed code:</b> anyone can see what it runs. Changes are reviewed by at least two people.</li>
+<li><b>Stop button:</b> the volunteer can stop and resume whenever they want, and choose schedules and a power limit.</li>
+</ul>
+<h3>Protecting training</h3>
+<p>A node may send something bad for several reasons: an unstable or overclocked card, a software bug, or someone who wants to ruin the model or slip something into it.</p>
+<ul>
+<li><b>Start with trusted people:</b> at first, a closed list of known participants. Open up gradually.</li>
+<li><b>Random checks:</b> repeat tasks on another node and compare (chapter [[i5]]).</li>
+<li><b>Spot outliers:</b> compare what each node sends with what the others send. If one is way off, it's set aside.</li>
+<li><b>Robust averaging:</b> instead of the normal mean, use the median or a mean that drops the extremes. A single crazy value no longer drags everything along.</li>
+<li><b>Score contributions:</b> measure whether what each node sends lowers the loss on some test data. Templar does this with a system called Gauntlet.</li>
+</ul>
+<figure>
+<svg aria-label="The mean is pulled by a crazy value and the median isn't" role="img" viewBox="0 0 400 170">
+<path class="lm" d="M20 110H380"></path>
+<g class="sk"><circle cx="110" cy="110" r="8"></circle><circle cx="125" cy="110" r="8"></circle><circle cx="135" cy="110" r="8"></circle><circle cx="150" cy="110" r="8"></circle></g>
+<circle class="pk" cx="360" cy="110" r="8"></circle><text class="s pk" text-anchor="end" x="392" y="140">faulty node</text>
+<path class="lp" d="M176 60V100" marker-end="url(#ap)"></path><text class="t pk" text-anchor="middle" x="176" y="50">mean</text>
+<path class="ls" d="M135 150V122" marker-end="url(#a)"></path><text class="t sk" text-anchor="middle" x="135" y="166">median</text>
+</svg>
+<figcaption>A single crazy value pulls the mean far from the group. The median barely notices.</figcaption>
+</figure>
+<div class="ej"><b>Example.</b> It's like asking five people the time: if one says something absurd, you go with what most of them say.</div><h3>Protecting data, keys and people</h3>
+<ul>
+<li><b>No keys on the nodes:</b> results are uploaded with single-use, expiring signed links, not storage credentials.</li>
+<li><b>Minimal personal data:</b> if the project stores emails, IPs or usernames of people in Europe, GDPR applies. The simplest approach is to store the minimum and explain it clearly.</li>
+<li><b>Licences:</b> data and teacher models with licences that allow the intended use, recorded in the manifest.</li>
+</ul>
+<details><summary>Review: why does the median protect better than the mean?</summary><p>Because a single extreme value barely moves it, whereas the mean shifts towards it.</p></details>
+<details><summary>Review: how does a node upload results without having storage keys?</summary><p>With single-use, expiring signed links given to it by the coordinator.</p></details>
+<div class="pie"><button class="lei" data-c="i9">Mark as read</button><a href="#en-c17">Next: Inference and edge devices →</a></div>
+</section>

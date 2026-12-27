@@ -1,0 +1,59 @@
+<section class="cap" id="c15" data-t="14. Entrenar en un clúster">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Entrenar en un clúster</h2>
+<div class="corto"><b>En pocas palabras</b>Para usar muchas gráficas a la vez hay que repartir el trabajo: o cada una con su parte de los datos, o cada una con un trozo del modelo. Repartir obliga a hablar entre ellas, y ahí la red manda.</div>
+<h3>Dos formas básicas de repartir</h3>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="Paralelismo de datos frente a paralelismo de pipeline">
+<text x="100" y="20" text-anchor="middle" class="t b">Repartir los datos</text>
+<g>
+<rect x="15" y="35" width="50" height="70" rx="8" class="sk"/><rect x="75" y="35" width="50" height="70" rx="8" class="sk"/><rect x="135" y="35" width="50" height="70" rx="8" class="sk"/>
+<g class="s b" text-anchor="middle" style="fill:var(--bg)"><text x="40" y="65">modelo</text><text x="40" y="82">entero</text><text x="100" y="65">modelo</text><text x="100" y="82">entero</text><text x="160" y="65">modelo</text><text x="160" y="82">entero</text></g>
+<g class="s" text-anchor="middle"><text x="40" y="125">datos A</text><text x="100" y="125">datos B</text><text x="160" y="125">datos C</text></g>
+<path d="M40 140 C 40 165, 160 165, 160 140M100 140V160" class="lp" marker-end="url(#ap)"/>
+<text x="100" y="185" text-anchor="middle" class="s">ponen en común</text><text x="100" y="202" text-anchor="middle" class="s">lo aprendido</text>
+</g>
+<text x="300" y="20" text-anchor="middle" class="t b">Repartir el modelo</text>
+<g>
+<rect x="215" y="35" width="50" height="70" rx="8" class="pk"/><rect x="275" y="35" width="50" height="70" rx="8" class="pk" opacity=".8"/><rect x="335" y="35" width="50" height="70" rx="8" class="pk" opacity=".6"/>
+<g class="s b" text-anchor="middle" style="fill:var(--bg)"><text x="240" y="65">capas</text><text x="240" y="82">1–8</text><text x="300" y="65">capas</text><text x="300" y="82">9–16</text><text x="360" y="65">capas</text><text x="360" y="82">17–24</text></g>
+<path d="M266 70h8M326 70h8" class="ls" marker-end="url(#a)"/>
+<text x="300" y="125" text-anchor="middle" class="s">cada gráfica, un trozo</text>
+<text x="300" y="185" text-anchor="middle" class="s">como una cadena</text><text x="300" y="202" text-anchor="middle" class="s">de montaje</text>
+</g>
+<text x="200" y="250" text-anchor="middle" class="s">en la práctica se combinan las dos (y alguna más)</text>
+</svg>
+<figcaption>Izquierda: cada gráfica tiene el modelo completo. Derecha: el modelo no cabe en una, así que se reparte.</figcaption>
+</figure>
+<h3>Repartir los datos</h3>
+<p>Cada gráfica tiene una copia del modelo y estudia una parte distinta de los datos. Después de cada paso, todas comparten lo que han aprendido (sus gradientes), hacen la media y se actualizan igual. Esa puesta en común se llama <b>all-reduce</b>.</p>
+<div class="ej"><b>Ejemplo.</b> Tres estudiantes preparan el mismo examen. Cada uno hace ejercicios distintos y, al final de cada tarde, se reúnen para poner en común lo aprendido. Así cubren el triple de ejercicios.</div>
+<p>El problema: hay que reunirse <b>después de cada paso</b>, y lo que se comparte ocupa tanto como el modelo entero. Con un modelo de 1.000 millones, 2 GB cada vez.</p>
+<h3>Ahorrar memoria repartiendo (ZeRO y FSDP)</h3>
+<p>Si todas las gráficas guardan una copia de todo, se desperdicia memoria. Con <b>ZeRO</b> o <b>FSDP</b> cada una guarda solo un trozo y pide a las demás lo que le falta justo cuando lo necesita. Ahorras mucha memoria, pero hablan todavía más.</p>
+<h3>Repartir el modelo</h3>
+<ul>
+<li><b>Por capas (pipeline):</b> cada gráfica se queda con unas cuantas capas. El texto pasa de una a otra como en una cadena de montaje. Solo se envían resultados intermedios, que ocupan mucho menos que el modelo. Así entrenó Pluralis un modelo de 8.000 millones con gráficas de casa.</li>
+<li><b>Por trozos de matriz (tensor):</b> cada multiplicación se parte entre varias gráficas. Exige hablar muchísimo, así que solo funciona dentro del mismo servidor.</li>
+</ul>
+<p>Los huecos en que una etapa espera a la anterior se llaman <b>burbujas</b>.</p><h3>La red lo es todo</h3>
+<figure>
+<svg viewBox="0 0 400 250" role="img" aria-label="Velocidad de conexión, escala logarítmica: NVLink, InfiniBand, PCIe, fibra 1 Gbit y subida doméstica">
+<g class="t"><text x="10" y="38">NVLink</text><text x="10" y="80">InfiniBand</text><text x="10" y="122">PCIe 4.0</text><text x="10" y="164">fibra 1 Gb</text><text x="10" y="206">subida casa</text></g>
+<g>
+<rect x="105" y="22" width="210" height="24" rx="4" class="sk"/>
+<rect x="105" y="64" width="160" height="24" rx="4" class="sk" opacity=".85"/>
+<rect x="105" y="106" width="151" height="24" rx="4" class="sk" opacity=".7"/>
+<rect x="105" y="148" width="53" height="24" rx="4" class="pk" opacity=".8"/>
+<rect x="105" y="190" width="5" height="24" rx="2" class="pk"/>
+</g>
+<g class="s"><text x="321" y="39">~900 GB/s</text><text x="271" y="81">~50 GB/s</text><text x="262" y="123">~32 GB/s</text><text x="164" y="165">0,125 GB/s</text><text x="116" y="207">~0,0075 GB/s</text></g>
+<text x="200" y="240" text-anchor="middle" class="s">barras en escala logarítmica</text>
+</svg>
+<figcaption>Entre gráficas del mismo servidor y una conexión de casa hay un factor de más de 100.000. Valores aproximados.</figcaption>
+</figure>
+<p>Las técnicas de este capítulo están pensadas para centros de datos con redes rapidísimas. Por internet no funcionan tal cual. De eso van los capítulos [[i4]] y [[c16]].</p>
+<details><summary>Repaso: ¿qué se comparte en el reparto de datos, y cada cuánto?</summary><p>Los gradientes, después de cada paso.</p></details>
+<details><summary>Repaso: ¿por qué el reparto por capas encaja mejor con conexiones lentas?</summary><p>Porque solo se envían los resultados intermedios entre etapas, que ocupan mucho menos que el modelo.</p></details>
+<div class="pie"><button class="lei" data-c="c15">Marcar como leído</button><a href="#i4">Siguiente: La red: mover gigas desde casa →</a></div>
+</section>

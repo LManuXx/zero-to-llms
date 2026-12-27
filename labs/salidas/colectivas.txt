@@ -1,0 +1,4 @@
+  1 MiB  all_reduce algbw  0.84 busbw  1.26 GB/s | all_gather algbw  0.86 busbw  0.64 GB/s
+ 16 MiB  all_reduce algbw  0.73 busbw  1.10 GB/s | all_gather algbw  0.79 busbw  0.60 GB/s
+ 64 MiB  all_reduce algbw  0.72 busbw  1.08 GB/s | all_gather algbw  0.61 busbw  0.45 GB/s
+check: sum of ranks = 6.0 expected 6

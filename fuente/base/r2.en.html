@@ -1,0 +1,37 @@
+<section class="cap" id="en-r2" data-t="27. Open recipes to copy">
+<p class="kicker">Part V · Research and training</p>
+<h2>Open recipes to copy</h2>
+<div class="corto"><b>In a nutshell</b>Several labs have published how they trained their models, sometimes including data and code. Copying a proven recipe and changing one thing is much safer than inventing from scratch.</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Model</th><th>Size and data</th><th>What it publishes</th><th>What to copy</th></tr></thead>
+<tbody>
+<tr><td>SmolLM3 (Hugging Face)</td><td>3B, 11.2 trillion tokens</td><td>Weights, exact mix configurations, code (nanotron) and the Smol Training Playbook</td><td>The whole process: stages, WSD, ablations, how to choose exams</td></tr>
+<tr><td>Olmo 3 (Ai2)</td><td>7B and 32B, ~6 trillion tokens of Dolma 3</td><td>Everything: data for each stage (Dolma 3 Mix, Dolmino, Longmino), pretraining and post-training code, evaluation and decontamination</td><td>How to document a fully open model, from data to evaluation</td></tr>
+<tr><td>LFM2 / LFM2.5 (Liquid AI)</td><td>350M–2.6B, up to 28–34 trillion</td><td>Weights and technical report</td><td>Architecture designed for the target hardware and distillation from pretraining onwards</td></tr>
+<tr><td>Salamandra / ALIA (BSC)</td><td>2B, 7B and 40B</td><td>Weights, report and evaluation data</td><td>How to handle Spanish and Spain's co-official languages</td></tr>
+<tr><td>Alfa 1</td><td>~520M, 80 billion tokens, Spanish and English</td><td>Technical report (December 2026)</td><td>The closest precedent: trained on a single consumer GPU, with its own tokenizer, WSD and a context that grows in stages</td></tr>
+<tr><td>Ministral 3 (Mistral)</td><td>3B, 8B, 14B</td><td>Weights and report</td><td>Cascade distillation: prune a big model and retrain it</td></tr>
+<tr><td>Qwen3 (Alibaba)</td><td>0.6B–235B, 36 trillion</td><td>Weights and report</td><td>Pretraining stages and large-scale synthetic data</td></tr>
+<tr><td>Kimi K2 (Moonshot)</td><td>1 trillion parameters (MoE)</td><td>Weights and report</td><td>MuonClip: training with Muon without loss spikes; data rewriting</td></tr>
+</tbody></table></div>
+<h3>What they have in common</h3>
+<ol>
+<li><b>Stages:</b> lots of general text, then a phase with the best data and finally long texts.</li>
+<li><b>Small experiments before the big one:</b> hundreds of ablations on 100M–1B models.</li>
+<li><b>WSD schedule</b> or similar, so training can be extended.</li>
+<li><b>Distillation and synthetic data</b> in almost every small model.</li>
+<li><b>Continuous evaluation</b> with exams chosen for giving an early signal.</li>
+</ol>
+<h3>An example starting recipe</h3>
+<p>This is how a small Spanish model could start. It is one reasonable combination among many:</p>
+<ul>
+<li>Standard Llama/Qwen-style architecture (RoPE, RMSNorm, SwiGLU, GQA), which is what Alfa 1 and almost everyone uses. Less proven ideas can be compared later with ablations.</li>
+<li>A custom tokenizer for Spanish and English.</li>
+<li>Data: Spanish FineWeb2-HQ as the base, plus quality English, code and math.</li>
+<li>WSD schedule, short context at first and extended at the end.</li>
+<li>A ~350–500M pilot model to validate the infrastructure before going for the big one.</li>
+</ul>
+<details><summary>Review: why is Olmo 3 especially useful as a reference?</summary><p>Because it publishes everything: data for each stage, training code, evaluation and decontamination.</p></details>
+<details><summary>Review: what's special about Alfa 1?</summary><p>It's a small Spanish and English model trained on a single consumer GPU: it shows you can do something useful with little.</p></details>
+<div class="pie"><button class="lei" data-c="r2">Mark as read</button><a href="#en-r3">Next: Post-training with today's tools →</a></div>
+</section>

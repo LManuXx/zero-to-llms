@@ -1,0 +1,47 @@
+<section class="cap" id="c19" data-t="31. Cómo se organizan los equipos">
+<p class="kicker">Parte VI · Práctica</p>
+<h2>Cómo se organizan los equipos</h2>
+<div class="corto"><b>En pocas palabras</b>Una forma de organizar un proyecto colaborativo es dividirlo en equipos que avanzan en paralelo: infraestructura, datos y evaluación, e investigación y entrenamiento. Todos dependen unos de otros, y en todos hay sitio para quien está aprendiendo.</div>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="Ejemplo de equipos de un proyecto: datos y evaluación, investigación y entrenamiento, sobre la infraestructura">
+<g text-anchor="middle">
+<rect x="10" y="20" width="180" height="80" rx="12" class="sk"/><text x="100" y="52" class="t b" style="fill:var(--bg)">datos y evaluación</text><text x="100" y="72" class="s b" style="fill:var(--bg)">qué aprende el modelo</text><text x="100" y="88" class="s b" style="fill:var(--bg)">y cómo se mide</text>
+<rect x="210" y="20" width="180" height="80" rx="12" class="pk"/><text x="300" y="52" class="t b" style="fill:var(--bg)">investigación</text><text x="300" y="72" class="s b" style="fill:var(--bg)">cómo se entrena:</text><text x="300" y="88" class="s b" style="fill:var(--bg)">receta y experimentos</text>
+<rect x="10" y="130" width="380" height="60" rx="12" fill="#4f7aa3"/><text x="200" y="157" class="t b">infraestructura</text><text x="200" y="177" class="s">dónde y con qué: nodos, red, cola, almacenes, monitorización</text>
+</g>
+<path d="M190 60h20" class="ls" marker-end="url(#a)"/><path d="M210 70h-20" class="lp" marker-end="url(#ap)"/>
+<path d="M100 102v26M300 102v26" class="lm"/>
+<text x="200" y="215" text-anchor="middle" class="s">los datos alimentan los experimentos; los experimentos piden datos nuevos</text>
+</svg>
+<figcaption>Los dos equipos de arriba deciden qué se hace; la infraestructura hace posible hacerlo.</figcaption>
+</figure>
+<div class="tw"><table class="stack">
+<thead><tr><th>Equipo</th><th>Qué construye</th><th>Capítulos</th></tr></thead>
+<tbody>
+<tr><td>Infraestructura</td><td>Cliente del nodo, imagen y actualizaciones, coordinador y cola, red, checkpoints, monitorización, seguridad</td><td>[[xgpu]]–[[xrl]], [[i1]]–[[i9]]</td></tr>
+<tr><td>Datos y evaluación</td><td>Fuentes y licencias, pipeline de limpieza, tokenizador, datos sintéticos, exámenes en español y panel de resultados</td><td>[[i6]]–[[yage]]</td></tr>
+<tr><td>Investigación y entrenamiento</td><td>Receta base, ablaciones, elección de framework, entrenamiento principal y post-entrenamiento</td><td>[[r1]]–[[zpap]]</td></tr>
+<tr><td>Comunidad (quien presta su gráfica)</td><td>Ejecuta el cliente, informa de problemas y mide su hardware</td><td>[[i2]], [[c18]]</td></tr>
+</tbody></table></div>
+<h3>Ideas para practicar, según lo que te interese</h3>
+<p><b>Infraestructura</b></p>
+<ul>
+<li>Un script que genere el perfil de un nodo (gráfica, VRAM libre, rendimiento real, subida, sistema) y lo mande como JSON.</li>
+<li>La imagen Docker base del nodo, con guía de instalación para Linux y para WSL2.</li>
+<li>Un entorno de pruebas con docker compose: coordinador falso, 10 nodos y <code>tc netem</code> para simular casas.</li>
+</ul>
+<p><b>Datos y evaluación</b></p>
+<ul>
+<li>Descargar una muestra de FineWeb2 en español y de FineWeb2-HQ, y comparar a ojo y con estadísticas.</li>
+<li>Entrenar un tokenizador para español e inglés y medir cuántos tokens por palabra saca frente a otros.</li>
+<li>Pasar Spanish Bench y una parte de IberoBench a dos modelos pequeños existentes, para tener referencias.</li>
+</ul>
+<p><b>Investigación y entrenamiento</b></p>
+<ul>
+<li>Entrenar nanochat en pequeño con datos en español y documentar todo.</li>
+<li>Primera ablación: AdamW frente a Muon en un modelo de 150M.</li>
+<li>Simular DiLoCo con varios procesos y medir cuánto se pierde frente a entrenar normal.</li>
+</ul>
+<div class="nota"><b>Importante.</b> En un proyecto compartido ayuda que cada tarea acabe en algo que otros puedan reutilizar: un script, una tabla, un informe corto. Así el conocimiento no se queda en una sola cabeza.</div>
+<div class="pie"><button class="lei" data-c="c19">Marcar como leído</button><a href="#c20">Siguiente: Glosario →</a></div>
+</section>

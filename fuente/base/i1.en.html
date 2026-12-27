@@ -1,0 +1,51 @@
+<section class="cap" id="en-i1" data-t="10. The infrastructure map">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>The infrastructure map</h2>
+<div class="corto"><b>In a nutshell</b>A central coordinator hands out work and keeps the state; hundreds of nodes in homes do it; a store keeps data and models; and a monitoring system checks everything is going well. Everything has to survive any node disappearing at any moment.</div>
+<div class="nota"><b>Important.</b> This optional part describes a specific case: training with graphics cards lent from homes, connected over the internet. The "In depth" chapters ([[xgpu]]–[[xrl]]) explain data-centre infrastructure, which is the usual setting.</div>
+<figure>
+<svg aria-label="Map of infrastructure components: coordinator, storage, image registry, monitoring, training nodes and work nodes" role="img" viewBox="0 0 400 380">
+<rect class="pk" height="70" rx="12" width="160" x="120" y="10"></rect>
+<text class="t b" style="fill:var(--bg)" text-anchor="middle" x="200" y="38">coordinator</text>
+<text class="s b" style="fill:var(--bg)" text-anchor="middle" x="200" y="56">node registry</text><text class="s b" style="fill:var(--bg)" text-anchor="middle" x="200" y="71">task queue · state</text>
+<rect class="bx" height="60" rx="10" width="110" x="5" y="110"></rect><text class="t b" text-anchor="middle" x="60" y="136">storage</text><text class="s" text-anchor="middle" x="60" y="155">data · checkpoints</text>
+<rect class="bx" height="60" rx="10" width="110" x="285" y="110"></rect><text class="t b" text-anchor="middle" x="340" y="136">images</text><text class="s" text-anchor="middle" x="340" y="155">signed software</text>
+<rect class="bx" height="60" rx="10" width="110" x="145" y="110"></rect><text class="t b" text-anchor="middle" x="200" y="136">monitoring</text><text class="s" text-anchor="middle" x="200" y="155">metrics · dashboard</text>
+<path class="lm" d="M200 82v26"></path><path class="lm" d="M150 70L95 108M250 70L305 108"></path>
+<rect class="sk" height="110" opacity=".18" rx="12" width="185" x="5" y="215"></rect>
+<text class="t b sk" text-anchor="middle" x="97" y="236">training nodes</text>
+<g class="sk"><rect height="30" rx="6" width="48" x="20" y="250"></rect><rect height="30" rx="6" width="48" x="73" y="250"></rect><rect height="30" rx="6" width="48" x="126" y="250"></rect><rect height="30" rx="6" width="48" x="20" y="285"></rect><rect height="30" rx="6" width="48" x="73" y="285"></rect><rect height="30" rx="6" width="48" x="126" y="285"></rect></g>
+<g class="s b" style="fill:var(--bg)" text-anchor="middle"><text x="44" y="270">16 GB</text><text x="97" y="270">16 GB</text><text x="150" y="270">24 GB</text><text x="44" y="305">16 GB</text><text x="97" y="305">32 GB</text><text x="150" y="305">16 GB</text></g>
+<rect class="pk" height="110" opacity=".15" rx="12" width="185" x="210" y="215"></rect>
+<text class="t b pk" text-anchor="middle" x="302" y="236">separate-work nodes</text>
+<g class="pk" opacity=".85"><rect height="30" rx="6" width="48" x="225" y="250"></rect><rect height="30" rx="6" width="48" x="278" y="250"></rect><rect height="30" rx="6" width="48" x="331" y="250"></rect><rect height="30" rx="6" width="48" x="225" y="285"></rect><rect height="30" rx="6" width="48" x="278" y="285"></rect><rect height="30" rx="6" width="48" x="331" y="285"></rect></g>
+<g class="s b" style="fill:var(--bg)" text-anchor="middle"><text x="249" y="270">8 GB</text><text x="302" y="270">12 GB</text><text x="355" y="270">8 GB</text><text x="249" y="305">CPU</text><text x="302" y="305">8 GB</text><text x="355" y="305">12 GB</text></g>
+<path class="lm" d="M60 172V210M200 172C200 190 120 195 110 210M200 172C200 190 280 195 290 210M340 172V210" stroke-dasharray="4 4"></path>
+<path class="lp" d="M70 335 C 70 360, 130 360, 130 335" marker-end="url(#ap)"></path><text class="s" text-anchor="middle" x="100" y="372">they sync with each other</text>
+<text class="s" text-anchor="middle" x="302" y="352">they ask for a task, do it</text><text class="s" text-anchor="middle" x="302" y="370">and return the result</text>
+</svg>
+<figcaption>The dashed lines are outgoing connections from the nodes: at home almost nobody can receive connections from outside.</figcaption>
+</figure>
+<h3>The pieces</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Piece</th><th>What it does</th><th>If it goes down…</th><th>Chapter</th></tr></thead>
+<tbody>
+<tr><td>Coordinator</td><td>Knows which nodes there are, hands out tasks, keeps the training state</td><td>Nobody gets new work. It must be able to restart without losing anything</td><td>[[i5]]</td></tr>
+<tr><td>Training node</td><td>Trains a copy of the model and syncs with the others</td><td>The rest carry on without it; when it comes back, it rejoins</td><td>[[i2]], [[c16]]</td></tr>
+<tr><td>Separate-work node</td><td>Cleans data, runs the teacher, generates, evaluates</td><td>Its task expires and goes to someone else</td><td>[[i5]], [[i6]]</td></tr>
+<tr><td>Storage</td><td>Keeps data, checkpoints and results</td><td>Serious: you need copies</td><td>[[i6]], [[i7]]</td></tr>
+<tr><td>Image registry</td><td>Distributes the signed software the nodes run</td><td>New nodes can't join</td><td>[[i3]], [[i9]]</td></tr>
+<tr><td>Monitoring</td><td>Metrics for each node and for training</td><td>You're flying blind, but everything keeps working</td><td>[[i8]]</td></tr>
+</tbody></table></div>
+<h3>Five useful ideas for this kind of system</h3>
+<ol>
+<li><b>Everything fails.</b> With 500 computers in homes, some will switch off every hour. The system has to treat that as normal, not as an error.</li>
+<li><b>Nodes call; the centre doesn't.</b> Home routers don't let connections in. The node starts everything.</li>
+<li><b>Upload is the bottleneck.</b> Home connections download fast and upload slowly. Design to send little.</li>
+<li><b>Trust nobody.</b> A node may send wrong results, through a fault or on purpose. You have to be able to check.</li>
+<li><b>Everything reproducible.</b> Same software, same versions, same assigned data: if something looks odd, it must be repeatable.</li>
+</ol>
+<div class="ej"><b>Example.</b> It's like managing a fleet of thousands of phones scattered around the world: you can't touch any of them, they switch off whenever they like, they have poor coverage and they need secure updates and status reports.</div><details><summary>Review: why do the nodes start the connections and not the coordinator?</summary><p>Because home routers (NAT) don't let connections in from outside, but they do let them out.</p></details>
+<details><summary>Review: what should happen when a separate-work node switches off in the middle of a task?</summary><p>Its task expires and the coordinator gives it to another node.</p></details>
+<div class="pie"><button class="lei" data-c="i1">Mark as read</button><a href="#en-c5">Next: Inside the GPU: numbers and memory →</a></div>
+</section>

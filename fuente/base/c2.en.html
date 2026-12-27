@@ -1,0 +1,86 @@
+<section class="cap" id="en-c2" data-t="2. Just enough math">
+<p class="kicker">Part I · Just enough machine learning</p>
+<h2>Just enough math</h2>
+<div class="corto"><b>In a nutshell</b>Lists of numbers (vectors), tables of numbers (matrices), knowing which way is downhill (the gradient) and turning scores into percentages (softmax). Nothing more.</div>
+<h3>Vectors: a list of numbers</h3>
+<p>A vector is a list of numbers. It's used to describe things. A house could be <code>[90 m², 3 bedrooms, 2 bathrooms]</code>. An LLM describes each word with a list of thousands of numbers.</p>
+<p>A <b>matrix</b> is a table of numbers. A <b>tensor</b> is the same thing with more dimensions: a stack of tables, a cube of numbers… In PyTorch, everything is a tensor.</p>
+<h3>Multiplying a matrix by a vector</h3>
+<p>It's the operation a model does most. Each row of the matrix is multiplied by the vector, number by number, and everything is added up. You get one number per row.</p>
+<figure>
+<svg aria-label="A 2-by-3 matrix times a 3-vector gives a 2-vector" role="img" viewBox="0 0 400 150">
+<g class="t" text-anchor="middle">
+<rect class="bx" height="80" rx="8" width="130" x="10" y="30"></rect>
+<text x="40" y="62">2</text><text x="75" y="62">0</text><text x="110" y="62">1</text>
+<text x="40" y="94">1</text><text x="75" y="94">3</text><text x="110" y="94">0</text>
+<text x="160" y="77">×</text>
+<rect class="bx" height="110" rx="8" width="44" x="178" y="15"></rect>
+<text x="200" y="45">1</text><text x="200" y="77">2</text><text x="200" y="109">4</text>
+<text x="242" y="77">=</text>
+<rect class="sk" height="80" rx="8" width="50" x="262" y="30"></rect>
+<text class="b" style="fill:var(--bg)" x="287" y="62">6</text><text class="b" style="fill:var(--bg)" x="287" y="94">7</text>
+</g>
+<text class="s" x="324" y="62">2+0+4</text><text class="s" x="324" y="94">1+6+0</text>
+<text class="s" text-anchor="middle" x="200" y="145">each row "filters" the input vector</text>
+</svg>
+<figcaption>More than 90% of an LLM's work is multiplications like this, but with tables of thousands by thousands.</figcaption>
+</figure>
+<p>This is called a <b>linear layer</b>: <code>y = W·x</code>. <code>W</code> are the weights (the knobs). A single 4,096 × 4,096 matrix already has almost 17 million weights.</p>
+<h3>The gradient: which way is downhill</h3>
+<p>Imagine you're on a mountain, at night, in fog. You want to reach the valley, but you can't see anything. What you can do is feel the ground with your foot and notice which way it slopes down. You take a step that way and feel again.</p>
+<p>That's training. The height is the loss. Your position is the values of the knobs. The <b>gradient</b> is the slope you feel with your foot: it tells you which way is up. You go the opposite way.</p>
+<figure>
+<svg aria-label="Valley-shaped curve with a ball rolling down in steps" role="img" viewBox="0 0 400 210">
+<path class="lm" d="M20 30 C 90 190, 300 190, 380 30" stroke-width="3"></path>
+<g class="pk"><circle cx="45" cy="72" r="8"></circle><circle cx="92" cy="128" opacity=".85" r="8"></circle><circle cx="140" cy="158" opacity=".7" r="8"></circle><circle cx="182" cy="170" opacity=".55" r="8"></circle></g>
+<path class="lp" d="M53 80l28 38" marker-end="url(#ap)"></path><path class="lp" d="M101 135l28 18" marker-end="url(#ap)"></path><path class="lp" d="M149 162l24 7" marker-end="url(#ap)"></path>
+<circle class="sk" cx="200" cy="172" r="6"></circle><text class="t" text-anchor="middle" x="200" y="200">minimum: lowest loss</text>
+<text class="t" x="40" y="40">you start here</text>
+<text class="s" text-anchor="end" x="380" y="125">each step: check the slope</text><text class="s" text-anchor="end" x="380" y="143">and go down a little</text>
+</svg>
+<figcaption>Gradient descent. The steps get shorter near the bottom because the slope is gentler.</figcaption>
+</figure>
+<div class="f">nuevo peso = peso − tamaño del paso × gradiente</div>
+<p>The <b>step size</b> is called the <b>learning rate</b>. If it's too big, you jump from one side of the valley to the other and never get there. If it's too small, it takes forever.</p>
+<p>An LLM doesn't have 2 knobs but billions. The "mountain" has billions of dimensions, impossible to draw. But the idea is exactly the same.</p>
+<h3>Softmax: from scores to percentages</h3>
+<p>When an LLM is about to choose the next word, it first gives a score to every possible word. These raw scores are called <b>logits</b>. They can be any number, even negative.</p>
+<p>Softmax turns them into probabilities that add up to 100%. And it exaggerates the differences: the one with the highest score gets the largest share.</p>
+<figure>
+<svg aria-label="Scores turned into percentages by softmax" role="img" viewBox="0 0 400 190">
+<text class="s" x="10" y="20">score (logit)</text><text class="s" x="230" y="20">probability</text>
+<g class="t">
+<text x="10" y="50">mat</text><text x="10" y="85">bed</text><text x="10" y="120">table</text><text x="10" y="155">rug</text>
+</g>
+<g class="sk" opacity=".55"><rect height="20" rx="4" width="100" x="80" y="36"></rect><rect height="20" rx="4" width="75" x="80" y="71"></rect><rect height="20" rx="4" width="50" x="80" y="106"></rect><rect height="20" rx="4" width="10" x="80" y="141"></rect></g>
+<g class="s"><text x="186" y="51">2.0</text><text x="161" y="86">1.5</text><text x="136" y="121">1.0</text><text x="96" y="156">0.2</text></g>
+<path class="ls" d="M200 98h22" marker-end="url(#a)"></path>
+<g class="sk"><rect height="20" rx="4" width="126" x="230" y="36"></rect><rect height="20" rx="4" width="78" x="230" y="71"></rect><rect height="20" rx="4" width="45" x="230" y="106"></rect><rect height="20" rx="4" width="21" x="230" y="141"></rect></g>
+<g class="t"><text x="362" y="51">42%</text><text x="314" y="86">26%</text><text x="281" y="121">15%</text><text x="257" y="156">7%</text></g>
+<text class="s" text-anchor="middle" x="200" y="185">(the missing 10% is shared among all the other words)</text>
+</svg>
+<figcaption>Softmax in action. Example with rounded figures.</figcaption>
+</figure>
+<h3>An LLM's loss</h3>
+<p>To know whether it got it right, we look at what percentage it gave to the correct word. If it was "mat" and it gave it 42%, so-so. If it gave 99%, great. If it gave 1%, terrible.</p>
+<p>The formula is <code>loss = −log(probability of the correct one)</code>. Don't be scared by the logarithm. All it does is this:</p>
+<div class="tw"><table>
+<thead><tr><th>Probability given to the correct one</th><th>Loss</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>99%</td><td>0.01</td><td>almost perfect</td></tr>
+<tr><td>42%</td><td>0.87</td><td>so-so</td></tr>
+<tr><td>10%</td><td>2.3</td><td>bad</td></tr>
+<tr><td>1%</td><td>4.6</td><td>very bad</td></tr>
+</tbody></table></div>
+<p>It's called <b>cross-entropy</b>. It heavily punishes being very sure of the wrong answer. It's literally the only thing an LLM tries to lower during its main training.</p>
+<p>If you want to see it in code:</p>
+<pre><code>import torch, torch.nn.functional as F
+logits = torch.tensor([2.0, 1.5, 1.0, 0.2, 0.56])   # mat, bed, table, rug and "the rest"
+print(F.softmax(logits, dim=0))              # percentages
+correct = torch.tensor([0])                  # the answer was "mat"
+print(F.cross_entropy(logits[None], correct))  # the loss</code></pre>
+<details><summary>Review: in your own words, what is the gradient?</summary><p>The slope: it tells you which way the loss goes up if you move each knob. You move the opposite way so it goes down.</p></details>
+<details><summary>Review: what happens if the learning rate is too big?</summary><p>You take such long steps that you overshoot the valley and keep bouncing from side to side, or even go up.</p></details>
+<details><summary>Review: the model gave 50% to the correct word. Is the loss high or low?</summary><p>In between: −log(0.5) ≈ 0.69.</p></details>
+<div class="pie"><button class="lei" data-c="c2">Mark as read</button><a href="#en-c3">Next: Neural networks and backprop →</a></div>
+</section>

@@ -1,0 +1,40 @@
+<section class="portada" id="en-portada">
+<h1>From Zero to LLMs</h1>
+<p class="sub">How ChatGPT-style models work, how they are trained, on what data and on which machines. In plain language, with drawings.</p>
+<div class="flujo-caja" tabindex="0"><svg aria-label="Diagram: text, tokens, embeddings, Transformer blocks and next-token probabilities" class="flujo" role="img" viewBox="0 0 800 300">
+<defs><lineargradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff"></stop><stop offset="1" stop-color="#4f9fd6"></stop></lineargradient></defs>
+<g fill="#eaf3fb" font-family="Hanken Grotesk,sans-serif" font-size="15">
+<rect fill="#0e2d4d" height="70" rx="10" stroke="#1f456b" width="120" x="10" y="110"></rect>
+<text text-anchor="middle" x="70" y="140">"The cat sat</text><text text-anchor="middle" x="70" y="160">on the"</text>
+<text fill="#a9c3dc" font-size="13" text-anchor="middle" x="70" y="205">text</text>
+<path d="M135 145h25" marker-end="url(#ar)" stroke="#8fd3ff" stroke-width="2"></path>
+<g fill="#0e2d4d" stroke="#8fd3ff"><rect height="26" rx="6" width="56" x="165" y="95"></rect><rect height="26" rx="6" width="56" x="165" y="127"></rect><rect height="26" rx="6" width="56" x="165" y="159"></rect><rect height="26" rx="6" width="56" x="165" y="191"></rect></g>
+<g font-size="13" text-anchor="middle"><text x="193" y="113">The</text><text x="193" y="145">␣cat</text><text x="193" y="177">␣sat</text><text x="193" y="209">…</text></g>
+<text fill="#a9c3dc" font-size="13" text-anchor="middle" x="193" y="240">tokens</text>
+<path d="M226 155h24" stroke="#8fd3ff" stroke-width="2"></path>
+<g>
+<rect fill="#ff5c8a" height="122" opacity=".9" rx="3" width="10" x="255" y="95"></rect><rect fill="#8fd3ff" height="122" opacity=".7" rx="3" width="10" x="270" y="95"></rect><rect fill="#ff5c8a" height="122" opacity=".5" rx="3" width="10" x="285" y="95"></rect><rect fill="#8fd3ff" height="122" opacity=".9" rx="3" width="10" x="300" y="95"></rect>
+</g>
+<text fill="#a9c3dc" font-size="13" text-anchor="middle" x="283" y="240">vectors</text>
+<path d="M316 155h24" stroke="#8fd3ff" stroke-width="2"></path>
+<g>
+<rect fill="#06192c" height="170" opacity=".7" rx="14" transform="translate(10 10)" width="210" x="352" y="70"></rect>
+<rect fill="#0e2d4d" height="170" rx="14" stroke="#1f456b" width="210" x="352" y="70"></rect>
+<rect fill="url(#gb)" height="40" rx="8" width="178" x="368" y="86"></rect><text fill="#0a2540" font-weight="700" text-anchor="middle" x="457" y="111">attention</text>
+<rect fill="#ff5c8a" height="40" rx="8" width="178" x="368" y="134"></rect><text fill="#0a2540" font-weight="700" text-anchor="middle" x="457" y="159">MLP</text>
+<text text-anchor="middle" x="457" y="200">× N blocks</text>
+<path d="M370 225h174" stroke="#8fd3ff" stroke-opacity=".3"></path>
+</g>
+<text fill="#a9c3dc" font-size="13" text-anchor="middle" x="457" y="265">Transformer</text>
+<path d="M567 155h24" stroke="#8fd3ff" stroke-width="2"></path>
+<g font-size="14">
+<rect fill="#8fd3ff" height="22" rx="4" width="150" x="600" y="95"></rect><text fill="#0a2540" font-weight="700" x="606" y="111">␣mat 42%</text>
+<rect fill="#8fd3ff" height="22" opacity=".75" rx="4" width="96" x="600" y="125"></rect><text fill="#0a2540" x="606" y="141">␣bed 26%</text>
+<rect fill="#8fd3ff" height="22" opacity=".55" rx="4" width="60" x="600" y="155"></rect><text x="666" y="171">␣table 15%</text>
+<rect fill="#8fd3ff" height="22" opacity=".35" rx="4" width="30" x="600" y="185"></rect><text x="636" y="201">␣rug 7%</text>
+</g>
+<text fill="#a9c3dc" font-size="13" text-anchor="middle" x="680" y="240">next token</text>
+</g>
+</svg></div>
+<h3>Three specializations</h3><div class="tarjetas"><a href="infraestructura.html#en-portada"><b>Infrastructure</b>GPUs, networks, parallelism, clusters, failures, inference and RL.</a><a href="datos-evals.html#en-portada"><b>Data and evaluation</b>Filter, deduplicate, mix, synthesize and measure rigorously.</a><a href="research.html#en-portada"><b>Research and training</b>Scale, ablations, architectures, optimizers and RL.</a></div>
+</section>

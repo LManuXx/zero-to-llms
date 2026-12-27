@@ -1,0 +1,62 @@
+<section class="cap" id="i6" data-t="18. Datos a escala">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Datos a escala</h2>
+<div class="corto"><b>En pocas palabras</b>Los datos van de internet en bruto a ficheros de tokens listos para entrenar. Por el camino se limpian, se trocean en fragmentos manejables, se guardan con su huella y se reparten de forma que cada nodo sepa exactamente qué le toca leer.</div>
+<h3>El embudo de limpieza</h3>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Embudo de limpieza de datos, de internet en bruto a datos de calidad">
+<g text-anchor="middle">
+<rect x="10" y="8" width="380" height="34" rx="6" fill="#4f7aa3"/><text x="200" y="30" class="t b">internet en bruto</text>
+<rect x="40" y="50" width="320" height="34" rx="6" class="sk" opacity=".55"/><text x="200" y="72" class="t b">sacar el texto del HTML</text>
+<rect x="75" y="92" width="250" height="34" rx="6" class="sk" opacity=".7"/><text x="200" y="114" class="t b" style="fill:var(--bg)">detectar el idioma</text>
+<rect x="105" y="134" width="190" height="34" rx="6" class="sk" opacity=".85"/><text x="200" y="156" class="t b" style="fill:var(--bg)">filtros de basura</text>
+<rect x="130" y="176" width="140" height="34" rx="6" class="sk"/><text x="200" y="198" class="t b" style="fill:var(--bg)">quitar repetidos</text>
+<rect x="155" y="218" width="90" height="34" rx="6" class="pk"/><text x="200" y="240" class="t b" style="fill:var(--bg)">calidad</text>
+</g>
+</svg>
+<figcaption>Cada paso tira una parte. Al final queda una fracción pequeña de lo que había. Las anchuras son orientativas.</figcaption>
+</figure>
+<ol>
+<li><b>Sacar el texto:</b> quitar menús, anuncios y código HTML.</li>
+<li><b>Detectar el idioma</b> con un clasificador rápido.</li>
+<li><b>Filtros de basura:</b> páginas con muchas líneas repetidas, casi sin palabras o llenas de símbolos.</li>
+<li><b>Quitar repetidos:</b> con <b>MinHash</b>, una huella de cada documento que permite encontrar casi-copias sin compararlo todo con todo.</li>
+<li><b>Filtro de calidad:</b> un modelo grande puntúa una muestra («¿esto enseña algo?») y con esas notas se entrena un clasificador pequeño que puntúa el resto.</li>
+<li><b>Privacidad y exámenes:</b> quitar datos personales y cualquier texto que aparezca en los exámenes de evaluación.</li>
+</ol>
+<p>Fuentes de partida para el español: FineWeb2 (más de 1.000 idiomas), los corpus del Barcelona Supercomputing Center, Wikipedia, textos públicos y libros de dominio público.</p>
+<h3>Cada paso, una tarea suelta</h3>
+<p>Casi todo el embudo se reparte con la cola del capítulo anterior: «limpia el fragmento 812», «puntúa el fragmento 812». Lo que más gasta es CPU, disco y descarga; solo el filtro de calidad y la generación de datos sintéticos necesitan gráfica. Hasta un ordenador sin gráfica puede ayudar.</p>
+<p>La excepción es <b>quitar repetidos</b>: hay que comparar documentos de fragmentos distintos. Se resuelve en dos pasadas: cada nodo calcula huellas de su fragmento, y después se agrupan las huellas parecidas (en «cubos») y cada cubo se revisa por separado.</p>
+<h3>Formatos</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Etapa</th><th>Formato típico</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Texto limpio</td><td>Parquet</td><td>Por columnas y comprimido; se lee solo lo que hace falta</td></tr>
+<tr><td>Tokens listos para entrenar</td><td>Binario plano de enteros (uint16 o uint32)</td><td>Se mapea en memoria y se lee sin procesar nada</td></tr>
+<tr><td>Índice</td><td>Manifiesto JSON con lista de fragmentos y sus huellas</td><td>Saber qué hay y comprobar que no se ha corrompido</td></tr>
+</tbody></table></div>
+<p>Cuentas rápidas: si el vocabulario tiene menos de 65.536 tokens, cada token cabe en 2 bytes. Un billón de tokens son unos 2 TB. Con vocabulario mayor, 4 bytes por token y unos 4 TB.</p>
+<pre><code>import numpy as np
+tokens = np.memmap("fragmento_00812.bin", dtype=np.uint16, mode="r")
+print(len(tokens))                 # cuántos tokens hay
+lote = tokens[1_000_000:1_002_048] # 2.048 tokens, sin cargar nada más</code></pre>
+<h3>Trocear y repartir</h3>
+<ul>
+<li><b>Fragmentos (shards) de tamaño razonable:</b> de cientos de MB a pocos GB. Ni tan pequeños que haya millones de ficheros, ni tan grandes que una descarga cortada duela.</li>
+<li><b>Manifiesto:</b> un índice con cada fragmento, su tamaño, cuántos tokens tiene y su huella SHA-256.</li>
+<li><b>Reparto determinista:</b> cada nodo sabe qué fragmentos le tocan y en qué orden, a partir de una semilla y su identificador. Si se reinicia, sigue por donde iba.</li>
+<li><b>Nadie descarga todo:</b> con 200 nodos y un billón de tokens, cada uno necesita unos 10–20 GB.</li>
+</ul>
+<h3>Dónde guardar</h3>
+<ul>
+<li><b>Almacenamiento de objetos compatible con S3:</b> el estándar. Algunos proveedores no cobran por descarga (por ejemplo, Cloudflare R2), y eso importa cuando cientos de nodos descargan datos.</li>
+<li><b>Hugging Face Hub:</b> repositorios de datos públicos, con descarga por partes. Además, publicarlo ahí es parte de hacer un proyecto abierto.</li>
+<li><b>Caché local en cada nodo:</b> lo descargado se guarda y se reutiliza. Se comprueba la huella antes de usarlo.</li>
+</ul>
+<h3>Datos generados por otros modelos</h3>
+<p>Reescribir páginas web como libros de texto, generar problemas con solución o traducir datos buenos del inglés son tareas para la cola. Son perfectas para gráficas de 8–12 GB con un modelo comprimido. Hay que guardar con cada resultado qué modelo y qué versión lo generó: si luego algo sale mal, hay que poder rastrearlo.</p>
+<details><summary>Repaso: ¿cuánto ocupa un billón de tokens con vocabulario de 50.000?</summary><p>Unos 2 TB: cada token cabe en 2 bytes (uint16).</p></details>
+<details><summary>Repaso: ¿para qué sirve el manifiesto?</summary><p>Para saber qué fragmentos hay, cuántos tokens tienen y comprobar con su huella que no están corruptos.</p></details>
+<div class="pie"><button class="lei" data-c="i6">Marcar como leído</button><a href="#i7">Siguiente: Checkpoints y reparto de pesos →</a></div>
+</section>

@@ -1,0 +1,58 @@
+<section class="cap" id="c6" data-t="5. Tokens y embeddings">
+<p class="kicker">Parte II · Lo mínimo de LLMs</p>
+<h2>Tokens y embeddings</h2>
+<div class="corto"><b>En pocas palabras</b>El texto se trocea en piezas (tokens) y cada pieza se convierte en una lista de números (embedding). Las piezas con significado parecido acaban con números parecidos.</div>
+<h3>Trocear el texto</h3>
+<p>El modelo no lee letras ni palabras: lee <b>tokens</b>. Un token puede ser una palabra entera, un trozo o un signo. Las palabras frecuentes suelen ser un solo token. Las raras se parten en varios.</p>
+<figure>
+<svg viewBox="0 0 400 190" role="img" aria-label="La palabra inconstitucionalmente partida en tokens por dos tokenizadores distintos">
+<text x="200" y="24" text-anchor="middle" class="t b">«inconstitucionalmente»</text>
+<text x="10" y="60" class="s">tokenizador pensado para inglés</text>
+<g>
+<rect x="10" y="68" width="44" height="30" rx="6" class="bx"/><rect x="58" y="68" width="52" height="30" rx="6" class="bx"/><rect x="114" y="68" width="40" height="30" rx="6" class="bx"/><rect x="158" y="68" width="40" height="30" rx="6" class="bx"/><rect x="202" y="68" width="60" height="30" rx="6" class="bx"/><rect x="266" y="68" width="56" height="30" rx="6" class="bx"/>
+</g>
+<g class="t" text-anchor="middle"><text x="32" y="89">inc</text><text x="84" y="89">onst</text><text x="134" y="89">itu</text><text x="178" y="89">cion</text><text x="232" y="89">alm</text><text x="294" y="89">ente</text></g>
+<text x="390" y="89" text-anchor="end" class="t b pk">6</text>
+<text x="10" y="132" class="s">tokenizador pensado para español</text>
+<g class="sk"><rect x="10" y="140" width="40" height="30" rx="6"/><rect x="54" y="140" width="100" height="30" rx="6"/><rect x="158" y="140" width="70" height="30" rx="6"/><rect x="232" y="140" width="64" height="30" rx="6"/></g>
+<g class="t b" text-anchor="middle" style="fill:var(--bg)"><text x="30" y="161">in</text><text x="104" y="161">constitu</text><text x="193" y="161">cional</text><text x="264" y="161">mente</text></g>
+<text x="390" y="161" text-anchor="end" class="t b sk">4</text>
+</svg>
+<figcaption>Ejemplo ilustrativo: los cortes exactos dependen de cada tokenizador. La idea es que uno hecho para el español parte menos y en trozos con más sentido.</figcaption>
+</figure>
+<p>¿Cómo se decide dónde cortar? Con un método llamado <b>BPE</b>, que es muy sencillo:</p>
+<ol>
+<li>Empiezas con letras sueltas (en realidad, bytes).</li>
+<li>Miras en un montón de texto qué pareja aparece más veces seguida. Por ejemplo, «q» + «u».</li>
+<li>La juntas en una pieza nueva: «qu».</li>
+<li>Repites miles de veces. Salen piezas como «ción», «mente», «constitu»…</li>
+</ol>
+<p>El conjunto de todas las piezas es el <b>vocabulario</b>. Suele tener entre 32.000 y 256.000.</p>
+<div class="nota"><b>Importante.</b> Si el tokenizador se hizo con texto en inglés, parte el español en más trozos. Eso tiene dos costes: con el mismo cómputo el modelo lee menos texto real, y la memoria de la conversación se llena antes. Si entrenas desde cero para el español, un tokenizador propio puede ser una mejora barata.</div>
+<h3>De pieza a lista de números</h3>
+<p>Cada token del vocabulario tiene asignada una lista de números: su <b>embedding</b>. Es como unas coordenadas en un mapa. Al principio son al azar. Con el entrenamiento, los tokens que se usan en contextos parecidos acaban cerca.</p>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="Mapa de embeddings con palabras agrupadas por significado">
+<rect x="5" y="5" width="390" height="220" rx="10" class="bx"/>
+<g class="sk"><circle cx="70" cy="60" r="6"/><circle cx="130" cy="50" r="6"/><circle cx="75" cy="115" r="6"/><circle cx="135" cy="105" r="6"/></g>
+<g class="t"><text x="80" y="64">rey</text><text x="140" y="54">reina</text><text x="85" y="119">hombre</text><text x="145" y="109">mujer</text></g>
+<path d="M70 60L75 108M130 50L134 98" class="ls" stroke-dasharray="4 4" stroke-width="1.5"/>
+<g class="pk"><circle cx="280" cy="60" r="6"/><circle cx="325" cy="85" r="6"/><circle cx="290" cy="105" r="6"/></g>
+<g class="t"><text x="290" y="64">perro</text><text x="335" y="89">gato</text><text x="300" y="109">caballo</text></g>
+<g fill="#ffd166"><circle cx="160" cy="180" r="6"/><circle cx="215" cy="195" r="6"/><circle cx="270" cy="175" r="6"/></g>
+<g class="t"><text x="125" y="200">nevera</text><text x="190" y="218">tostadora</text><text x="280" y="179">horno</text></g>
+<text x="200" y="150" text-anchor="middle" class="s">las cosas parecidas quedan cerca</text>
+</svg>
+<figcaption>Dibujo simplificado a 2 dimensiones. En un modelo real cada token tiene miles de coordenadas. Fíjate en que de «rey» a «hombre» hay la misma flecha que de «reina» a «mujer».</figcaption>
+</figure>
+<p>Todos los embeddings juntos forman una tabla enorme: una fila por token. Con 65.000 tokens y 2.048 números cada uno son 133 millones de perillas. En un modelo pequeño, esa tabla puede ser una buena parte del total.</p>
+<p>Por eso muchos modelos pequeños usan <b>embeddings atados</b>: la misma tabla sirve para traducir tokens a números al principio y números a tokens al final. Ahorran la mitad.</p>
+<pre><code>from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM3-3B")
+frase = "La desestabilización institucional preocupaba a los ciudadanos."
+ids = tok.encode(frase)
+print(len(ids), [tok.decode([i]) for i in ids])   # mira cómo la trocea</code></pre>
+<details><summary>Repaso: ¿por qué un tokenizador hecho para inglés perjudica al español?</summary><p>Porque parte las palabras en más trozos: el modelo lee menos texto con el mismo cómputo y su memoria se llena antes.</p></details>
+<details><summary>Repaso: ¿qué es un embedding?</summary><p>La lista de números que representa a un token. Tokens con significado parecido tienen listas parecidas.</p></details>
+<div class="pie"><button class="lei" data-c="c6">Marcar como leído</button><a href="#c7">Siguiente: Qué es un modelo de lenguaje →</a></div>
+</section>

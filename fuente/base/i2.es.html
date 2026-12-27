@@ -1,0 +1,66 @@
+<section class="cap" id="i2" data-t="12. El nodo: una gráfica en casa de alguien">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>El nodo: una gráfica en casa de alguien</h2>
+<div class="corto"><b>En pocas palabras</b>Lo que decide para qué sirve cada gráfica es, por orden: su memoria (VRAM), la subida de su conexión, cuántas horas está encendida y, solo después, su potencia.</div>
+<h3>Cuatro categorías de nodo</h3>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Categorías de gráficas por memoria y su papel">
+<path d="M20 200H390" class="lm"/>
+<rect x="30" y="160" width="70" height="40" rx="6" class="pk" opacity=".7"/>
+<rect x="120" y="140" width="70" height="60" rx="6" class="pk"/>
+<rect x="210" y="100" width="70" height="100" rx="6" class="sk"/>
+<rect x="300" y="40" width="70" height="160" rx="6" class="sk" opacity=".75"/>
+<g class="t b" text-anchor="middle" style="fill:var(--bg)"><text x="65" y="186">8 GB</text><text x="155" y="176">12 GB</text><text x="245" y="156">16 GB</text><text x="335" y="126">24–32 GB</text></g>
+<g class="s" text-anchor="middle">
+<text x="65" y="222">datos</text><text x="65" y="240">exámenes</text>
+<text x="155" y="222">+ profesor</text><text x="155" y="240">+ pruebas</text>
+<text x="245" y="222">entrenar</text><text x="245" y="240">el modelo</text>
+<text x="335" y="222">profesor grande</text><text x="335" y="240">anclas</text>
+</g>
+</svg>
+<figcaption>Altura = memoria de la gráfica. Debajo, el papel típico de cada categoría.</figcaption>
+</figure>
+<div class="tw"><table class="stack">
+<thead><tr><th>Memoria</th><th>Ejemplos</th><th>Puede hacer</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>RTX 4060, 5060, 3060 Ti</td><td>Limpiar y filtrar datos, generar con modelos pequeños comprimidos, exámenes</td></tr>
+<tr><td>12 GB</td><td>RTX 3060 12 GB, 4070, 5070</td><td>Lo anterior + ejecutar un profesor de 7–8B comprimido + experimentos pequeños</td></tr>
+<tr><td>16 GB</td><td>RTX 4060 Ti 16 GB, 4070 Ti Super, 4080, 5060 Ti 16 GB, 5070 Ti, 5080</td><td>Entrenar una copia completa de un modelo de hasta ~1.000 millones de parámetros</td></tr>
+<tr><td>24–32 GB</td><td>RTX 3090, 4090, 5090</td><td>Profesores grandes, modelos algo mayores, nodos «de confianza» con más responsabilidad</td></tr>
+</tbody></table></div>
+<p>La razón de la línea entre 12 y 16 GB está en el capítulo [[c5]]: entrenar con AdamW gasta unos 16 bytes por parámetro, más las activaciones.</p>
+<h3>Lo que hay que medir de cada nodo</h3>
+<ul>
+<li><b>VRAM libre</b>, no la total: el escritorio, el navegador o un juego también usan la gráfica.</li>
+<li><b>Rendimiento real en BF16</b>: se mide con una multiplicación de matrices grande (laboratorio del capítulo [[c18]]). Lo que pone la caja no sirve.</li>
+<li><b>Ancho de banda de memoria</b>: limita la inferencia y las operaciones pequeñas.</li>
+<li><b>Subida y bajada reales</b>, y su estabilidad.</li>
+<li><b>Horas disponibles</b>: no es lo mismo un nodo 24/7 que uno que solo está encendido por la noche.</li>
+<li><b>Sistema operativo</b>: Linux nativo, Windows con WSL2…</li>
+</ul>
+<p>Con todo eso se hace un <b>perfil del nodo</b> que el coordinador usa para decidir qué le manda.</p>
+<h3>Lo que no tienen las gráficas de casa</h3>
+<ul>
+<li><b>NVLink:</b> las de centro de datos se hablan entre ellas a cientos de GB/s. Las de casa, aunque haya dos en el mismo PC, se comunican por PCIe, mucho más lento.</li>
+<li><b>Mucha memoria:</b> una gráfica de centro de datos tiene 80 GB o más.</li>
+<li><b>Un entorno controlado:</b> temperatura, alimentación y red estables, sin otros programas compitiendo.</li>
+</ul>
+<h3>Luz, calor y ruido</h3>
+<p>Una RTX 5080 puede consumir unos 360 W por sí sola. Encendida 24 horas durante un mes son unos 260 kWh, unos 40–55 € con precios de 0,15–0,20 €/kWh. Hay que contárselo a los voluntarios antes.</p>
+<p>Un truco muy útil: <b>limitar la potencia</b>. Bajar el límite un 20–30% suele quitar bastante menos rendimiento que eso, y reduce calor, ruido y factura. Se hace con una orden:</p>
+<pre><code># ver consumo y límites actuales
+nvidia-smi --query-gpu=name,power.draw,power.limit,temperature.gpu --format=csv
+# fijar el límite a 250 W (necesita permisos de administrador)
+sudo nvidia-smi -pl 250</code></pre>
+<div class="ej"><b>Ejemplo.</b> Es como conducir a 100 en vez de a 120: tardas un poco más, pero gastas bastante menos gasolina. Vale la pena medirlo en cada modelo de gráfica y recomendar un límite por defecto.</div>
+<h3>Gráficas distintas, ritmos distintos</h3>
+<p>Una 5080 hace muchos más pasos por segundo que una 4060 Ti 16 GB. Si todos tienen que sincronizarse a la vez, los rápidos esperan a los lentos. Hay tres salidas:</p>
+<ul>
+<li>Dar a cada nodo trabajo proporcional a su velocidad (más pasos o lotes más grandes al rápido).</li>
+<li>Sincronizar por tiempo, no por número de pasos: «cada 30 minutos, cada uno manda lo que tenga».</li>
+<li>Agrupar nodos parecidos.</li>
+</ul>
+<details><summary>Repaso: ¿por qué una gráfica de 12 GB no suele entrenar el modelo principal?</summary><p>Porque entrenar gasta unos 16 bytes por parámetro más las activaciones; con 12 GB no cabe ni un modelo de 1.000 millones, y la VRAM libre es aún menor.</p></details>
+<details><summary>Repaso: ¿qué ventaja tiene limitar la potencia de la gráfica?</summary><p>Se pierde poco rendimiento y se ahorra bastante luz, calor y ruido.</p></details>
+<div class="pie"><button class="lei" data-c="i2">Marcar como leído</button><a href="#i3">Siguiente: El entorno de software →</a></div>
+</section>

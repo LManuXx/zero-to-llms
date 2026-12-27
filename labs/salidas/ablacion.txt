@@ -1,0 +1,9 @@
+seed 0   wd=0.1 1.9541   wd=0 1.9380   difference -0.0161
+seed 1   wd=0.1 1.9819   wd=0 1.9645   difference -0.0175
+seed 2   wd=0.1 1.9825   wd=0 1.9687   difference -0.0138
+seed 3   wd=0.1 1.9571   wd=0 1.9433   difference -0.0138
+seed 4   wd=0.1 1.9516   wd=0 1.9350   difference -0.0166
+seed 5   wd=0.1 1.9656   wd=0 1.9508   difference -0.0148
+mean     wd=0.1 1.9655 ± 0.0138   wd=0 1.9500 ± 0.0140 (std across seeds)
+paired t-test on the difference: mean -0.0154, p = 0.000
+seeds where wd=0 looks better: 6 of 6

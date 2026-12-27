@@ -1,0 +1,51 @@
+<section class="cap" id="en-c4" data-t="4. Training for real">
+<p class="kicker">Part I · Just enough machine learning</p>
+<h2>Training for real</h2>
+<div class="corto"><b>In a nutshell</b>Training is done in batches of examples, with an optimizer smarter than plain "go downhill", and with a step size that changes during training.</div>
+<h3>Batches, steps and tokens</h3>
+<ul>
+<li><b>Batch:</b> instead of adjusting after every example, you look at many and average. Like asking 100 people instead of one: the answer is more reliable.</li>
+<li><b>Step:</b> each time the knobs are turned.</li>
+<li><b>Tokens seen:</b> for LLMs, progress is measured in pieces of text read. A big training run reads trillions.</li>
+</ul>
+<p>If the batch doesn't fit in the graphics card's memory, it's processed in chunks and the results are added up before adjusting. This is called <b>gradient accumulation</b>.</p>
+<h3>Optimizers: how to take the step</h3>
+<ul>
+<li><b>SGD:</b> the basics. Check the slope and take a step.</li>
+<li><b>Momentum:</b> remember which way you were going. Like a rolling ball: it doesn't stop at every bump and picks up speed on long slopes.</li>
+<li><b>AdamW:</b> the most widely used. On top of momentum, it adjusts the step for each knob separately: carefully for those that move a lot, more boldly for those that barely move. To do that it stores two extra numbers per knob.</li>
+<li><b>Muon:</b> the newcomer. It stores only one extra number per knob, so it uses less memory, and in several studies it learns the same with less data. Kimi K2 used it on a one-trillion-parameter model.</li>
+</ul>
+<div class="nota"><b>Important.</b> Those "extra numbers per knob" take up a lot of memory. With AdamW and a billion knobs, that's 8 GB just for them. On home graphics cards, every GB counts.</div>
+<h3>The step size changes over time</h3>
+<p>At the start the weights are random and the gradients very rough. You start with small steps, increase them, and at the end lower them to "land" smoothly.</p>
+<figure>
+<svg aria-label="Two learning-rate schedules: cosine and WSD" role="img" viewBox="0 0 400 200">
+<path class="lm" d="M40 160H385M40 20V160"></path>
+<text class="s" text-anchor="middle" x="210" y="190">training time →</text>
+<text class="s" text-anchor="end" transform="rotate(-90 30 30)" x="30" y="30">step size</text>
+<path class="ls" d="M40 160L70 40 C 150 40, 260 120, 380 158" stroke-width="3"></path>
+<path class="lp" d="M40 160L70 50H320L380 158" stroke-width="3"></path>
+<g class="t"><text class="sk" x="160" y="68">cosine</text><text class="pk" x="250" y="44">WSD</text></g>
+<text class="s" x="56" y="182">warmup</text><text class="s" x="352" y="182">decay</text>
+</svg>
+<figcaption>The two most common shapes. Both start with a short ramp-up (warmup).</figcaption>
+</figure>
+<ul>
+<li><b>Cosine:</b> goes up and then slowly comes down until the end. You need to know in advance how long you'll train.</li>
+<li><b>WSD (warmup-stable-decay):</b> goes up, stays flat for a long time and drops sharply at the end. The advantage: if halfway through you find you have more time, you extend the flat stretch and nothing breaks. For a volunteer project, where you don't know how many cards there will be, it's perfect.</li>
+</ul>
+<h3>When something blows up</h3>
+<ul>
+<li><b>Loss spikes:</b> suddenly the error shoots up. Sometimes it recovers on its own. If not, you go back to a saved copy and skip the data that caused it.</li>
+<li><b>Gradient clipping:</b> if a step comes out too big, it's trimmed. Like a speed limiter.</li>
+<li><b>Normalization:</b> layers that rescale the numbers so they don't grow or shrink out of control.</li>
+<li><b>Checkpoints:</b> backups every so often. If something breaks, you carry on from there.</li>
+</ul>
+<h3>Hyperparameters and ablations</h3>
+<p><b>Hyperparameters</b> are the settings you choose before you start: step size, batch size, number of layers… The model doesn't learn them.</p>
+<p>An <b>ablation</b> is an experiment where you change <i>just one thing</i> to see its effect. Like cooking the same recipe twice changing only the salt. Labs run hundreds of ablations on small models before launching the big one. And it's something a community with lots of separate graphics cards can do very well: one card, one experiment.</p>
+<details><summary>Review: why does WSD suit a volunteer project?</summary><p>Because you can extend training without restarting it if more compute than expected shows up.</p></details>
+<details><summary>Review: what is an ablation?</summary><p>An experiment where you change a single thing to measure its effect.</p></details>
+<div class="pie"><button class="lei" data-c="c4">Mark as read</button><a href="#en-c6">Next: Tokens and embeddings →</a></div>
+</section>

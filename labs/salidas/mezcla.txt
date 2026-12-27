@@ -1,0 +1,11 @@
+chars available: es 2105012, en 117921
+Spanish share   0% -> bits/char  es 4.301  en 3.712
+Spanish share  10% -> bits/char  es 3.974  en 3.724
+Spanish share  25% -> bits/char  es 3.752  en 3.771
+Spanish share  50% -> bits/char  es 3.497  en 3.881
+Spanish share  75% -> bits/char  es 3.356  en 4.115
+Spanish share  90% -> bits/char  es 3.291  en 4.424
+Spanish share 100% -> bits/char  es 3.255  en 5.326
+T=1  en  95.2%  es   4.8%  eu   0.0%
+T=2  en  80.3%  es  17.9%  eu   1.8%
+T=5  en  56.6%  es  31.1%  eu  12.4%

@@ -1,0 +1,37 @@
+<section class="cap" id="r2" data-t="27. Recetas abiertas que copiar">
+<p class="kicker">Parte V · Investigación y entrenamiento</p>
+<h2>Recetas abiertas que copiar</h2>
+<div class="corto"><b>En pocas palabras</b>Varios laboratorios han publicado cómo entrenaron sus modelos, a veces con datos y código incluidos. Copiar una receta probada y cambiar una sola cosa es mucho más seguro que inventar desde cero.</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Modelo</th><th>Tamaño y datos</th><th>Qué publica</th><th>Qué copiar</th></tr></thead>
+<tbody>
+<tr><td>SmolLM3 (Hugging Face)</td><td>3B, 11,2 billones de tokens</td><td>Pesos, configuraciones exactas de mezcla, código (nanotron) y el Smol Training Playbook</td><td>Todo el proceso: etapas, WSD, ablaciones, cómo elegir exámenes</td></tr>
+<tr><td>Olmo 3 (Ai2)</td><td>7B y 32B, ~6 billones de tokens de Dolma 3</td><td>Todo: datos de cada fase (Dolma 3 Mix, Dolmino, Longmino), código de preentrenamiento y post-entrenamiento, evaluación y descontaminación</td><td>Cómo documentar un modelo completamente abierto, de los datos a la evaluación</td></tr>
+<tr><td>LFM2 / LFM2.5 (Liquid AI)</td><td>350M–2,6B, hasta 28–34 billones</td><td>Pesos e informe técnico</td><td>Arquitectura pensada para el hardware final y destilación desde el preentrenamiento</td></tr>
+<tr><td>Salamandra / ALIA (BSC)</td><td>2B, 7B y 40B</td><td>Pesos, informe y datos de evaluación</td><td>Cómo tratar el español y las lenguas cooficiales</td></tr>
+<tr><td>Alfa 1</td><td>~520M, 80.000 millones de tokens, español e inglés</td><td>Informe técnico (diciembre de 2026)</td><td>El precedente más parecido: entrenado en una sola gráfica de consumo, con tokenizador propio, WSD y contexto que crece por fases</td></tr>
+<tr><td>Ministral 3 (Mistral)</td><td>3B, 8B, 14B</td><td>Pesos e informe</td><td>Destilación en cascada: recortar un modelo grande y reentrenarlo</td></tr>
+<tr><td>Qwen3 (Alibaba)</td><td>0,6B–235B, 36 billones</td><td>Pesos e informe</td><td>Etapas de preentrenamiento y datos sintéticos a gran escala</td></tr>
+<tr><td>Kimi K2 (Moonshot)</td><td>1 billón de parámetros (MoE)</td><td>Pesos e informe</td><td>MuonClip: entrenar con Muon sin picos de pérdida; reescritura de datos</td></tr>
+</tbody></table></div>
+<h3>Lo que tienen en común</h3>
+<ol>
+<li><b>Etapas:</b> mucho texto general, luego una fase con los mejores datos y al final textos largos.</li>
+<li><b>Experimentos pequeños antes del grande:</b> cientos de ablaciones con modelos de 100M–1B.</li>
+<li><b>Calendario WSD</b> o parecido, para poder alargar el entrenamiento.</li>
+<li><b>Destilación y datos sintéticos</b> en casi todos los modelos pequeños.</li>
+<li><b>Evaluación continua</b> con exámenes elegidos por dar señal pronto.</li>
+</ol>
+<h3>Un ejemplo de receta inicial</h3>
+<p>Así podría empezar un modelo pequeño en español. Es una combinación razonable entre muchas:</p>
+<ul>
+<li>Arquitectura estándar tipo Llama/Qwen (RoPE, RMSNorm, SwiGLU, GQA), que es lo que usa Alfa 1 y casi todos. Las ideas menos probadas se pueden comparar después con ablaciones.</li>
+<li>Tokenizador propio para español e inglés.</li>
+<li>Datos: FineWeb2-HQ en español como base, más inglés de calidad, código y matemáticas.</li>
+<li>Calendario WSD, contexto corto al principio y ampliado al final.</li>
+<li>Un modelo piloto de ~350–500M para validar la infraestructura antes de ir a por el grande.</li>
+</ul>
+<details><summary>Repaso: ¿por qué Olmo 3 es especialmente útil como referencia?</summary><p>Porque publica todo: datos de cada fase, código de entrenamiento, evaluación y descontaminación.</p></details>
+<details><summary>Repaso: ¿qué tiene Alfa 1 de especial?</summary><p>Es un modelo pequeño en español e inglés entrenado en una sola gráfica de consumo: demuestra que se puede hacer algo útil con poco.</p></details>
+<div class="pie"><button class="lei" data-c="r2">Marcar como leído</button><a href="#r3">Siguiente: Post-entrenamiento con herramientas actuales →</a></div>
+</section>

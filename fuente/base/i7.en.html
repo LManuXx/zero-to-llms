@@ -1,0 +1,50 @@
+<section class="cap" id="en-i7" data-t="19. Checkpoints and distributing weights">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Checkpoints and distributing weights</h2>
+<div class="corto"><b>In a nutshell</b>A checkpoint is a complete snapshot of training so you can resume if something fails. It's several times the size of the model. And distributing new weights to hundreds of nodes is a network problem in its own right.</div>
+<h3>What's in a checkpoint</h3>
+<div class="tw"><table>
+<thead><tr><th>Contents</th><th>1-billion model</th></tr></thead>
+<tbody>
+<tr><td>Weights in BF16</td><td>2 GB</td></tr>
+<tr><td>FP32 copy of the weights</td><td>4 GB</td></tr>
+<tr><td>AdamW state (two numbers per weight)</td><td>8 GB</td></tr>
+<tr><td>Step, position in the data, seeds, configuration</td><td>a few KB</td></tr>
+<tr><td><b>Total</b></td><td><b>~14 GB</b></td></tr>
+</tbody></table></div>
+<p>With DiLoCo there are two kinds. The <b>global</b> one (shared weights and the outer optimizer's momentum) is kept by the coordinator. The <b>local</b> one (each node's optimizer state) can be lost without drama: a returning node starts from the shared weights.</p>
+<h3>How often</h3>
+<p>Saving often protects you more but costs time and disk. A practical rule: the global one after every sync round; and keep the last N plus some "milestones" (every 10,000 steps, say) forever.</p>
+<ul>
+<li><b>Background saving:</b> the state is copied to RAM and written to disk while training carries on.</li>
+<li><b>Fingerprint for every file:</b> a corrupted checkpoint is worse than none. Always SHA-256, always checked on load.</li>
+<li><b>Test recovery:</b> a checkpoint that's never been loaded isn't a checkpoint. Rehearse "kill everything and resume".</li>
+</ul>
+<div class="ej"><b>Example.</b> It's like updating your phone: the new system is installed separately and only switched over when it's complete and verified. If something fails, you keep the previous one.</div><h3>Distributing the new weights</h3>
+<p>After each round, all nodes need the new shared weights. If they all ask one server:</p>
+<figure>
+<svg aria-label="Star distribution from a server versus tree distribution between nodes" role="img" viewBox="0 0 400 220">
+<text class="t b" text-anchor="middle" x="100" y="20">Everyone from the server</text>
+<rect class="pk" height="30" rx="6" width="50" x="75" y="35"></rect>
+<g class="sk"><circle cx="20" cy="150" r="10"></circle><circle cx="50" cy="150" r="10"></circle><circle cx="80" cy="150" r="10"></circle><circle cx="110" cy="150" r="10"></circle><circle cx="140" cy="150" r="10"></circle><circle cx="170" cy="150" r="10"></circle></g>
+<path class="lp" d="M90 67L22 138M95 67L52 138M98 67L80 138M102 67L110 138M105 67L140 138M110 67L168 138"></path>
+<text class="s" text-anchor="middle" x="100" y="185">the server sends</text><text class="s" text-anchor="middle" x="100" y="201">N copies</text>
+<text class="t b" text-anchor="middle" x="300" y="20">As a tree</text>
+<rect class="pk" height="30" rx="6" width="50" x="275" y="35"></rect>
+<g class="sk"><circle cx="250" cy="100" r="10"></circle><circle cx="350" cy="100" r="10"></circle><circle cx="225" cy="150" r="10"></circle><circle cx="270" cy="150" r="10"></circle><circle cx="330" cy="150" r="10"></circle><circle cx="375" cy="150" r="10"></circle></g>
+<path class="ls" d="M290 67L254 90M310 67L346 90M246 110L229 140M254 110L267 140M346 110L333 140M354 110L372 140"></path>
+<text class="s" text-anchor="middle" x="300" y="185">each node forwards</text><text class="s" text-anchor="middle" x="300" y="201">to two others</text>
+</svg>
+<figcaption>As a tree, the server sends only a couple of copies and the nodes themselves share the work.</figcaption>
+</figure>
+<p>The maths: 300 nodes × 2 GB = 600 GB per round. With a server uploading at 1 Gbit/s (125 MB/s), that's 80 minutes. Unworkable if rounds last half an hour.</p>
+<ul>
+<li><b>Tree:</b> the server sends to a few, who forward to others. Prime Intellect used such a system (shardcast) in INTELLECT-2.</li>
+<li><b>Peer-to-peer, BitTorrent-style:</b> the file is split into pieces and each node downloads and serves pieces at the same time.</li>
+<li><b>Send only the difference:</b> if nodes already have the previous weights, it's enough to send the change, which can also be compressed.</li>
+<li><b>Storage with a CDN:</b> upload the weights to object storage with a delivery network, and have each node download from there.</li>
+</ul>
+<details><summary>Review: why is the checkpoint about 7 times bigger than the BF16 weights?</summary><p>Because it includes the FP32 copy and the optimizer state, as well as the weights.</p></details>
+<details><summary>Review: why isn't it enough for everyone to download the weights from one server?</summary><p>Because the server would have to send one copy per node: with 300 nodes and 2 GB, 600 GB per round.</p></details>
+<div class="pie"><button class="lei" data-c="i7">Mark as read</button><a href="#en-i8">Next: Monitoring: seeing what's going on →</a></div>
+</section>

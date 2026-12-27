@@ -1,0 +1,10 @@
+H100 SXM  ridge =  295 FLOP/byte
+RTX 4090  ridge =  164 FLOP/byte
+matmul n=256   intensity =    85 FLOP/byte
+matmul n=1024  intensity =   341 FLOP/byte
+matmul n=4096  intensity =  1365 FLOP/byte
+elementwise add: intensity = 0.17 FLOP/byte
+cpu n=256   386.4 GFLOP/s
+cpu n=1024  649.9 GFLOP/s
+cpu n=2048  483.5 GFLOP/s
+cpu add: 12.0 GB/s moved, 1.0 GFLOP/s

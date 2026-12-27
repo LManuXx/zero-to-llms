@@ -1,0 +1,82 @@
+<section class="cap" id="c3" data-t="3. Redes neuronales y backprop">
+<p class="kicker">Parte I · Lo mínimo de machine learning</p>
+<h2>Redes neuronales y backprop</h2>
+<div class="corto"><b>En pocas palabras</b>Una red neuronal son varias capas de multiplicaciones con un «doblez» entre ellas. Para entrenarla, el error se reparte hacia atrás, capa a capa, para saber cuánta culpa tiene cada perilla.</div>
+<h3>Capas apiladas</h3>
+<p>Una red neuronal es una cadena de capas lineales como las del capítulo anterior. Cada círculo del dibujo es una «neurona»: un número. Cada línea es un peso que conecta dos neuronas.</p>
+<figure>
+<svg viewBox="0 0 400 220" role="img" aria-label="Red neuronal con entrada, dos capas ocultas y salida">
+<g class="lm" opacity=".8">
+<path d="M60 60L170 40M60 60L170 90M60 60L170 140M60 60L170 190M60 110L170 40M60 110L170 90M60 110L170 140M60 110L170 190M60 160L170 40M60 160L170 90M60 160L170 140M60 160L170 190"/>
+<path d="M170 40L280 65M170 40L280 115M170 40L280 165M170 90L280 65M170 90L280 115M170 90L280 165M170 140L280 65M170 140L280 115M170 140L280 165M170 190L280 65M170 190L280 115M170 190L280 165"/>
+<path d="M280 65L370 90M280 115L370 90M280 165L370 90M280 65L370 140M280 115L370 140M280 165L370 140"/>
+</g>
+<g class="sk"><circle cx="60" cy="60" r="13"/><circle cx="60" cy="110" r="13"/><circle cx="60" cy="160" r="13"/></g>
+<g class="pk"><circle cx="170" cy="40" r="13"/><circle cx="170" cy="90" r="13"/><circle cx="170" cy="140" r="13"/><circle cx="170" cy="190" r="13"/><circle cx="280" cy="65" r="13"/><circle cx="280" cy="115" r="13"/><circle cx="280" cy="165" r="13"/></g>
+<g class="sk"><circle cx="370" cy="90" r="13"/><circle cx="370" cy="140" r="13"/></g>
+<g class="s" text-anchor="middle"><text x="60" y="210">entrada</text><text x="225" y="216">capas ocultas</text><text x="370" y="180">salida</text></g>
+</svg>
+<figcaption>Cada línea es un peso. Aquí hay 3·4 + 4·3 + 3·2 = 30. Un LLM tiene miles de millones.</figcaption>
+</figure>
+<h3>El «doblez»: la activación</h3>
+<p>Si solo apilas multiplicaciones, todo junto sigue siendo una sola multiplicación. Es como poner dos lupas seguidas: equivalen a una lupa más potente. No ganas nada nuevo.</p>
+<p>Por eso, entre capa y capa se pasa cada número por una función que «dobla» la recta. La más sencilla se llama <b>ReLU</b>: si el número es negativo, lo pone a cero; si es positivo, lo deja igual.</p>
+<figure>
+<svg viewBox="0 0 400 160" role="img" aria-label="Gráfica de una recta y de la función ReLU">
+<g transform="translate(20 10)">
+<path d="M0 120H160M80 0V140" class="lm"/><path d="M10 135L150 5" class="ls" stroke-width="3"/>
+<text x="80" y="150" text-anchor="middle" class="s">recta: no dobla</text>
+</g>
+<g transform="translate(220 10)">
+<path d="M0 120H160M80 0V140" class="lm"/><path d="M5 120H80L150 50" class="lp" stroke-width="3"/>
+<text x="80" y="150" text-anchor="middle" class="s">ReLU: dobla en el cero</text>
+</g>
+</svg>
+<figcaption>Con muchos dobleces pequeños, combinados, la red puede imitar casi cualquier forma.</figcaption>
+</figure>
+<p>Los LLM usan versiones más suaves (GELU, SiLU, SwiGLU), pero la idea es la misma. Con suficientes capas y dobleces, la red puede aproximar casi cualquier cosa. Igual que con suficientes trozos de recta puedes dibujar una curva.</p>
+<h3>Hacia delante y hacia atrás</h3>
+<figure>
+<svg viewBox="0 0 400 170" role="img" aria-label="Forward de izquierda a derecha y backward de derecha a izquierda">
+<g><rect x="10" y="55" width="70" height="50" rx="8" class="bx"/><text x="45" y="85" text-anchor="middle" class="t">capa 1</text>
+<rect x="110" y="55" width="70" height="50" rx="8" class="bx"/><text x="145" y="85" text-anchor="middle" class="t">capa 2</text>
+<rect x="210" y="55" width="70" height="50" rx="8" class="bx"/><text x="245" y="85" text-anchor="middle" class="t">capa 3</text>
+<rect x="310" y="55" width="80" height="50" rx="8" class="pk"/><text x="350" y="85" text-anchor="middle" class="t b" style="fill:var(--bg)">error</text></g>
+<path d="M45 48 C 80 10, 110 10, 140 48M145 48 C 180 10, 210 10, 240 48M245 48 C 280 10, 310 10, 345 48" class="ls" marker-end="url(#a)"/>
+<text x="200" y="20" text-anchor="middle" class="t">forward: calcular la respuesta</text>
+<path d="M345 112 C 310 150, 280 150, 250 112M240 112 C 210 150, 180 150, 150 112M140 112 C 110 150, 80 150, 50 112" class="lp" marker-end="url(#ap)"/>
+<text x="200" y="165" text-anchor="middle" class="t">backward: repartir la culpa</text>
+</svg>
+<figcaption>Primero se calcula hacia delante. Luego el error viaja hacia atrás para saber cuánto ajustar cada capa.</figcaption>
+</figure>
+<ul>
+<li><b>Forward (hacia delante):</b> entra el ejemplo, pasa por todas las capas y sale una respuesta. Se compara con la correcta y sale el error. Por el camino se guardan los resultados intermedios, las <b>activaciones</b>.</li>
+<li><b>Backward (hacia atrás):</b> el error se propaga de la última capa a la primera. Cada capa calcula cuánta culpa tiene cada uno de sus pesos. Ese reparto de culpas se llama <b>retropropagación</b> o <b>backprop</b>.</li>
+</ul>
+<div class="ej"><b>Ejemplo.</b> Una cadena de montaje saca un coche con la puerta torcida. Para arreglarlo, vas hacia atrás: ¿la torció quien la montó, o ya venía mal de chapa, o el molde estaba mal? Cada puesto recibe su parte de culpa y corrige un poco.</div>
+<div class="nota"><b>Importante.</b> El paso hacia atrás cuesta más o menos el doble que el de ida. Y guardar las activaciones ocupa mucha memoria. Por eso entrenar es mucho más caro que usar el modelo.</div>
+<h3>No tienes que calcular nada a mano</h3>
+<p>PyTorch apunta cada operación que haces. Cuando le pides <code>loss.backward()</code>, recorre esa lista al revés y calcula todos los gradientes solo. Esto se llama <b>autograd</b>. Tú solo escribes el camino de ida.</p>
+<h3>Un entrenamiento entero en 20 líneas</h3>
+<p>Este código enseña a una red pequeña a dibujar una onda seno. Tiene los mismos cinco pasos que el entrenamiento de un LLM:</p>
+<pre><code>import torch, torch.nn as nn
+x = torch.linspace(-3, 3, 512).unsqueeze(1)
+y = torch.sin(x)                            # lo que queremos que aprenda
+
+red = nn.Sequential(nn.Linear(1, 64), nn.GELU(),
+                    nn.Linear(64, 64), nn.GELU(),
+                    nn.Linear(64, 1))
+opt = torch.optim.AdamW(red.parameters(), lr=1e-2)
+
+for paso in range(2000):
+    pred = red(x)                           # 1. forward
+    loss = ((pred - y)**2).mean()           # 2. medir el error
+    opt.zero_grad()                         # 3. borrar gradientes viejos
+    loss.backward()                         # 4. backward
+    opt.step()                              # 5. girar las perillas
+    if paso % 500 == 0:
+        print(paso, round(loss.item(), 4))  # verás cómo baja</code></pre>
+<details><summary>Repaso: ¿por qué hace falta una activación entre capas?</summary><p>Porque dos multiplicaciones seguidas equivalen a una sola. El «doblez» permite representar formas complicadas.</p></details>
+<details><summary>Repaso: ¿qué hace el backward?</summary><p>Reparte el error hacia atrás, capa a capa, para saber cuánto hay que ajustar cada peso.</p></details>
+<div class="pie"><button class="lei" data-c="c3">Marcar como leído</button><a href="#c4">Siguiente: Entrenar de verdad →</a></div>
+</section>

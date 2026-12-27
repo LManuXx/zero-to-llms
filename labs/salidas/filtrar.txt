@@ -1,0 +1,12 @@
+rules keep 99.5% of good documents
+rules keep 26.5% of bad documents
+              precision    recall  f1-score   support
+
+         bad      0.996     0.875     0.931       303
+        good      0.886     0.997     0.938       297
+
+    accuracy                          0.935       600
+   macro avg      0.941     0.936     0.935       600
+weighted avg      0.942     0.935     0.935       600
+
+shuffled paragraph -> rules: True, classifier P(good) = 0.48

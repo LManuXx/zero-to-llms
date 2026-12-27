@@ -1,0 +1,50 @@
+<section class="cap" id="en-r1" data-t="26. Training frameworks">
+<p class="kicker">Part V · Research and training</p>
+<h2>Training frameworks</h2>
+<div class="corto"><b>In a nutshell</b>There's a ladder of tools: from repositories of a few hundred lines for learning, up to platforms for thousands of GPUs. Each one suits something different, depending on what you want to do.</div>
+<figure>
+<svg aria-label="Ladder of training frameworks from simplest to most complex" role="img" viewBox="0 0 400 230">
+<g>
+<rect class="sk" height="44" opacity=".55" rx="8" width="90" x="10" y="170"></rect>
+<rect class="sk" height="84" opacity=".75" rx="8" width="90" x="105" y="130"></rect>
+<rect class="sk" height="124" rx="8" width="90" x="200" y="90"></rect>
+<rect class="pk" height="174" rx="8" width="95" x="295" y="40"></rect>
+</g>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle">
+<text x="55" y="190">micrograd</text><text class="s b" style="fill:var(--bg)" x="55" y="206">autograd</text>
+<text x="150" y="152">nanochat</text><text class="s b" style="fill:var(--bg)" x="150" y="170">the full cycle</text>
+<text x="245" y="112">nanotron</text><text x="245" y="130">torchtitan</text><text x="245" y="148">OLMo-core</text>
+<text x="342" y="64">Megatron</text><text class="s b" style="fill:var(--bg)" x="342" y="82">1000s of GPUs</text>
+</g>
+<text class="s" text-anchor="middle" x="200" y="228">simpler ← → more powerful and more complex</text>
+</svg>
+<figcaption>The further right, the more scale and the more there is to understand.</figcaption>
+</figure>
+<div class="tw"><table class="stack">
+<thead><tr><th>Repository</th><th>What it is</th><th>When it fits</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></td><td>A GPT in a few hundred lines. Its author declared it deprecated in November 2025 and points to nanochat</td><td>Only as historical reading</td></tr>
+<tr><td><a href="https://github.com/karpathy/nanochat">nanochat</a></td><td>The full cycle in about 8,000 lines: tokenizer, pretraining, fine-tuning, optional RL and a chat interface. Released by Karpathy in October 2025</td><td>The best starting point for learning and for having a baseline to compare against. Someone has trained it on a single RTX 5070 Ti in about 13 days</td></tr>
+<tr><td><a href="https://github.com/KellerJordan/modded-nanogpt">modded-nanogpt</a></td><td>A competition to train a small GPT-2 as fast as possible</td><td>The Muon optimizer was born here. A living catalogue of tricks that work</td></tr>
+<tr><td><a href="https://github.com/huggingface/nanotron">nanotron</a></td><td>Hugging Face's pretraining framework</td><td>SmolLM3 was built with it, and its configurations are public</td></tr>
+<tr><td><a href="https://github.com/pytorch/torchtitan">torchtitan</a></td><td>PyTorch's platform for large-scale training with every kind of parallelism, FP8 and distributed checkpoints</td><td>Clean, native PyTorch code; a good base for adding your own ideas</td></tr>
+<tr><td><a href="https://github.com/allenai/OLMo-core">OLMo-core</a></td><td>The pretraining code for Ai2's Olmo models</td><td>Fully open: code, data and logs</td></tr>
+<tr><td><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a></td><td>NVIDIA's framework for thousands of GPUs</td><td>Overkill for small projects, but many ideas come from here</td></tr>
+</tbody></table></div>
+<h3>And for training over the internet</h3>
+<ul>
+<li><b>PCCL</b> (Prime Intellect): a failure-tolerant communication library, useful as a base for DiLoCo.</li>
+<li><b>Psyche</b> (Nous Research): a complete network for training on mixed hardware.</li>
+<li><b>Hivemind:</b> the veteran library for training with volunteers.</li>
+</ul>
+<h3>How to choose</h3>
+<ol>
+<li><b>For learning:</b> nanochat, which also runs on CPU with a tiny model.</li>
+<li><b>For small experiments:</b> nanochat or your own fork. It's short, can be understood in full and is easy to change.</li>
+<li><b>For large training runs:</b> torchtitan, nanotron or OLMo-core on a cluster; over the internet, a DiLoCo layer on top, or Psyche.</li>
+</ol>
+<div class="nota"><b>Important.</b> No framework is best for everything. A simple one is quick to understand and change; a powerful one scales further but is harder to master.</div>
+<details><summary>Review: what does nanochat cover that nanoGPT doesn't?</summary><p>The full cycle: tokenizer, fine-tuning, optional RL and a chat interface, not just pretraining.</p></details>
+<details><summary>Review: where was the Muon optimizer born?</summary><p>In the modded-nanogpt competition.</p></details>
+<div class="pie"><button class="lei" data-c="r1">Mark as read</button><a href="#en-r2">Next: Open recipes to copy →</a></div>
+</section>

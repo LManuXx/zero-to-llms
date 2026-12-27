@@ -1,0 +1,10 @@
+own BPE, vocab  1000: 2.11 tokens per word, 2.61 chars per token
+own BPE, vocab  8000: 1.49 tokens per word, 3.71 chars per token
+own BPE, vocab 32000: 1.35 tokens per word, 4.08 chars per token
+SmolLM3 tokenizer (vocab 128256): this book in Spanish 34257 tokens, in English 26980 (+27% for Spanish)
+Quijote with SmolLM3: 1.73 tokens per word
+'12345678'                 -> ['123', '456', '78']
+' 3.14159'                 -> [' ', '3', '.', '141', '59']
+' desoxirribonucleico'     -> [' des', 'ox', 'ir', 'rib', 'on', 'ucle', 'ico']
+' anticonstitucionalmente' -> [' ant', 'icon', 'stit', 'uc', 'ional', 'mente']
+' the'                     -> [' the']

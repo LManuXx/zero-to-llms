@@ -1,0 +1,96 @@
+<section class="cap" id="c21" data-t="33. Recursos para seguir">
+<p class="kicker">Parte VI · Práctica</p>
+<h2>Recursos para seguir</h2>
+<p>Están casi todos en inglés: es el idioma del campo. Ordenados de más básico a más avanzado dentro de cada grupo.</p>
+<h3>Para empezar</h3>
+<ul>
+<li><a href="https://www.3blue1brown.com/topics/neural-networks">3Blue1Brown · Neural networks</a>: vídeos visuales sobre redes neuronales, backprop y Transformers.</li>
+<li><a href="https://karpathy.ai/zero-to-hero.html">Andrej Karpathy · Neural Networks: Zero to Hero</a>: el mejor curso práctico. De micrograd a reproducir GPT-2.</li>
+<li><a href="https://github.com/karpathy/nanochat">nanochat</a>: todo el ciclo de un modelo tipo chat, de Karpathy (sustituye a nanoGPT).</li>
+<li><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a>: el Transformer explicado con dibujos.</li>
+<li><a href="https://huggingface.co/learn/llm-course">Curso de LLM de Hugging Face</a>: gratis, práctico, con transformers y datasets.</li>
+</ul>
+<h3>Entrenar modelos de verdad</h3>
+<ul>
+<li><a href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook">The Smol Training Playbook</a>: cómo se entrenó SmolLM3 de principio a fin, con errores incluidos.</li>
+<li><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">The Ultra-Scale Playbook</a>: paralelismo y entrenamiento en muchas GPUs.</li>
+<li><a href="https://huggingface.co/blog/smollm3">SmolLM3 · blog</a> y <a href="https://arxiv.org/abs/2502.02737">SmolLM2 · paper</a>.</li>
+<li><a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1">FineWeb · cómo se construyó</a>: el pipeline de datos explicado paso a paso.</li>
+</ul>
+<h3>Papers fundamentales</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (2017): el Transformer.</li>
+<li><a href="https://arxiv.org/abs/2203.15556">Chinchilla</a> (2022): leyes de escala óptimas.</li>
+<li><a href="https://arxiv.org/abs/2305.18290">DPO</a> (2023).</li>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA</a> (2021).</li>
+</ul>
+<h3>Informes técnicos de modelos actuales</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2511.23404">LFM2 (Liquid AI)</a></li>
+<li><a href="https://arxiv.org/abs/2601.08584">Ministral 3 (Mistral)</a> y <a href="https://arxiv.org/abs/2506.10910">Magistral</a></li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3</a></li>
+<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2</a></li>
+<li><a href="https://arxiv.org/abs/2506.07900">MiniCPM4</a></li>
+<li><a href="https://arxiv.org/abs/2502.08489">Salamandra (BSC)</a>: el más relevante en español.</li>
+</ul>
+<h3>Entrenamiento descentralizado</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a></li>
+<li><a href="https://arxiv.org/abs/2508.15706">SparseLoCo</a></li>
+<li><a href="https://arxiv.org/abs/2412.01152">INTELLECT-1</a> y <a href="https://arxiv.org/abs/2505.07291">INTELLECT-2</a></li>
+<li><a href="https://arxiv.org/abs/2505.14065">PCCL</a></li>
+<li><a href="https://nousresearch.com/nous-psyche/">Psyche (Nous Research)</a></li>
+<li><a href="https://github.com/learning-at-home/hivemind">Hivemind</a></li>
+<li><a href="https://epochai.substack.com/p/how-far-can-decentralized-training">Epoch AI · ¿Hasta dónde escala el entrenamiento descentralizado?</a></li>
+</ul>
+<h3>Infraestructura</h3>
+<ul>
+<li><a href="https://pytorch.org/docs/stable/distributed.html">PyTorch distributed</a>: la base de la comunicación entre procesos en PyTorch.</li>
+<li><a href="https://pytorch.org/docs/stable/elastic/run.html">torchrun</a>: lanzar entrenamientos con varios procesos y nodos.</li>
+<li><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit</a>: usar la gráfica desde Docker.</li>
+<li><a href="https://learn.microsoft.com/windows/wsl/tutorials/gpu-compute">GPU en WSL2</a>: guía oficial de Microsoft.</li>
+<li><a href="https://github.com/NVIDIA/dcgm-exporter">DCGM exporter</a>: métricas de la gráfica para Prometheus.</li>
+<li><a href="https://prometheus.io/docs/introduction/overview/">Prometheus</a> y <a href="https://grafana.com/docs/grafana/latest/">Grafana</a>.</li>
+<li><a href="https://man7.org/linux/man-pages/man8/tc-netem.8.html">tc-netem</a>: simular redes malas en Linux.</li>
+<li><a href="https://boinc.berkeley.edu/">BOINC</a>: computación voluntaria desde hace dos décadas.</li>
+<li><a href="https://libp2p.io/">libp2p</a>: redes entre pares, NAT y relevos.</li>
+<li><a href="https://github.com/sigstore/cosign">cosign</a>: firmar imágenes de contenedor.</li>
+<li><a href="https://github.com/huggingface/datatrove">datatrove</a>: el pipeline de datos de Hugging Face.</li>
+<li><a href="https://github.com/NVIDIA/nccl-tests">nccl-tests</a>: medir las comunicaciones entre GPUs.</li>
+<li><a href="https://developer.nvidia.com/nsight-systems">Nsight Systems</a>: la línea de tiempo de CPU, GPU y comunicaciones.</li>
+<li><a href="https://slurm.schedmd.com/documentation.html">Slurm</a> y <a href="https://kueue.sigs.k8s.io/">Kueue</a>: gestores de trabajos para clústeres.</li>
+<li><a href="https://docs.pytorch.org/docs/stable/distributed.checkpoint.html">torch.distributed.checkpoint</a>: checkpoints distribuidos.</li>
+</ul>
+<h3>Datos y evaluación</h3>
+<ul>
+<li><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">FineWeb2</a> y su <a href="https://arxiv.org/abs/2506.20920">paper</a>.</li>
+<li><a href="https://huggingface.co/datasets/epfml/FineWeb2-HQ">FineWeb2-HQ</a> y su <a href="https://arxiv.org/abs/2502.10361">paper</a>.</li>
+<li><a href="https://github.com/NVIDIA-NeMo/Curator">NeMo Curator</a>.</li>
+<li><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a> y <a href="https://github.com/huggingface/lighteval">lighteval</a>.</li>
+<li><a href="https://huggingface.co/spaces/la-leaderboard/la-leaderboard">La Leaderboard</a> y su <a href="https://arxiv.org/abs/2507.00999">paper</a>.</li>
+<li><a href="https://huggingface.co/spaces/iberbench/leaderboard">IberBench</a> y su <a href="https://arxiv.org/abs/2504.16921">paper</a>.</li>
+<li><a href="https://inspect.aisi.org.uk/">inspect_ai</a>: evaluaciones con herramientas y agentes.</li>
+<li><a href="https://arxiv.org/abs/2411.00640">Adding Error Bars to Evals</a>: estadística para evaluar bien.</li>
+<li><a href="https://arxiv.org/abs/2406.11794">DataComp-LM</a>: cómo comparar conjuntos de datos con ablaciones.</li>
+</ul>
+<h3>Investigación y entrenamiento</h3>
+<ul>
+<li><a href="https://github.com/karpathy/nanochat">nanochat</a> y <a href="https://github.com/KellerJordan/modded-nanogpt">modded-nanogpt</a>.</li>
+<li><a href="https://github.com/pytorch/torchtitan">torchtitan</a>, <a href="https://github.com/huggingface/nanotron">nanotron</a> y <a href="https://github.com/allenai/OLMo-core">OLMo-core</a>.</li>
+<li><a href="https://arxiv.org/abs/2512.13961">Olmo 3</a>: informe de un modelo completamente abierto.</li>
+<li><a href="https://arxiv.org/abs/2612.14880">Alfa 1</a>: un modelo pequeño en español e inglés entrenado en una gráfica de consumo.</li>
+<li><a href="https://github.com/huggingface/trl">TRL</a>, <a href="https://github.com/allenai/open-instruct">Open Instruct</a>, <a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> y <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a>.</li>
+<li><a href="https://arxiv.org/abs/2512.16144">INTELLECT-3</a>: RL asíncrono a gran escala en un clúster.</li>
+<li><a href="https://kellerjordan.github.io/posts/muon/">Muon</a> y <a href="https://arxiv.org/abs/2509.02046">Fantastic Pretraining Optimizers</a>: optimizadores comparados con cuidado.</li>
+<li><a href="https://arxiv.org/abs/2510.13786">The Art of Scaling RL Compute</a>: qué detalles importan en RL.</li>
+<li><a href="https://github.com/verl-project/verl">verl</a> y <a href="https://github.com/THUDM/slime">slime</a>: RL a gran escala.</li>
+</ul>
+<h3>Inferencia y edge</h3>
+<ul>
+<li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a></li>
+<li><a href="https://github.com/sgl-project/sglang">SGLang</a></li>
+</ul>
+<div class="pie"><button class="lei" data-c="c21">Marcar como leído</button><a href="#portada">Volver al principio ↑</a></div>
+</section>

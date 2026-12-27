@@ -1,0 +1,4 @@
+DDP   params/rank =  2097152  output ok = True
+FSDP2 params/rank =   524288  output ok = True
+TP    params/rank =   524288  output ok = True
+total params      =  2097152

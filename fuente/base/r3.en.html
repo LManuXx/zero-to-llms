@@ -1,0 +1,44 @@
+<section class="cap" id="en-r3" data-t="28. Post-training with today's tools">
+<p class="kicker">Part V · Research and training</p>
+<h2>Post-training with today's tools</h2>
+<div class="corto"><b>In a nutshell</b>Fine-tuning on examples, teaching preferences and practising with rewards are done today with a handful of open libraries. The hard part isn't the code, it's having good data and good problems in Spanish.</div>
+<h3>Libraries</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Library</th><th>By</th><th>What for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/huggingface/trl">TRL</a></td><td>Hugging Face</td><td>Fine-tuning on examples (SFT), preferences (DPO) and RL (GRPO). The way in</td></tr>
+<tr><td><a href="https://github.com/allenai/open-instruct">Open Instruct</a></td><td>Ai2</td><td>Post-training for Tulu and Olmo 3, with complete recipes</td></tr>
+<tr><td><a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> + <a href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a></td><td>Prime Intellect</td><td>Large-scale asynchronous RL. Environments (problems + a way of scoring) are Python packages shared on an Environments Hub. INTELLECT-3 was trained this way</td></tr>
+<tr><td><a href="https://github.com/volcengine/verl">verl</a> and <a href="https://github.com/OpenRLHF/OpenRLHF">OpenRLHF</a></td><td>Community</td><td>RL frameworks widely used in research</td></tr>
+<tr><td><a href="https://github.com/unslothai/unsloth">Unsloth</a></td><td>Community</td><td>Very memory-efficient LoRA fine-tuning: mid-sized models on home graphics cards</td></tr>
+</tbody></table></div>
+<h3>Starting data</h3>
+<ul>
+<li><b>SmolTalk:</b> conversations for small models (used by SmolLM and nanochat).</li>
+<li><b>Tulu 3 and Dolci:</b> Ai2's post-training mixtures.</li>
+<li><b>SomosNLP datasets</b> and others in Spanish.</li>
+</ul>
+<h3>What would need creating in Spanish</h3>
+<ul>
+<li><b>High-quality conversations</b> written or reviewed by native speakers.</li>
+<li><b>Problems with checkable answers:</b> olympiad and university-entrance math from different countries, programming exercises with tests, questions with a single answer.</li>
+<li><b>Spanish RL environments</b> with verifiers: each one is a package anyone can try and share.</li>
+<li><b>Language reward:</b> as Mistral did in Magistral, reward the model for reasoning in the user's language.</li>
+</ul>
+<h3>Spreading it across home graphics cards</h3>
+<figure>
+<svg aria-label="Distributed RL: many nodes generate attempts and a few train" role="img" viewBox="0 0 400 190">
+<g class="sk"><rect height="28" rx="6" width="60" x="10" y="20"></rect><rect height="28" rx="6" width="60" x="10" y="56"></rect><rect height="28" rx="6" width="60" x="10" y="92"></rect><rect height="28" rx="6" width="60" x="10" y="128"></rect><rect height="28" rx="6" width="60" x="80" y="20"></rect><rect height="28" rx="6" width="60" x="80" y="56"></rect><rect height="28" rx="6" width="60" x="80" y="92"></rect><rect height="28" rx="6" width="60" x="80" y="128"></rect></g>
+<text class="s" x="10" y="178">many nodes: generate attempts</text>
+<path class="ls" d="M145 85h60" marker-end="url(#a)"></path><text class="s" text-anchor="middle" x="175" y="76">attempts</text><text class="s" text-anchor="middle" x="175" y="104">scored</text>
+<rect class="pk" height="50" rx="10" width="80" x="210" y="60"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="250" y="90">training</text>
+<path class="ls" d="M292 85h40" marker-end="url(#a)"></path>
+<rect class="bx" height="50" rx="10" width="56" x="336" y="60"></rect><text class="s" text-anchor="middle" x="364" y="82">new</text><text class="s" text-anchor="middle" x="364" y="98">weights</text>
+<path class="lp" d="M364 112 C 364 170, 140 175, 120 160" marker-end="url(#ap)"></path>
+</svg>
+<figcaption>In RL almost all the work is generating. Many separate cards do that; only a few do the training.</figcaption>
+</figure>
+<details><summary>Review: what is an "environment" in verifiers?</summary><p>A package with problems and a way of scoring the answers, used for evaluation or for RL training.</p></details>
+<details><summary>Review: why does RL suit distributed graphics cards?</summary><p>Because almost all the work is generating attempts, and that can be spread out with almost no synchronization.</p></details>
+<div class="pie"><button class="lei" data-c="r3">Mark as read</button><a href="#en-r4">Next: Open research directions →</a></div>
+</section>

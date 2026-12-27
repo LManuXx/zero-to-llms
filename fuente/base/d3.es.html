@@ -1,0 +1,53 @@
+<section class="cap" id="d3" data-t="25. Evaluar en la práctica">
+<p class="kicker">Parte IV · Datos y evaluación</p>
+<h2>Evaluar en la práctica</h2>
+<div class="corto"><b>En pocas palabras</b>Para saber si un entrenamiento va bien se pasan exámenes a cada checkpoint, con herramientas estándar y con exámenes en español. Ya existen tablas de clasificación en español; hay que elegir bien qué medir en cada fase.</div>
+<h3>Para qué sirve evaluar</h3>
+<ul>
+<li><b>Exámenes del modelo:</b> qué sabe y qué sabe hacer. Pruebas tipo test, problemas de matemáticas, código, seguir instrucciones.</li>
+<li><b>Por qué no basta con la pérdida:</b> que baje la pérdida no garantiza que el modelo sea útil. Dos modelos con la misma pérdida pueden rendir muy distinto en tareas reales.</li>
+<li><b>Para decidir:</b> qué mezcla de datos, qué arquitectura, cuándo pasar de fase. Sin evaluación, las decisiones son a ciegas.</li>
+</ul>
+<h3>Las herramientas</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Herramienta</th><th>De quién</th><th>Notas</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a></td><td>EleutherAI</td><td>El estándar. Cientos de tareas. IberoBench y La Leaderboard se construyen sobre él</td></tr>
+<tr><td><a href="https://github.com/huggingface/lighteval">lighteval</a></td><td>Hugging Face</td><td>Rápida y con muchas tareas multilingües. La usan en SmolLM</td></tr>
+<tr><td>OLMES y decon</td><td>Ai2</td><td>La suite de evaluación de Olmo 3 y su herramienta para descontaminar</td></tr>
+<tr><td>Métrica CORE (DCLM)</td><td>—</td><td>Un resumen de muchas tareas que da señal temprana. nanochat la usa para comparar entrenamientos</td></tr>
+</tbody></table></div>
+<h3>Exámenes y clasificaciones en español</h3>
+<ul>
+<li><b><a href="https://huggingface.co/spaces/la-leaderboard/la-leaderboard">La Leaderboard</a>:</b> la primera tabla abierta para modelos en las variedades del español y lenguas de España y Latinoamérica. Su primera versión junta 66 conjuntos de datos en euskera, catalán, gallego y varias variedades del español, con 50 modelos evaluados. Impulsada por la comunidad SomosNLP.</li>
+<li><b>IberoBench:</b> 62 tareas (179 subtareas) para lenguas ibéricas, construido sobre lm-evaluation-harness. Es el que usa el BSC para Salamandra.</li>
+<li><b><a href="https://huggingface.co/spaces/iberbench/leaderboard">IberBench</a>:</b> 101 conjuntos de datos en 22 categorías, con variedades como la mexicana, uruguaya, peruana, costarricense o cubana. Acepta propuestas de la comunidad.</li>
+<li><b>Spanish Bench</b> en lm-evaluation-harness: comprensión lectora (belebele), matemáticas y conocimiento en español.</li>
+<li><b>Versiones en español de exámenes conocidos:</b> IFEval-es (seguir instrucciones), MT-Bench traducido (conversación, con otro modelo como juez).</li>
+</ul>
+<h3>Evaluar mientras se entrena</h3>
+<figure>
+<svg viewBox="0 0 400 190" role="img" aria-label="Bucle de evaluación durante el entrenamiento">
+<g text-anchor="middle">
+<rect x="10" y="30" width="100" height="50" rx="10" class="pk"/><text x="60" y="52" class="t b" style="fill:var(--bg)">checkpoint</text><text x="60" y="70" class="s b" style="fill:var(--bg)">cada N pasos</text>
+<rect x="150" y="30" width="100" height="50" rx="10" class="bx"/><text x="200" y="52" class="t b">cola</text><text x="200" y="70" class="s">un examen = una tarea</text>
+<rect x="290" y="30" width="100" height="50" rx="10" class="sk"/><text x="340" y="52" class="t b" style="fill:var(--bg)">nodos</text><text x="340" y="70" class="s b" style="fill:var(--bg)">8–12 GB</text>
+<rect x="150" y="120" width="100" height="50" rx="10" class="sk" opacity=".75"/><text x="200" y="142" class="t b" style="fill:var(--bg)">panel</text><text x="200" y="160" class="s b" style="fill:var(--bg)">curvas por examen</text>
+</g>
+<path d="M112 55h34M252 55h34" class="ls" marker-end="url(#a)"/>
+<path d="M340 82 C 340 130, 290 145, 254 145" class="ls" marker-end="url(#a)"/>
+<path d="M148 145 C 60 145, 60 110, 60 84" class="lp" marker-end="url(#ap)"/><text x="40" y="128" text-anchor="middle" class="s">decidir</text>
+</svg>
+<figcaption>Cada checkpoint genera tareas de evaluación que hacen las gráficas pequeñas. Los resultados vuelven al panel y ayudan a decidir.</figcaption>
+</figure>
+<ul>
+<li><b>Elegir exámenes que den señal pronto:</b> con modelos pequeños o a medio entrenar, muchos exámenes salen al azar. Hay que usar los que ya distinguen modelos de 100–300 millones (el Smol Training Playbook explica cómo elegirlos).</li>
+<li><b>Varios formatos de pregunta:</b> los resultados cambian según cómo se pregunte. Probar varias formulaciones da medidas más fiables.</li>
+<li><b>Mismas condiciones siempre:</b> misma versión de la herramienta, mismo número de ejemplos en el enunciado, misma semilla.</li>
+</ul>
+<h3>Crear un examen propio</h3>
+<p>Algo que se echa en falta es un examen escrito por hablantes de muchos países: preguntas de cultura, expresiones locales, comprensión, redacción. Con Argilla la comunidad puede escribir y revisar preguntas. Lo importante: guardar una parte en secreto para que nunca acabe en datos de entrenamiento.</p>
+<details><summary>Repaso: ¿qué es La Leaderboard?</summary><p>Una tabla de clasificación abierta para modelos en las variedades del español y lenguas de España y Latinoamérica, impulsada por la comunidad.</p></details>
+<details><summary>Repaso: ¿por qué guardar en secreto parte de un examen propio?</summary><p>Para que no se filtre a datos de entrenamiento y la nota siga siendo fiable.</p></details>
+<div class="pie"><button class="lei" data-c="d3">Marcar como leído</button><a href="#r1">Siguiente: Frameworks de entrenamiento →</a></div>
+</section>

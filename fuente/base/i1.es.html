@@ -1,0 +1,51 @@
+<section class="cap" id="i1" data-t="10. El mapa de la infraestructura">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>El mapa de la infraestructura</h2>
+<div class="corto"><b>En pocas palabras</b>Un coordinador central reparte trabajo y guarda el estado; cientos de nodos en casas lo hacen; un almacenamiento guarda datos y modelos; y un sistema de monitorización vigila que todo va bien. Todo tiene que aguantar que cualquier nodo desaparezca en cualquier momento.</div>
+<div class="nota"><b>Importante.</b> Esta parte opcional describe un caso concreto: entrenar con gráficas prestadas desde casas, conectadas por internet. Los capítulos «A fondo» ([[xgpu]]–[[xrl]]) explican la infraestructura de un centro de datos, que es la habitual.</div>
+<figure>
+<svg viewBox="0 0 400 380" role="img" aria-label="Mapa de componentes de la infraestructura: coordinador, almacenamiento, registro de imágenes, monitorización, nodos de entrenamiento y nodos de trabajo">
+<rect x="120" y="10" width="160" height="70" rx="12" class="pk"/>
+<text x="200" y="38" text-anchor="middle" class="t b" style="fill:var(--bg)">coordinador</text>
+<text x="200" y="56" text-anchor="middle" class="s b" style="fill:var(--bg)">registro de nodos</text><text x="200" y="71" text-anchor="middle" class="s b" style="fill:var(--bg)">cola de tareas · estado</text>
+<rect x="5" y="110" width="110" height="60" rx="10" class="bx"/><text x="60" y="136" text-anchor="middle" class="t b">almacén</text><text x="60" y="155" text-anchor="middle" class="s">datos · checkpoints</text>
+<rect x="285" y="110" width="110" height="60" rx="10" class="bx"/><text x="340" y="136" text-anchor="middle" class="t b">imágenes</text><text x="340" y="155" text-anchor="middle" class="s">software firmado</text>
+<rect x="145" y="110" width="110" height="60" rx="10" class="bx"/><text x="200" y="136" text-anchor="middle" class="t b">monitorización</text><text x="200" y="155" text-anchor="middle" class="s">métricas · panel</text>
+<path d="M200 82v26" class="lm"/><path d="M150 70L95 108M250 70L305 108" class="lm"/>
+<rect x="5" y="215" width="185" height="110" rx="12" class="sk" opacity=".18"/>
+<text x="97" y="236" text-anchor="middle" class="t b sk">nodos que entrenan</text>
+<g class="sk"><rect x="20" y="250" width="48" height="30" rx="6"/><rect x="73" y="250" width="48" height="30" rx="6"/><rect x="126" y="250" width="48" height="30" rx="6"/><rect x="20" y="285" width="48" height="30" rx="6"/><rect x="73" y="285" width="48" height="30" rx="6"/><rect x="126" y="285" width="48" height="30" rx="6"/></g>
+<g class="s b" text-anchor="middle" style="fill:var(--bg)"><text x="44" y="270">16 GB</text><text x="97" y="270">16 GB</text><text x="150" y="270">24 GB</text><text x="44" y="305">16 GB</text><text x="97" y="305">32 GB</text><text x="150" y="305">16 GB</text></g>
+<rect x="210" y="215" width="185" height="110" rx="12" class="pk" opacity=".15"/>
+<text x="302" y="236" text-anchor="middle" class="t b pk">nodos de trabajo suelto</text>
+<g class="pk" opacity=".85"><rect x="225" y="250" width="48" height="30" rx="6"/><rect x="278" y="250" width="48" height="30" rx="6"/><rect x="331" y="250" width="48" height="30" rx="6"/><rect x="225" y="285" width="48" height="30" rx="6"/><rect x="278" y="285" width="48" height="30" rx="6"/><rect x="331" y="285" width="48" height="30" rx="6"/></g>
+<g class="s b" text-anchor="middle" style="fill:var(--bg)"><text x="249" y="270">8 GB</text><text x="302" y="270">12 GB</text><text x="355" y="270">8 GB</text><text x="249" y="305">CPU</text><text x="302" y="305">8 GB</text><text x="355" y="305">12 GB</text></g>
+<path d="M60 172V210M200 172C200 190 120 195 110 210M200 172C200 190 280 195 290 210M340 172V210" class="lm" stroke-dasharray="4 4"/>
+<path d="M70 335 C 70 360, 130 360, 130 335" class="lp" marker-end="url(#ap)"/><text x="100" y="372" text-anchor="middle" class="s">se sincronizan entre ellos</text>
+<text x="302" y="352" text-anchor="middle" class="s">piden tarea, la hacen</text><text x="302" y="370" text-anchor="middle" class="s">y devuelven el resultado</text>
+</svg>
+<figcaption>Las líneas discontinuas son conexiones salientes de los nodos: en casa casi nadie puede recibir conexiones de fuera.</figcaption>
+</figure>
+<h3>Las piezas</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Pieza</th><th>Qué hace</th><th>Si se cae…</th><th>Capítulo</th></tr></thead>
+<tbody>
+<tr><td>Coordinador</td><td>Sabe qué nodos hay, reparte tareas, guarda el estado del entrenamiento</td><td>Nadie recibe trabajo nuevo. Debe poder reiniciarse sin perder nada</td><td>[[i5]]</td></tr>
+<tr><td>Nodo que entrena</td><td>Entrena una copia del modelo y se sincroniza con los demás</td><td>El resto sigue sin él; cuando vuelve, se reincorpora</td><td>[[i2]], [[c16]]</td></tr>
+<tr><td>Nodo de trabajo suelto</td><td>Limpia datos, ejecuta el profesor, genera, evalúa</td><td>Su tarea caduca y se le da a otro</td><td>[[i5]], [[i6]]</td></tr>
+<tr><td>Almacén</td><td>Guarda datos, checkpoints y resultados</td><td>Grave: hay que tener copias</td><td>[[i6]], [[i7]]</td></tr>
+<tr><td>Registro de imágenes</td><td>Distribuye el software firmado que ejecutan los nodos</td><td>No se pueden unir nodos nuevos</td><td>[[i3]], [[i9]]</td></tr>
+<tr><td>Monitorización</td><td>Métricas de cada nodo y del entrenamiento</td><td>Vas a ciegas, pero todo sigue funcionando</td><td>[[i8]]</td></tr>
+</tbody></table></div>
+<h3>Cinco ideas útiles para este tipo de sistema</h3>
+<ol>
+<li><b>Todo falla.</b> Con 500 ordenadores en casas, cada hora se apagará alguno. El sistema tiene que tratarlo como algo normal, no como un error.</li>
+<li><b>Los nodos llaman; el centro no llama.</b> Los routers de casa no dejan entrar conexiones. Todo lo inicia el nodo.</li>
+<li><b>La subida es el cuello de botella.</b> Las conexiones de casa bajan rápido y suben lento. Hay que diseñar para mandar poco.</li>
+<li><b>No te fíes de nadie.</b> Un nodo puede mandar resultados erróneos, por avería o a propósito. Hay que poder comprobarlo.</li>
+<li><b>Todo reproducible.</b> Mismo software, mismas versiones, mismos datos asignados: si algo sale raro, se tiene que poder repetir.</li>
+</ol>
+<div class="ej"><b>Ejemplo.</b> Es como gestionar una flota de miles de móviles repartidos por el mundo: no puedes tocar ninguno, se apagan cuando quieren, tienen mala cobertura y necesitan actualizaciones seguras y avisos de su estado.</div><details><summary>Repaso: ¿por qué las conexiones las inician los nodos y no el coordinador?</summary><p>Porque los routers domésticos (NAT) no dejan entrar conexiones desde fuera, pero sí salir.</p></details>
+<details><summary>Repaso: ¿qué debe pasar cuando un nodo de trabajo suelto se apaga a mitad de una tarea?</summary><p>Su tarea caduca y el coordinador se la da a otro nodo.</p></details>
+<div class="pie"><button class="lei" data-c="i1">Marcar como leído</button><a href="#c5">Siguiente: La GPU por dentro: números y memoria →</a></div>
+</section>

@@ -1,0 +1,4 @@
+k= 1 samples per question ->  487 verified examples (27 of the 224 hardest)
+k= 4 samples per question ->  805 verified examples (83 of the 224 hardest)
+k=16 samples per question ->  936 verified examples (162 of the 224 hardest)
+without verifying, k=1: 52% of examples would be wrong

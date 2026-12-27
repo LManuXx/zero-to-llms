@@ -1,0 +1,70 @@
+<section class="cap" id="i5" data-t="17. La cola de tareas">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>La cola de tareas</h2>
+<div class="corto"><b>En pocas palabras</b>El trabajo suelto se reparte como en SETI@home: el coordinador tiene una lista de tareas, cada nodo coge una «en préstamo» por un tiempo, la hace y la devuelve. Si no vuelve a tiempo, se le da a otro.</div>
+<h3>Cómo funciona</h3>
+<figure>
+<svg viewBox="0 0 400 250" role="img" aria-label="Estados de una tarea: pendiente, prestada, entregada y verificada, con caducidad y reintento">
+<g text-anchor="middle">
+<rect x="10" y="30" width="100" height="44" rx="10" class="bx"/><text x="60" y="57" class="t b">pendiente</text>
+<rect x="150" y="30" width="100" height="44" rx="10" class="sk"/><text x="200" y="57" class="t b" style="fill:var(--bg)">prestada</text>
+<rect x="290" y="30" width="100" height="44" rx="10" class="sk" opacity=".75"/><text x="340" y="57" class="t b" style="fill:var(--bg)">entregada</text>
+<rect x="290" y="170" width="100" height="44" rx="10" class="pk"/><text x="340" y="197" class="t b" style="fill:var(--bg)">verificada</text>
+<rect x="150" y="170" width="100" height="44" rx="10" class="bx"/><text x="200" y="197" class="t b">descartada</text>
+</g>
+<path d="M112 46h34" class="ls" marker-end="url(#a)"/><text x="130" y="24" text-anchor="middle" class="s">pedida</text>
+<path d="M252 46h34" class="ls" marker-end="url(#a)"/><text x="270" y="24" text-anchor="middle" class="s">la sube</text>
+<path d="M340 76v90" class="ls" marker-end="url(#a)"/>
+<path d="M200 76 C 200 130, 80 130, 64 80" class="lp" marker-end="url(#ap)"/><text x="125" y="146" text-anchor="middle" class="s">caduca o falla</text><text x="125" y="162" text-anchor="middle" class="s">→ otra vez a la cola</text>
+<path d="M320 76 C 300 130, 260 140, 246 168" class="lp" marker-end="url(#ap)"/><text x="270" y="232" text-anchor="middle" class="s">no cuadra con otro nodo</text>
+</svg>
+<figcaption>El ciclo de vida de una tarea. Nada se pierde: lo que no vuelve, vuelve a la cola.</figcaption>
+</figure>
+<ol>
+<li>El coordinador tiene una tabla de tareas: «limpia el fragmento 4.812», «calcula lo que diría el profesor para el fragmento 77», «pasa el examen X al checkpoint 12.000»…</li>
+<li>Un nodo pide trabajo diciendo qué puede hacer (memoria libre, tipo de gráfica).</li>
+<li>El coordinador le <b>presta</b> una tarea que encaje, con un plazo: por ejemplo, 30 minutos.</li>
+<li>Mientras trabaja, el nodo manda un «sigo vivo» de vez en cuando (<b>heartbeat</b>). Si deja de mandarlos o se pasa el plazo, la tarea vuelve a la cola.</li>
+<li>Al terminar, sube el resultado al almacén y avisa al coordinador.</li>
+<li>Algunas tareas se comprueban (ver abajo) antes de darlas por buenas.</li>
+</ol>
+<p>Es la misma idea que un temporizador de vigilancia (watchdog): si no recibe señal a tiempo, da el trabajo por perdido y lo recupera.</p><h3>Reglas de oro</h3>
+<ul>
+<li><b>Tareas idempotentes:</b> hacer la misma tarea dos veces da el mismo resultado y no estropea nada. Así, si dos nodos la hacen por error, no pasa nada.</li>
+<li><b>Resultados con nombre por contenido:</b> cada resultado se guarda con su huella (por ejemplo, SHA-256). Así se detecta cualquier corrupción y nunca se sobrescribe nada sin querer.</li>
+<li><b>Tareas pequeñas:</b> de minutos, no de horas. Si un nodo se cae, se pierde poco.</li>
+<li><b>Reintentos con límite:</b> si una tarea falla tres veces en nodos distintos, probablemente el problema es la tarea, no los nodos. Se aparta para revisarla.</li>
+</ul>
+<h3>Comprobar sin fiarse</h3>
+<ul>
+<li><b>Redundancia al azar:</b> un porcentaje de las tareas se da a dos nodos. Si los resultados no cuadran, se mira cuál está mal.</li>
+<li><b>Con margen:</b> como dos gráficas distintas no dan resultados idénticos bit a bit (capítulo [[i3]]), se compara con un margen pequeño.</li>
+<li><b>Reputación:</b> los nodos que fallan comprobaciones reciben menos trabajo, o ninguno.</li>
+</ul>
+<h3>Un nodo, en 25 líneas</h3>
+<pre><code>import time, hashlib, requests   # esquema simplificado
+
+COORD = "https://coordinador.ejemplo"
+perfil = {"vram_gb": 8, "gpu": "RTX 4060", "version": "1.4.2"}
+
+while True:
+    r = requests.post(f"{COORD}/tareas/pedir", json=perfil, timeout=30)
+    if r.status_code == 204:          # no hay trabajo para mí
+        time.sleep(60); continue
+    tarea = r.json()                  # {"id", "tipo", "entrada", "plazo_s"}
+    try:
+        resultado = ejecutar(tarea, latido=lambda: requests.post(
+            f"{COORD}/tareas/{tarea['id']}/latido", timeout=10))
+        huella = hashlib.sha256(resultado).hexdigest()
+        subir_al_almacen(huella, resultado)
+        requests.post(f"{COORD}/tareas/{tarea['id']}/hecha",
+                      json={"huella": huella}, timeout=30)
+    except Exception as e:
+        requests.post(f"{COORD}/tareas/{tarea['id']}/fallo",
+                      json={"error": str(e)[:500]}, timeout=30)</code></pre>
+<h3>No hace falta empezar de cero</h3>
+<p><b>BOINC</b>, el sistema detrás de muchos proyectos científicos con voluntarios, resuelve justo este problema desde hace dos décadas. También hay colas de tareas genéricas (Celery, Redis, colas en PostgreSQL). Pueden bastar tal cual o servir de inspiración para hacer algo a medida.</p>
+<details><summary>Repaso: ¿qué pasa si un nodo se apaga a mitad de una tarea?</summary><p>Deja de mandar latidos, el préstamo caduca y la tarea vuelve a la cola para otro nodo.</p></details>
+<details><summary>Repaso: ¿por qué conviene que las tareas sean idempotentes?</summary><p>Porque así hacer la misma tarea dos veces (por un reintento o un error) no estropea nada.</p></details>
+<div class="pie"><button class="lei" data-c="i5">Marcar como leído</button><a href="#i6">Siguiente: Datos a escala →</a></div>
+</section>

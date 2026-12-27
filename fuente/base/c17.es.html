@@ -1,0 +1,52 @@
+<section class="cap" id="c17" data-t="22. Inferencia y edge">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Inferencia y edge</h2>
+<div class="corto"><b>En pocas palabras</b>Al generar texto, por cada palabra hay que leer el modelo entero de memoria. Por eso la velocidad depende de la memoria, y por eso comprimir el modelo lo hace más rápido.</div>
+<h3>Las dos fases</h3>
+<ul>
+<li><b>Leer tu pregunta (prefill):</b> se procesa toda de golpe. Mucho cálculo, va rápido.</li>
+<li><b>Escribir la respuesta (decode):</b> palabra a palabra. Para cada palabra hay que leer todas las perillas de memoria. Poco cálculo y mucha lectura.</li>
+</ul>
+<p>Regla rápida: <b>palabras por segundo ≈ velocidad de la memoria ÷ tamaño del modelo</b>. Un modelo de 2 GB en un ordenador con memoria de 50 GB/s escribe como mucho unas 25 palabras por segundo.</p>
+<div class="ej"><b>Ejemplo.</b> Es como un cocinero que, para cada plato, tiene que leerse el recetario entero. Cuanto más gordo el recetario, más lento. Si lo resumes en una libreta, va más rápido aunque pierda algún detalle.</div>
+<h3>Comprimir el modelo (cuantizar)</h3>
+<p>Se guardan las perillas con menos bits. Pasar de 16 bits a 4 bits divide el tamaño entre 4, y el modelo va casi 4 veces más rápido, perdiendo un poco de calidad.</p>
+<figure>
+<svg viewBox="0 0 400 170" role="img" aria-label="Tamaño de un modelo de 1.000 millones en BF16, INT8 y INT4">
+<g class="t"><text x="10" y="42">BF16</text><text x="10" y="92">INT8</text><text x="10" y="142">INT4</text></g>
+<rect x="70" y="26" width="280" height="26" rx="5" class="sk" opacity=".55"/><rect x="70" y="76" width="140" height="26" rx="5" class="sk" opacity=".8"/><rect x="70" y="126" width="80" height="26" rx="5" class="pk"/>
+<g class="t b"><text x="358" y="44">2 GB</text><text x="218" y="94">1 GB</text><text x="158" y="144">~0,6 GB</text></g>
+</svg>
+<figcaption>Un modelo de 1.000 millones de perillas. El de 4 bits cabe en casi cualquier móvil.</figcaption>
+</figure>
+<ul>
+<li><b>GGUF</b> es el formato de llama.cpp. Sus versiones tipo Q4_K_M usan casi 5 bits por perilla y apenas pierden calidad.</li>
+<li>Si se entrena sabiendo que luego se va a comprimir, se pierde todavía menos.</li>
+<li>Hay modelos con perillas que solo valen −1, 0 o 1. Las multiplicaciones se convierten en sumas y restas.</li>
+</ul>
+<h3>Programas para usar modelos</h3>
+<ul>
+<li><b>llama.cpp:</b> escrito en C/C++. Funciona en casi todo: x86, ARM, Mac, gráficas. Es lo más usado en local.</li>
+<li><b>vLLM y SGLang:</b> para servidores con muchos usuarios a la vez.</li>
+<li><b>ExecuTorch, MLC:</b> para móviles y aparatos pequeños.</li>
+</ul>
+<p>vLLM gestiona la KV cache en páginas, igual que un sistema operativo gestiona la memoria virtual.</p><h3>Ir más rápido con un ayudante</h3>
+<figure>
+<svg viewBox="0 0 400 180" role="img" aria-label="Decodificación especulativa: un modelo pequeño propone cuatro palabras y el grande acepta tres">
+<text x="10" y="24" class="t b">1. El pequeño propone 4 palabras, rápido</text>
+<g class="bx"><rect x="10" y="36" width="80" height="30" rx="6"/><rect x="96" y="36" width="70" height="30" rx="6"/><rect x="172" y="36" width="70" height="30" rx="6"/><rect x="248" y="36" width="90" height="30" rx="6"/></g>
+<g class="t" text-anchor="middle"><text x="50" y="57">se</text><text x="131" y="57">sentó</text><text x="207" y="57">en</text><text x="293" y="57">el</text></g>
+<text x="10" y="100" class="t b">2. El grande las revisa todas de una vez</text>
+<g><rect x="10" y="112" width="80" height="30" rx="6" class="sk"/><rect x="96" y="112" width="70" height="30" rx="6" class="sk"/><rect x="172" y="112" width="70" height="30" rx="6" class="sk"/><rect x="248" y="112" width="90" height="30" rx="6" class="pk"/></g>
+<g class="t b" text-anchor="middle" style="fill:var(--bg)"><text x="50" y="133">se ✓</text><text x="131" y="133">sentó ✓</text><text x="207" y="133">en ✓</text><text x="293" y="133">el ✗ → la</text></g>
+<text x="200" y="170" text-anchor="middle" class="s">3 palabras gratis + 1 corregida, por el precio de una pasada</text>
+</svg>
+<figcaption>Decodificación especulativa. El resultado es idéntico al del modelo grande, solo que más rápido.</figcaption>
+</figure>
+<p>Un modelo pequeño y rápido adivina varias palabras. El grande las revisa todas a la vez, que le cuesta casi lo mismo que escribir una. Se queda con las que coinciden. Si el pequeño acierta a menudo, todo va 2 o 3 veces más rápido.</p>
+<h3>Por qué importan los modelos pequeños</h3>
+<p>Un modelo pequeño pensado para hardware normal (portátiles, gráficas de gama media, móviles, placas ARM) lo puede usar cualquiera, gratis y sin internet. Liquid AI diseñó sus modelos midiendo la velocidad directamente en esos aparatos. Es una forma de diseñar; otra es partir de un modelo grande y comprimirlo.</p>
+<details><summary>Repaso: ¿por qué escribir la respuesta depende de la velocidad de la memoria?</summary><p>Porque por cada palabra hay que leer el modelo entero, y apenas se calcula nada con cada dato leído.</p></details>
+<details><summary>Repaso: un modelo de 1.000 millones en 4 bits, ¿cuánto ocupa?</summary><p>Algo más de medio GB.</p></details>
+<div class="pie"><button class="lei" data-c="c17">Marcar como leído</button><a href="#d1">Siguiente: Datos en español: de dónde salen →</a></div>
+</section>

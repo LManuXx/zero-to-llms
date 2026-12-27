@@ -1,0 +1,5 @@
+step   0  greedy accuracy 76.7%  pass@8 78.0%
+step  50  mean train reward 0.75  greedy accuracy 79.3%  pass@8 87.0%
+step 100  mean train reward 0.81  greedy accuracy 80.3%  pass@8 88.0%
+step 150  mean train reward 0.73  greedy accuracy 84.7%  pass@8 90.0%
+step 200  mean train reward 0.63  greedy accuracy 81.3%  pass@8 91.0%

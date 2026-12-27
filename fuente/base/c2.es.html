@@ -1,0 +1,86 @@
+<section class="cap" id="c2" data-t="2. Las matemáticas justas">
+<p class="kicker">Parte I · Lo mínimo de machine learning</p>
+<h2>Las matemáticas justas</h2>
+<div class="corto"><b>En pocas palabras</b>Listas de números (vectores), tablas de números (matrices), saber hacia dónde baja una cuesta (gradiente) y convertir puntuaciones en porcentajes (softmax). Nada más.</div>
+<h3>Vectores: una lista de números</h3>
+<p>Un vector es una lista de números. Sirve para describir cosas. Una casa podría ser <code>[90 m², 3 habitaciones, 2 baños]</code>. Un LLM describe cada palabra con una lista de miles de números.</p>
+<p>Una <b>matriz</b> es una tabla de números. Un <b>tensor</b> es lo mismo con más dimensiones: una pila de tablas, un cubo de números… En PyTorch todo son tensores.</p>
+<h3>Multiplicar una matriz por un vector</h3>
+<p>Es la operación que más hace un modelo. Cada fila de la matriz se multiplica por el vector, número a número, y se suma todo. Sale un número por fila.</p>
+<figure>
+<svg viewBox="0 0 400 150" role="img" aria-label="Matriz de 2 por 3 por un vector de 3 da un vector de 2">
+<g class="t" text-anchor="middle">
+<rect x="10" y="30" width="130" height="80" rx="8" class="bx"/>
+<text x="40" y="62">2</text><text x="75" y="62">0</text><text x="110" y="62">1</text>
+<text x="40" y="94">1</text><text x="75" y="94">3</text><text x="110" y="94">0</text>
+<text x="160" y="77">×</text>
+<rect x="178" y="15" width="44" height="110" rx="8" class="bx"/>
+<text x="200" y="45">1</text><text x="200" y="77">2</text><text x="200" y="109">4</text>
+<text x="242" y="77">=</text>
+<rect x="262" y="30" width="50" height="80" rx="8" class="sk"/>
+<text x="287" y="62" class="b" style="fill:var(--bg)">6</text><text x="287" y="94" class="b" style="fill:var(--bg)">7</text>
+</g>
+<text x="324" y="62" class="s">2+0+4</text><text x="324" y="94" class="s">1+6+0</text>
+<text x="200" y="145" text-anchor="middle" class="s">cada fila «filtra» el vector de entrada</text>
+</svg>
+<figcaption>Más del 90% del trabajo de un LLM son multiplicaciones así, pero con tablas de miles por miles.</figcaption>
+</figure>
+<p>A esto se le llama <b>capa lineal</b>: <code>y = W·x</code>. <code>W</code> son los pesos (las perillas). Una sola matriz de 4.096 × 4.096 ya tiene casi 17 millones de pesos.</p>
+<h3>El gradiente: hacia dónde baja la cuesta</h3>
+<p>Imagina que estás en una montaña, de noche y con niebla. Quieres llegar al valle, pero no ves nada. Lo que sí puedes hacer es tantear el suelo con el pie y notar hacia dónde baja. Das un paso en esa dirección y vuelves a tantear.</p>
+<p>Eso es entrenar. La altura es la pérdida. Tu posición son los valores de las perillas. El <b>gradiente</b> es la pendiente que notas con el pie: te dice hacia dónde sube. Tú vas en dirección contraria.</p>
+<figure>
+<svg viewBox="0 0 400 210" role="img" aria-label="Curva en forma de valle con una bola que baja a pasos">
+<path d="M20 30 C 90 190, 300 190, 380 30" class="lm" stroke-width="3"/>
+<g class="pk"><circle cx="45" cy="72" r="8"/><circle cx="92" cy="128" r="8" opacity=".85"/><circle cx="140" cy="158" r="8" opacity=".7"/><circle cx="182" cy="170" r="8" opacity=".55"/></g>
+<path d="M53 80l28 38" class="lp" marker-end="url(#ap)"/><path d="M101 135l28 18" class="lp" marker-end="url(#ap)"/><path d="M149 162l24 7" class="lp" marker-end="url(#ap)"/>
+<circle cx="200" cy="172" r="6" class="sk"/><text x="200" y="200" text-anchor="middle" class="t">mínimo: pérdida más baja</text>
+<text x="40" y="40" class="t">empiezas aquí</text>
+<text x="380" y="125" text-anchor="end" class="s">cada paso: mirar la pendiente</text><text x="380" y="143" text-anchor="end" class="s">y bajar un poco</text>
+</svg>
+<figcaption>Descenso del gradiente. Los pasos se hacen más cortos al acercarse al fondo porque la cuesta es más suave.</figcaption>
+</figure>
+<div class="f">nuevo peso = peso − tamaño del paso × gradiente</div>
+<p>El <b>tamaño del paso</b> se llama <b>learning rate</b> (tasa de aprendizaje). Si es muy grande, saltas de un lado al otro del valle y nunca llegas. Si es muy pequeño, tardas una eternidad.</p>
+<p>En un LLM no hay 2 perillas sino miles de millones. La «montaña» tiene miles de millones de dimensiones, imposibles de dibujar. Pero la idea es exactamente la misma.</p>
+<h3>Softmax: de puntuaciones a porcentajes</h3>
+<p>Cuando un LLM va a elegir la siguiente palabra, primero da una puntuación a cada palabra posible. Esas puntuaciones en bruto se llaman <b>logits</b>. Pueden ser cualquier número, incluso negativo.</p>
+<p>Softmax las convierte en probabilidades que suman 100%. Y exagera las diferencias: la que tenía más puntuación se lleva más porcentaje.</p>
+<figure>
+<svg viewBox="0 0 400 190" role="img" aria-label="Puntuaciones convertidas en porcentajes por softmax">
+<text x="10" y="20" class="s">puntuación (logit)</text><text x="230" y="20" class="s">probabilidad</text>
+<g class="t">
+<text x="10" y="50">silla</text><text x="10" y="85">cama</text><text x="10" y="120">mesa</text><text x="10" y="155">alfombra</text>
+</g>
+<g class="sk" opacity=".55"><rect x="80" y="36" width="100" height="20" rx="4"/><rect x="80" y="71" width="75" height="20" rx="4"/><rect x="80" y="106" width="50" height="20" rx="4"/><rect x="80" y="141" width="10" height="20" rx="4"/></g>
+<g class="s"><text x="186" y="51">2,0</text><text x="161" y="86">1,5</text><text x="136" y="121">1,0</text><text x="96" y="156">0,2</text></g>
+<path d="M200 98h22" class="ls" marker-end="url(#a)"/>
+<g class="sk"><rect x="230" y="36" width="126" height="20" rx="4"/><rect x="230" y="71" width="78" height="20" rx="4"/><rect x="230" y="106" width="45" height="20" rx="4"/><rect x="230" y="141" width="21" height="20" rx="4"/></g>
+<g class="t"><text x="362" y="51">42%</text><text x="314" y="86">26%</text><text x="281" y="121">15%</text><text x="257" y="156">7%</text></g>
+<text x="200" y="185" text-anchor="middle" class="s">(el 10% que falta se reparte entre el resto de palabras)</text>
+</svg>
+<figcaption>Softmax en acción. Ejemplo con cifras redondeadas.</figcaption>
+</figure>
+<h3>La pérdida de un LLM</h3>
+<p>Para saber si ha acertado, miramos qué porcentaje dio a la palabra correcta. Si era «silla» y le dio un 42%, regular. Si le dio un 99%, genial. Si le dio un 1%, fatal.</p>
+<p>La fórmula es <code>pérdida = −log(probabilidad de la correcta)</code>. No te asustes por el logaritmo. Solo hace esto:</p>
+<div class="tw"><table>
+<thead><tr><th>Probabilidad dada a la correcta</th><th>Pérdida</th><th>Traducción</th></tr></thead>
+<tbody>
+<tr><td>99%</td><td>0,01</td><td>casi perfecto</td></tr>
+<tr><td>42%</td><td>0,87</td><td>regular</td></tr>
+<tr><td>10%</td><td>2,3</td><td>mal</td></tr>
+<tr><td>1%</td><td>4,6</td><td>muy mal</td></tr>
+</tbody></table></div>
+<p>Se llama <b>entropía cruzada</b> (cross-entropy). Castiga mucho estar muy seguro de la respuesta equivocada. Es literalmente lo único que intenta bajar un LLM durante su entrenamiento principal.</p>
+<p>Si quieres verlo en código:</p>
+<pre><code>import torch, torch.nn.functional as F
+logits = torch.tensor([2.0, 1.5, 1.0, 0.2, 0.56])   # silla, cama, mesa, alfombra y «el resto»
+print(F.softmax(logits, dim=0))              # porcentajes
+correcta = torch.tensor([0])                 # la respuesta era "silla"
+print(F.cross_entropy(logits[None], correcta))  # la pérdida</code></pre>
+<details><summary>Repaso: con tus palabras, ¿qué es el gradiente?</summary><p>La pendiente: te dice hacia dónde sube la pérdida si mueves cada perilla. Tú te mueves en dirección contraria para que baje.</p></details>
+<details><summary>Repaso: ¿qué pasa si el learning rate es demasiado grande?</summary><p>Das pasos tan largos que te pasas el valle y vas rebotando de un lado a otro, o incluso subes.</p></details>
+<details><summary>Repaso: el modelo dio un 50% a la palabra correcta. ¿La pérdida es alta o baja?</summary><p>Intermedia: −log(0,5) ≈ 0,69.</p></details>
+<div class="pie"><button class="lei" data-c="c2">Marcar como leído</button><a href="#c3">Siguiente: Redes neuronales y backprop →</a></div>
+</section>

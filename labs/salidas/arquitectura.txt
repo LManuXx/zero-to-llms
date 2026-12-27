@@ -1,0 +1,7 @@
+GPT-2 style (pre-norm, GELU, learned pos)    params 153920  val 1.9728 ± 0.0162
++ SwiGLU                                     params 153536  val 1.9333 ± 0.0063
++ RoPE                                       params 153920  val 1.6986 ± 0.0073
++ SwiGLU + RoPE + QK-norm (modern)           params 153632  val 1.6517 ± 0.0117
+post-norm (2017 Transformer)                 params 153920  val 1.9115 ± 0.0112
+post-norm, lr x3                             params 153920  val 1.7449 ± 0.0151
+pre-norm, lr x3                              params 153920  val 1.7993 ± 0.0158

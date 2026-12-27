@@ -1,0 +1,94 @@
+<section class="cap" id="en-c18" data-t="30. Infrastructure lab">
+<p class="kicker">Part VI · Practice</p>
+<h2>Infrastructure lab</h2>
+<div class="corto"><b>In a nutshell</b>Eight labs to build, at small scale at home, each piece of the infrastructure. By the end you'll have a prototype of almost the whole system.</div>
+<figure>
+<svg aria-label="Eight labs in order" role="img" viewBox="0 0 400 120">
+<g>
+<rect class="sk" height="44" opacity=".5" rx="8" width="44" x="10" y="30"></rect><rect class="sk" height="44" opacity=".6" rx="8" width="44" x="58" y="30"></rect><rect class="sk" height="44" opacity=".7" rx="8" width="44" x="106" y="30"></rect><rect class="sk" height="44" opacity=".85" rx="8" width="44" x="154" y="30"></rect><rect class="sk" height="44" rx="8" width="44" x="202" y="30"></rect><rect class="pk" height="44" opacity=".7" rx="8" width="44" x="250" y="30"></rect><rect class="pk" height="44" opacity=".85" rx="8" width="44" x="298" y="30"></rect><rect class="pk" height="44" rx="8" width="44" x="346" y="30"></rect>
+</g>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle"><text x="32" y="58">0</text><text x="80" y="58">1</text><text x="128" y="58">2</text><text x="176" y="58">3</text><text x="224" y="58">4</text><text x="272" y="58">5</text><text x="320" y="58">6</text><text x="368" y="58">7</text></g>
+<g class="s" text-anchor="middle"><text x="32" y="92">GPT</text><text x="80" y="92">bench</text><text x="128" y="92">Docker</text><text x="176" y="92">net</text><text x="224" y="92">DiLoCo</text><text x="272" y="92">queue</text><text x="320" y="92">panel</text><text x="368" y="92">chaos</text></g>
+</svg>
+</figure>
+<h3>Lab 0 · Just enough ML (2–3 weeks)</h3>
+<ul>
+<li>Read chapters [[c1]] to [[c4]] and watch the first two videos of Karpathy's "Neural Networks: Zero to Hero".</li>
+<li>Train a small model with nanochat (it has a script for CPU and one for a single card). You don't need to understand every line: just what each part does and what it uses.</li>
+</ul>
+<h3>Lab 1 · Measure your graphics card</h3>
+<pre><code>import torch, time
+def tflops(n=4096, dtype=torch.bfloat16, reps=20):
+    a = torch.randn(n, n, device="cuda", dtype=dtype); b = torch.randn_like(a)
+    for _ in range(3): a @ b
+    torch.cuda.synchronize(); t = time.time()
+    for _ in range(reps): a @ b
+    torch.cuda.synchronize()
+    return 2 * n**3 * reps / (time.time() - t) / 1e12
+
+print(f"BF16: {tflops():.1f} real TFLOPS")</code></pre>
+<p>Repeat it with different power limits (<code>nvidia-smi -pl</code>) and plot performance against watts. That chart, for each card model, is very useful for choosing a good limit.</p>
+<h3>Lab 2 · A reproducible container</h3>
+<ul>
+<li>Install Docker and the NVIDIA Container Toolkit. Check with <code>docker run --gpus all nvidia/cuda:13.2.0-base-ubuntu22.04 nvidia-smi</code>.</li>
+<li>Build the image from chapter [[i3]] with your lab 1 script inside. Run it by its digest.</li>
+<li>If you have Windows handy, try it on WSL2 and note the differences.</li>
+</ul>
+<h3>Lab 3 · A deliberately bad network</h3>
+<ul>
+<li>Start two containers on a Docker network with <code>--cap-add NET_ADMIN</code> (without it, <code>tc</code> won't work inside) and measure between them with <code>iperf3</code>.</li>
+<li>Break the network with <code>tc netem</code> (chapter [[i4]]): latency, a speed limit and packet loss. Measure again.</li>
+<li>Work out how long a 2 GB model would take over that network. Compare with what you measure.</li>
+</ul>
+<h3>Lab 4 · DiLoCo with your own hands</h3>
+<p>Two processes on your computer that train separately and pool their results every 100 steps. It runs on CPU:</p>
+<pre><code># diloco_demo.py — run with: torchrun --nproc_per_node=2 diloco_demo.py
+import torch, torch.nn as nn, torch.distributed as dist
+dist.init_process_group("gloo")
+rank, n = dist.get_rank(), dist.get_world_size()
+
+torch.manual_seed(0)
+W = torch.randn(16, 1)                              # what has to be learned (same for everyone)
+model = nn.Sequential(nn.Linear(16, 64), nn.GELU(), nn.Linear(64, 1))
+shared = [p.detach().clone() for p in model.parameters()]
+momentum = [torch.zeros_like(p) for p in shared]
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+torch.manual_seed(100 + rank)                       # different data on each node
+
+for rnd in range(20):
+    for _ in range(100):                            # 100 steps alone
+        x = torch.randn(64, 16)
+        loss = ((model(x) - x @ W) ** 2).mean()
+        opt.zero_grad(); loss.backward(); opt.step()
+    with torch.no_grad():
+        for p, g, m in zip(model.parameters(), shared, momentum):
+            change = g - p                          # pseudo-gradient
+            dist.all_reduce(change); change /= n    # the only communication
+            m.mul_(0.9).add_(change)                # momentum (Nesterov)
+            g.sub_(0.7 * (change + 0.9 * m))
+            p.copy_(g)                              # everyone starts from the shared one
+    if rank == 0:
+        print(f"round {rnd:2d}  loss {loss.item():.4f}")
+dist.destroy_process_group()</code></pre>
+<p>Then: count how many bytes are sent per round, compress the change to 8 bits and see whether it still learns, and kill one of the processes midway to see what happens (spoiler: with Gloo, everything hangs; that's why libraries like PCCL exist).</p>
+<h3>Lab 5 · A minimal task queue</h3>
+<ul>
+<li>A small coordinator (FastAPI or Flask with SQLite) with the states from chapter [[i5]]: pending, leased, delivered.</li>
+<li>A node like the one in chapter [[i5]] that takes chunks of text from Don Quixote and tokenizes them.</li>
+<li>Launch 10 nodes in containers and kill some at random. Check that every task ends up done, and none twice.</li>
+</ul>
+<h3>Lab 6 · A dashboard</h3>
+<ul>
+<li>Bring up Prometheus and Grafana with Docker Compose.</li>
+<li>Add NVIDIA's DCGM exporter (or an nvidia-smi script) and node_exporter.</li>
+<li>Have your lab 5 nodes push their metrics and build a dashboard like the one in chapter [[i8]].</li>
+</ul>
+<h3>Lab 7 · Controlled chaos</h3>
+<ul>
+<li>Save a checkpoint from lab 4, kill everything and resume. Does the loss pick up where it was?</li>
+<li>Corrupt one byte of the checkpoint and check that your code detects it via the fingerprint.</li>
+<li>Make one lab 4 node send garbage (multiply its change by 1,000). Compare the mean with the median.</li>
+</ul>
+<div class="nota"><b>Tip.</b> Write down what you did, what you measured and what failed in each lab. It will help you repeat it or share it.</div>
+<div class="pie"><button class="lei" data-c="c18">Mark as read</button><a href="#en-c19">Next: How the teams are organized →</a></div>
+</section>

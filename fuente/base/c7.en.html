@@ -1,0 +1,63 @@
+<section class="cap" id="en-c7" data-t="6. What a language model is">
+<p class="kicker">Part II · Just enough LLMs</p>
+<h2>What a language model is</h2>
+<div class="corto"><b>In a nutshell</b>A language model can only do one thing: guess the next piece of text. Writing, chatting or programming is repeating that again and again.</div>
+<h3>The world's biggest autocomplete</h3>
+<p>Think of your phone keyboard suggesting the next word. An LLM is that, but trained on trillions of words and with billions of knobs. So good at guessing that it seems to understand.</p>
+<figure>
+<svg aria-label="Generation loop: the model predicts a token and it's appended to the text" role="img" viewBox="0 0 400 200">
+<rect class="bx" height="40" rx="8" width="250" x="10" y="20"></rect>
+<text class="t" x="20" y="46">The cat sat on the</text>
+<rect class="pk" height="28" rx="6" width="54" x="200" y="26"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="227" y="46">mat</text>
+<path class="ls" d="M135 62v28" marker-end="url(#a)"></path>
+<rect class="sk" height="46" rx="10" width="110" x="80" y="92"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="135" y="121">model</text>
+<path class="ls" d="M192 115h48" marker-end="url(#a)"></path>
+<rect class="pk" height="34" rx="6" width="70" x="244" y="98"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="279" y="120">mat</text>
+<path class="lp" d="M314 115 C 380 115, 380 40, 262 40" marker-end="url(#ap)"></path>
+<text class="s" text-anchor="middle" x="340" y="160">it's added to the text</text><text class="s" text-anchor="middle" x="340" y="178">and round again</text>
+<text class="s" text-anchor="middle" x="135" y="160">one piece at a time</text>
+</svg>
+<figcaption>Generating text is a loop: predict, append, repeat. That's why these models are called "autoregressive".</figcaption>
+</figure>
+<h3>How it's trained</h3>
+<p>You take any text. At each position, the model tries to guess the next piece and you measure how wrong it was (the loss from chapter [[c2]]). A 1,000-token text gives 1,000 exercises at once. You repeat with trillions of tokens.</p>
+<div class="ej"><b>Example.</b> To guess the next word of "The capital of France is…" well, the model has to "know" geography. For "2 + 3 =", arithmetic. To continue a program, programming. Guessing the next word forces it to learn a huge number of things.</div>
+<h3>How it picks the word</h3>
+<p>The model gives a percentage to every possible piece. Then one has to be chosen:</p>
+<ul>
+<li><b>Always the most likely:</b> the text comes out correct but repetitive and dull.</li>
+<li><b>Roll a die weighted by those percentages:</b> more varied. The <b>temperature</b> controls how risky the die is. Low: almost always the favourite. High: more surprises (and more nonsense).</li>
+<li><b>Top-p:</b> the die is only rolled among the favourites that add up to, say, 90%. That way an absurd word never comes out.</li>
+</ul>
+<h3>The conversation's memory</h3>
+<p>The <b>context window</b> is how many pieces it can take into account at once: 4,000, 32,000, 128,000… Whatever falls outside doesn't exist for the model. It's like a whiteboard: when it fills up, the oldest part gets erased.</p>
+<h3>Three kinds of model</h3>
+<ul>
+<li><b>Base:</b> the one that comes out of the main training. It only continues texts. If you ask it "what is the capital of France?", it may answer with another question, because on the internet questions often come in lists.</li>
+<li><b>Instruct or chat:</b> the base model, later taught to follow instructions and hold conversations.</li>
+<li><b>Reasoning:</b> taught to "think out loud" step by step before answering. Much better at math and programming.</li>
+</ul>
+<h3>Build your own: the dumbest possible model</h3>
+<p>This model predicts the next letter by looking only at the current one. It's dumb, but it already has all the pieces. Train it on a book (Don Quixote is in the public domain):</p>
+<pre><code>import torch, torch.nn as nn, torch.nn.functional as F
+text = open("quixote.txt", encoding="utf-8").read()
+chars = sorted(set(text)); V = len(chars)
+idx = {c: i for i, c in enumerate(chars)}
+data = torch.tensor([idx[c] for c in text])
+
+table = nn.Embedding(V, V)     # for each letter, scores for the next one
+opt = torch.optim.AdamW(table.parameters(), lr=1e-2)
+for step in range(3000):
+    i = torch.randint(len(data) - 1, (256,))
+    loss = F.cross_entropy(table(data[i]), data[i + 1])
+    opt.zero_grad(); loss.backward(); opt.step()
+
+c, out = torch.tensor([idx["E"]]), "E"
+for _ in range(200):
+    c = torch.multinomial(F.softmax(table(c), -1), 1)[0]
+    out += chars[c.item()]
+print(out)   # something that "sounds" like the language, but meaningless</code></pre>
+<details><summary>Review: what is the only thing a language model can do?</summary><p>Give the percentage of every possible piece coming next.</p></details>
+<details><summary>Review: what's the difference between a base model and an instruct model?</summary><p>The base model only continues texts. The instruct model has also learned to follow instructions and hold conversations.</p></details>
+<div class="pie"><button class="lei" data-c="c7">Mark as read</button><a href="#en-c8">Next: Inside the Transformer →</a></div>
+</section>

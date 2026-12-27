@@ -1,0 +1,52 @@
+<section class="cap" id="en-c17" data-t="22. Inference and edge devices">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Inference and edge devices</h2>
+<div class="corto"><b>In a nutshell</b>When generating text, the whole model has to be read from memory for each word. That's why speed depends on memory, and why compressing the model makes it faster.</div>
+<h3>The two phases</h3>
+<ul>
+<li><b>Reading your question (prefill):</b> processed all at once. Lots of compute, it's fast.</li>
+<li><b>Writing the answer (decode):</b> word by word. For each word all the knobs have to be read from memory. Little compute and lots of reading.</li>
+</ul>
+<p>Rule of thumb: <b>words per second ≈ memory speed ÷ model size</b>. A 2 GB model on a computer with 50 GB/s memory writes at most about 25 words per second.</p>
+<div class="ej"><b>Example.</b> It's like a cook who has to read the whole cookbook for every dish. The thicker the cookbook, the slower. If you summarize it in a notebook, it goes faster even if some detail is lost.</div>
+<h3>Compressing the model (quantization)</h3>
+<p>The knobs are stored with fewer bits. Going from 16 to 4 bits divides the size by 4, and the model runs almost 4 times faster, losing a little quality.</p>
+<figure>
+<svg aria-label="Size of a 1-billion model in BF16, INT8 and INT4" role="img" viewBox="0 0 400 170">
+<g class="t"><text x="10" y="42">BF16</text><text x="10" y="92">INT8</text><text x="10" y="142">INT4</text></g>
+<rect class="sk" height="26" opacity=".55" rx="5" width="280" x="70" y="26"></rect><rect class="sk" height="26" opacity=".8" rx="5" width="140" x="70" y="76"></rect><rect class="pk" height="26" rx="5" width="80" x="70" y="126"></rect>
+<g class="t b"><text x="358" y="44">2 GB</text><text x="218" y="94">1 GB</text><text x="158" y="144">~0.6 GB</text></g>
+</svg>
+<figcaption>A 1-billion-knob model. The 4-bit one fits on almost any phone.</figcaption>
+</figure>
+<ul>
+<li><b>GGUF</b> is the llama.cpp format. Its Q4_K_M-style variants use almost 5 bits per knob and lose very little quality.</li>
+<li>If you train knowing it will be compressed later, even less is lost.</li>
+<li>There are models whose knobs can only be −1, 0 or 1. Multiplications turn into additions and subtractions.</li>
+</ul>
+<h3>Programs for running models</h3>
+<ul>
+<li><b>llama.cpp:</b> written in C/C++. Runs on almost anything: x86, ARM, Mac, GPUs. The most used for local inference.</li>
+<li><b>vLLM and SGLang:</b> for servers with many users at once.</li>
+<li><b>ExecuTorch, MLC:</b> for phones and small devices.</li>
+</ul>
+<p>vLLM manages the KV cache in pages, just as an operating system manages virtual memory.</p><h3>Going faster with a helper</h3>
+<figure>
+<svg aria-label="Speculative decoding: a small model proposes four words and the big one accepts three" role="img" viewBox="0 0 400 180">
+<text class="t b" x="10" y="24">1. The small model proposes 4 words, quickly</text>
+<g class="bx"><rect height="30" rx="6" width="80" x="10" y="36"></rect><rect height="30" rx="6" width="70" x="96" y="36"></rect><rect height="30" rx="6" width="70" x="172" y="36"></rect><rect height="30" rx="6" width="90" x="248" y="36"></rect></g>
+<g class="t" text-anchor="middle"><text x="50" y="57">sat</text><text x="131" y="57">on</text><text x="207" y="57">the</text><text x="293" y="57">rug</text></g>
+<text class="t b" x="10" y="100">2. The big model checks them all at once</text>
+<g><rect class="sk" height="30" rx="6" width="80" x="10" y="112"></rect><rect class="sk" height="30" rx="6" width="70" x="96" y="112"></rect><rect class="sk" height="30" rx="6" width="70" x="172" y="112"></rect><rect class="pk" height="30" rx="6" width="90" x="248" y="112"></rect></g>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle"><text x="50" y="133">sat ✓</text><text x="131" y="133">on ✓</text><text x="207" y="133">the ✓</text><text x="293" y="133">✗ → mat</text></g>
+<text class="s" text-anchor="middle" x="200" y="170">3 free words + 1 corrected, for the price of one pass</text>
+</svg>
+<figcaption>Speculative decoding. The result is identical to the big model's, just faster.</figcaption>
+</figure>
+<p>A small, fast model guesses several words. The big one checks them all at once, which costs it about the same as writing one. It keeps the ones that match. If the small one is often right, everything runs 2 or 3 times faster.</p>
+<h3>Why small models matter</h3>
+<p>A small model designed for ordinary hardware (laptops, mid-range graphics cards, phones, ARM boards) can be used by anyone, for free and offline. Liquid AI designed its models by measuring speed directly on those devices. That is one way to design; another is to start from a large model and compress it.</p>
+<details><summary>Review: why does writing the answer depend on memory speed?</summary><p>Because the whole model has to be read for each word, and hardly any computation is done per byte read.</p></details>
+<details><summary>Review: how much space does a 1-billion model take at 4 bits?</summary><p>A little over half a GB.</p></details>
+<div class="pie"><button class="lei" data-c="c17">Mark as read</button><a href="#en-d1">Next: Spanish data: where it comes from →</a></div>
+</section>

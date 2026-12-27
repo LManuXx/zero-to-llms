@@ -1,0 +1,11 @@
+params=0.83M
+step    0  train 4.884  val 4.876
+step  300  train 1.956  val 2.276
+step  600  train 1.637  val 1.930
+step  900  train 1.483  val 1.830
+step 1200  train 1.424  val 1.934
+step 1500  train 1.241  val 1.772
+En un lugar de Anseja, de un mujer no le recibille?
+
+— Donde se puede no menos, dijo sin uno —dijo don Quijote—, buscar luego
+para firme que, sin que me he dicho

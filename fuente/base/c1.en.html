@@ -1,0 +1,49 @@
+<section class="cap" id="en-c1" data-t="1. What it means for a machine to learn">
+<p class="kicker">Part I · Just enough machine learning</p>
+<h2>What it means for a machine to learn</h2>
+<div class="corto"><b>In a nutshell</b>Instead of writing the rules, you give examples to a function with lots of "knobs", and an algorithm keeps turning them until it gets things right.</div>
+<p>Normally, programming means writing rules: "if the temperature goes above 80 degrees, turn on the fan". That works when you know what the rules are.</p>
+<p>But what rules would you write to recognize a cat in a photo? Or to continue a sentence? Nobody knows how to write them. That's where machine learning comes in: you give it thousands of examples and the machine finds the rules on its own.</p>
+<h3>The four pieces</h3>
+<figure>
+<svg aria-label="Learning loop: example, model, prediction, error and adjustment" role="img" viewBox="0 0 400 230">
+<rect class="bx" height="56" rx="10" width="100" x="10" y="20"></rect><text class="t b" text-anchor="middle" x="60" y="44">1. Data</text><text class="s" text-anchor="middle" x="60" y="64">an example</text>
+<path class="ls" d="M112 48h36" marker-end="url(#a)"></path>
+<rect class="bx" height="72" rx="10" width="110" x="150" y="12"></rect><text class="t b" text-anchor="middle" x="205" y="36">2. Model</text>
+<g class="sk"><circle cx="175" cy="60" r="8"></circle><circle cx="198" cy="60" r="8"></circle><circle cx="221" cy="60" r="8"></circle><circle cx="244" cy="60" opacity=".6" r="6"></circle></g>
+<path class="ls" d="M262 48h36" marker-end="url(#a)"></path>
+<rect class="bx" height="56" rx="10" width="90" x="300" y="20"></rect><text class="t b" text-anchor="middle" x="345" y="44">Answer</text><text class="s" text-anchor="middle" x="345" y="64">"dog"</text>
+<path class="ls" d="M345 78v50" marker-end="url(#a)"></path>
+<rect class="bx" height="60" rx="10" width="110" x="280" y="130"></rect><text class="t b" text-anchor="middle" x="335" y="154">3. Error</text><text class="s" text-anchor="middle" x="335" y="174">it was "cat": wrong</text>
+<path class="lp" d="M278 160H210" marker-end="url(#ap)"></path>
+<rect class="bx" height="60" rx="10" width="108" x="100" y="130"></rect><text class="t b" text-anchor="middle" x="154" y="154">4. Adjust</text><text class="s" text-anchor="middle" x="154" y="174">turn the knobs</text>
+<path class="lp" d="M154 128V90" marker-end="url(#ap)"></path>
+<text class="s" text-anchor="middle" x="200" y="222">and repeat millions of times</text>
+</svg>
+<figcaption>The loop behind every system that learns. The blue circles are the "knobs": the model's parameters.</figcaption>
+</figure>
+<ol>
+<li><b>Data:</b> example inputs with their correct answers.</li>
+<li><b>Model:</b> a function with lots of adjustable numbers, the <b>parameters</b>. Think of a mixing desk with thousands of knobs. A language model has billions.</li>
+<li><b>Loss:</b> a number that says how badly it did. Zero is perfect.</li>
+<li><b>Optimizer:</b> the method that decides which way to turn each knob so the loss goes down.</li>
+</ol>
+<div class="ej"><b>Example.</b> Learning to shoot a basketball. You shoot (prediction), you see whether it went in and by how much you missed (loss), and you correct the strength and angle (adjust). Nobody gives you the formula: you learn it by repetition.</div>
+<h3>Training and using are different things</h3>
+<ul>
+<li><b>Training</b> means turning the knobs until it works. It's slow, expensive and done once.</li>
+<li><b>Inference</b> means using the trained model. It's fast and cheap. It's what happens when you talk to a chatbot.</li>
+</ul>
+<p>The final positions of all the knobs are saved in a file: the <b>weights</b>. An "open weights" model is one whose file is published so anyone can download it.</p>
+<h3>Three ways to learn</h3>
+<ul>
+<li><b>Supervised:</b> someone gives you the correct answer for each example. Like a teacher marking your work.</li>
+<li><b>Self-supervised:</b> the answer comes from the data itself. An LLM hides the next word of a text and tries to guess it. Since nobody has to label anything, you can train on the whole internet.</li>
+<li><b>Reinforcement:</b> there's no correct answer, just a reward or a penalty. Like training a dog with treats.</li>
+</ul>
+<h3>Learning isn't memorizing</h3>
+<p>What matters isn't getting the examples it has already seen right, but getting <b>new</b> ones right. That's why part of the data is kept aside, never used for training, to act as an "exam". If the model scores 10 out of 10 on the exercises and 3 on the exam, it has memorized. That's called <b>overfitting</b>.</p>
+<details><summary>Review: what are the four pieces of every system that learns?</summary><p>Data, a model with parameters, a loss and an optimizer.</p></details>
+<details><summary>Review: why doesn't an LLM need anyone to label the texts?</summary><p>Because the answer, the next word, is already in the text itself.</p></details>
+<div class="pie"><button class="lei" data-c="c1">Mark as read</button><a href="#en-c2">Next: Just enough math →</a></div>
+</section>

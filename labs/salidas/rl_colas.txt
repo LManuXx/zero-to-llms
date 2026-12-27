@@ -1,0 +1,3 @@
+sync:  mean length 1501 tokens, step waits for max; generator utilisation 16%
+async: same 12800 answers in 18% of the synchronous time
+        price: answers are generated with weights that may be 1 or more steps old (off-policy)

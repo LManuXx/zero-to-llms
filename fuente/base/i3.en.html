@@ -1,0 +1,59 @@
+<section class="cap" id="en-i3" data-t="13. The software environment">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>The software environment</h2>
+<div class="corto"><b>In a nutshell</b>All nodes have to run exactly the same software. The way to achieve that is a container with everything inside, and only the graphics driver on the volunteer's computer.</div>
+<h3>The layers</h3>
+<figure>
+<svg aria-label="Software layers: hardware, driver on the host, and CUDA, PyTorch and code inside the container" role="img" viewBox="0 0 400 270">
+<rect class="sk" height="150" opacity=".15" rx="12" width="380" x="10" y="10"></rect>
+<text class="s b sk" x="20" y="30">inside the container (the same for everyone)</text>
+<g text-anchor="middle">
+<rect class="pk" height="30" rx="6" width="340" x="30" y="40"></rect><text class="t b" style="fill:var(--bg)" x="200" y="61">your code: the node client</text>
+<rect class="sk" height="30" rx="6" width="340" x="30" y="76"></rect><text class="t b" style="fill:var(--bg)" x="200" y="97">PyTorch and libraries</text>
+<rect class="sk" height="30" opacity=".7" rx="6" width="340" x="30" y="112"></rect><text class="t b" style="fill:var(--bg)" x="200" y="133">CUDA (user-space part)</text>
+</g>
+<text class="s b" x="20" y="185">on the volunteer's computer</text>
+<g text-anchor="middle">
+<rect fill="#4f7aa3" height="30" rx="6" width="340" x="30" y="192"></rect><text class="t b" x="200" y="213">NVIDIA driver + container toolkit</text>
+<rect class="bx" height="30" rx="6" width="340" x="30" y="228"></rect><text class="t b" x="200" y="249">Linux (or Windows + WSL2) and the card</text>
+</g>
+</svg>
+<figcaption>Whoever runs the project controls the top part. The bottom depends on each volunteer, and should be as small as possible.</figcaption>
+</figure>
+<ul>
+<li><b>NVIDIA driver:</b> the kernel module that talks to the card. It lives on the volunteer's system. Each CUDA version requires a minimum driver: a driver that's too old is the most common error.</li>
+<li><b>NVIDIA Container Toolkit:</b> lets a Docker container use the card (<code>docker run --gpus all …</code>).</li>
+<li><b>CUDA, PyTorch and your code:</b> inside the container, with pinned versions.</li>
+</ul>
+<h3>An example container</h3>
+<pre><code># Dockerfile (example versions: always pin exact versions)
+FROM nvidia/cuda:13.2.0-runtime-ubuntu22.04
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
+COPY node/ /opt/node/
+# cache folder owned by user 1000, and never run as root
+RUN mkdir -p /cache &amp;&amp; chown 1000:1000 /cache
+USER 1000
+ENTRYPOINT ["python3", "/opt/node/main.py"]</code></pre>
+<pre><code># run it with the GPU, no incoming network and with limits
+docker run --gpus all --restart unless-stopped \
+  --memory 16g --cpus 6 \
+  -v node-cache:/cache \
+  registry.example/node@sha256:&lt;image-digest&gt;</code></pre>
+<p>Note the end: the image is referenced by its <b>digest</b>, not by a tag like <code>latest</code>. That makes it impossible for two nodes to run different versions without knowing.</p>
+<p>Versions matter: RTX 50 cards need PyTorch 2.7 or later with CUDA 12.8 or later. With older versions, PyTorch can't use them. The example uses PyTorch 2.16 with CUDA 13.2, which needs an NVIDIA driver from the 580 series or later.</p>
+<h3>Windows and WSL2</h3>
+<p>Many people with good cards use Windows. WSL2 lets you run Linux inside Windows with access to the card. The driver is installed in Windows, not inside WSL. It works, but needs thorough testing: performance and networking behave somewhat differently from native Linux.</p>
+<h3>Reproducibility</h3>
+<ul>
+<li><b>Pin everything:</b> image version, PyTorch, CUDA and every library.</li>
+<li><b>Seeds:</b> fix the random seeds and record them.</li>
+<li><b>Beware of "exactly the same":</b> two different cards almost never give bit-for-bit identical results. Some GPU operations aren't deterministic (the order of additions changes). This matters when checking whether a node is cheating: compare within a tolerance, don't demand equality.</li>
+</ul>
+<h3>Updating without breaking anything</h3>
+<p>Nodes must be able to update themselves. The usual way: the coordinator announces which image is current; the node downloads it, checks its signature and restarts with it after finishing its current task. During a long training run, the image of the training code isn't changed unless absolutely necessary.</p>
+<details><summary>Review: what goes inside the container and what outside?</summary><p>Inside: user-space CUDA, PyTorch and your code. Outside: the NVIDIA driver and the toolkit that lets the container use the card.</p></details>
+<details><summary>Review: why use the image digest and not a tag?</summary><p>Because the digest identifies exactly one version. A tag can point to different things over time.</p></details>
+<div class="pie"><button class="lei" data-c="i3">Mark as read</button><a href="#en-c15">Next: Training on a cluster →</a></div>
+</section>

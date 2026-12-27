@@ -1,0 +1,59 @@
+<section class="cap" id="i3" data-t="13. El entorno de software">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>El entorno de software</h2>
+<div class="corto"><b>En pocas palabras</b>Todos los nodos tienen que ejecutar exactamente el mismo software. La forma de conseguirlo es un contenedor con todo dentro, y en el ordenador del voluntario solo el driver de la gráfica.</div>
+<h3>Las capas</h3>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="Capas de software: hardware, driver en el host y CUDA, PyTorch y código dentro del contenedor">
+<rect x="10" y="10" width="380" height="150" rx="12" class="sk" opacity=".15"/>
+<text x="20" y="30" class="s b sk">dentro del contenedor (igual para todos)</text>
+<g text-anchor="middle">
+<rect x="30" y="40" width="340" height="30" rx="6" class="pk"/><text x="200" y="61" class="t b" style="fill:var(--bg)">código propio: cliente del nodo</text>
+<rect x="30" y="76" width="340" height="30" rx="6" class="sk"/><text x="200" y="97" class="t b" style="fill:var(--bg)">PyTorch y librerías</text>
+<rect x="30" y="112" width="340" height="30" rx="6" class="sk" opacity=".7"/><text x="200" y="133" class="t b" style="fill:var(--bg)">CUDA (parte de usuario)</text>
+</g>
+<text x="20" y="185" class="s b">en el ordenador del voluntario</text>
+<g text-anchor="middle">
+<rect x="30" y="192" width="340" height="30" rx="6" fill="#4f7aa3"/><text x="200" y="213" class="t b">driver NVIDIA + kit de contenedores</text>
+<rect x="30" y="228" width="340" height="30" rx="6" class="bx"/><text x="200" y="249" class="t b">Linux (o Windows + WSL2) y la gráfica</text>
+</g>
+</svg>
+<figcaption>Lo de arriba lo controla quien organiza el proyecto. Lo de abajo depende de cada voluntario, y debe ser lo mínimo posible.</figcaption>
+</figure>
+<ul>
+<li><b>Driver NVIDIA:</b> el módulo del kernel que habla con la gráfica. Va en el sistema del voluntario. Cada versión de CUDA exige un driver mínimo: un driver demasiado viejo es el error más típico.</li>
+<li><b>NVIDIA Container Toolkit:</b> permite que un contenedor Docker use la gráfica (<code>docker run --gpus all …</code>).</li>
+<li><b>CUDA, PyTorch y el código propio:</b> dentro del contenedor, con versiones fijas.</li>
+</ul>
+<h3>Un contenedor de ejemplo</h3>
+<pre><code># Dockerfile (versiones de ejemplo: fija siempre versiones exactas)
+FROM nvidia/cuda:13.2.0-runtime-ubuntu22.04
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
+COPY nodo/ /opt/nodo/
+# carpeta de caché del usuario 1000, y nunca ejecutar como root
+RUN mkdir -p /cache &amp;&amp; chown 1000:1000 /cache
+USER 1000
+ENTRYPOINT ["python3", "/opt/nodo/main.py"]</code></pre>
+<pre><code># ejecutarlo con la gráfica, sin red de entrada y con límites
+docker run --gpus all --restart unless-stopped \
+  --memory 16g --cpus 6 \
+  -v nodo-cache:/cache \
+  registro.ejemplo/nodo@sha256:&lt;resumen-de-la-imagen&gt;</code></pre>
+<p>Fíjate en el final: se usa la imagen por su <b>resumen (digest)</b>, no por una etiqueta como <code>latest</code>. Así es imposible que dos nodos ejecuten versiones distintas sin saberlo.</p>
+<p>Las versiones importan: las gráficas RTX 50 necesitan PyTorch 2.7 o posterior con CUDA 12.8 o posterior. Con versiones más antiguas, PyTorch no puede usarlas. El ejemplo usa PyTorch 2.16 con CUDA 13.2, que exige un driver NVIDIA de la serie 580 o posterior.</p>
+<h3>Windows y WSL2</h3>
+<p>Mucha gente con buenas gráficas usa Windows. WSL2 permite ejecutar Linux dentro de Windows con acceso a la gráfica. El driver se instala en Windows, no dentro de WSL. Funciona, pero hay que probarlo bien: el rendimiento y la red se comportan algo distinto que en Linux nativo.</p>
+<h3>Reproducibilidad</h3>
+<ul>
+<li><b>Fijar todo:</b> versión de imagen, de PyTorch, de CUDA y de cada librería.</li>
+<li><b>Semillas:</b> fijar las semillas aleatorias y apuntarlas.</li>
+<li><b>Ojo con el «exactamente igual»:</b> dos gráficas distintas casi nunca dan resultados idénticos bit a bit. Algunas operaciones de la GPU no son deterministas (el orden de las sumas cambia). Esto importa al comprobar si un nodo hace trampa: hay que comparar con un margen, no exigir igualdad.</li>
+</ul>
+<h3>Actualizar sin romper nada</h3>
+<p>Los nodos tienen que poder actualizarse solos. Lo normal: el coordinador anuncia qué imagen toca; el nodo la descarga, comprueba su firma y se reinicia con ella al acabar su tarea actual. Durante un entrenamiento largo, la imagen del código que entrena no se cambia salvo que sea imprescindible.</p>
+<details><summary>Repaso: ¿qué va dentro del contenedor y qué fuera?</summary><p>Dentro: CUDA de usuario, PyTorch y el código propio. Fuera: el driver NVIDIA y el kit que deja al contenedor usar la gráfica.</p></details>
+<details><summary>Repaso: ¿por qué usar el digest de la imagen y no una etiqueta?</summary><p>Porque el digest identifica exactamente una versión. Una etiqueta puede apuntar a cosas distintas con el tiempo.</p></details>
+<div class="pie"><button class="lei" data-c="i3">Marcar como leído</button><a href="#c15">Siguiente: Entrenar en un clúster →</a></div>
+</section>

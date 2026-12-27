@@ -1,0 +1,70 @@
+<section class="cap" id="en-i4" data-t="15. The network: moving gigabytes from home">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>The network: moving gigabytes from home</h2>
+<div class="corto"><b>In a nutshell</b>Sending something takes "size ÷ upload speed + latency". At home upload is small, so you have to send little, compress a lot and choose carefully who talks to whom.</div>
+<h3>Two numbers: bandwidth and latency</h3>
+<ul>
+<li><b>Bandwidth:</b> how much data per second fits through the pipe. At home what matters most is <b>upload</b>, which is usually much lower than download.</li>
+<li><b>Latency:</b> how long a message takes to arrive, even a small one. Between two cities in Spain, tens of milliseconds; with Latin America, over a hundred.</li>
+</ul>
+<div class="f">tiempo ≈ tamaño ÷ subida + latencia</div>
+<div class="ej"><b>Example.</b> A motorway: bandwidth is the number of lanes; latency, the distance. To send a lorry (one big message) the lanes matter. To send a thousand motorbikes one after another (a thousand small messages), distance matters most.</div>
+<h3>How long it really takes</h3>
+<p>A 1-billion-parameter model in BF16 takes 2 GB. With a 60 Mbit/s upload (7.5 MB/s):</p>
+<div class="tw"><table>
+<thead><tr><th>What is sent</th><th>Size</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>The whole model, once</td><td>2 GB</td><td>~4.5 min</td></tr>
+<tr><td>Ring all-reduce (≈ 2 times the size)</td><td>~4 GB</td><td>~9 min</td></tr>
+<tr><td>The same, compressed ×100</td><td>~40 MB</td><td>~5 s</td></tr>
+</tbody></table></div>
+<p>Syncing at every step (one step per second, say) would be impossible. With DiLoCo (chapter [[c16]]), which syncs every few hundred steps and compresses, it becomes reasonable.</p>
+<h3>Who talks to whom?</h3>
+<figure>
+<svg aria-label="Two ways of pooling: central server and ring" role="img" viewBox="0 0 400 230">
+<text class="t b" text-anchor="middle" x="100" y="20">Central server</text>
+<circle class="pk" cx="100" cy="110" r="30"></circle><text class="s b" style="fill:var(--bg)" text-anchor="middle" x="100" y="115">server</text>
+<g class="sk"><circle cx="40" cy="50" r="14"></circle><circle cx="160" cy="50" r="14"></circle><circle cx="30" cy="140" r="14"></circle><circle cx="170" cy="140" r="14"></circle><circle cx="70" cy="190" r="14"></circle><circle cx="130" cy="190" r="14"></circle></g>
+<path class="lp" d="M50 60L82 94M150 60L118 94M43 136L76 118M157 136L124 118M76 178L92 132M124 178L108 132" stroke-width="2.5"></path>
+<text class="s" text-anchor="middle" x="100" y="222">everything goes through one point</text>
+<text class="t b" text-anchor="middle" x="300" y="20">Ring</text>
+<g class="sk"><circle cx="300" cy="50" r="14"></circle><circle cx="352" cy="80" r="14"></circle><circle cx="352" cy="140" r="14"></circle><circle cx="300" cy="170" r="14"></circle><circle cx="248" cy="140" r="14"></circle><circle cx="248" cy="80" r="14"></circle></g>
+<g class="ls"><path d="M314 56L336 70" marker-end="url(#a)"></path><path d="M352 96V122" marker-end="url(#a)"></path><path d="M338 149L316 162" marker-end="url(#a)"></path><path d="M286 162L264 150" marker-end="url(#a)"></path><path d="M248 124V98" marker-end="url(#a)"></path><path d="M262 71L284 57" marker-end="url(#a)"></path></g>
+<text class="s" text-anchor="middle" x="300" y="200">each passes pieces</text><text class="s" text-anchor="middle" x="300" y="216">to the next</text>
+</svg>
+<figcaption>With a central server, the server receives everyone's data. In a ring, each node sends and receives the same amount, but there are many rounds.</figcaption>
+</figure>
+<ul>
+<li><b>Central server (parameter server):</b> each node uploads its part once and the server averages. Easy to build, but the server receives everyone's data: with 300 nodes and 2 GB each, 600 GB per round. Its download connection becomes the limit.</li>
+<li><b>Ring (ring all-reduce):</b> each node passes pieces to the next. Nobody is a bottleneck: each sends about 2 times the size, whether there are 3 or 300 neighbours. But there are about 2 × N rounds, and each round pays the latency: with 300 nodes and 50 ms, 30 seconds of waiting alone. And if one drops out, the ring breaks.</li>
+<li><b>Tree or groups:</b> nodes grouped (by region, for example). Each group agrees internally and then the groups agree with each other. This is what's most used at large scale.</li>
+</ul>
+<h3>The home router problem (NAT)</h3>
+<p>Almost all volunteers are behind a router that doesn't let connections in. Two nodes in different homes can't, in principle, talk to each other directly. Solutions:</p>
+<ul>
+<li><b>Everything through the server:</b> nodes only make outgoing connections to the coordinator or a relay server. It always works, but all the traffic goes through there.</li>
+<li><b>NAT hole punching:</b> a server helps two nodes open connections to each other at the same time. Works on many routers, not all.</li>
+<li><b>Relays:</b> when that fails, an intermediate server forwards the traffic.</li>
+<li><b>Libraries that do it for you:</b> libp2p (used by Hivemind) includes all of this.</li>
+</ul>
+<h3>Communication libraries</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Library</th><th>What for</th><th>Works over the internet?</th></tr></thead>
+<tbody>
+<tr><td>NCCL</td><td>NVIDIA GPUs in a data centre</td><td>No: expects a fast network and nobody failing</td></tr>
+<tr><td>Gloo</td><td>CPU and TCP communication in PyTorch</td><td>For testing; doesn't handle dropouts well</td></tr>
+<tr><td>PCCL (Prime Intellect)</td><td>Designed for the internet: nodes joining and leaving</td><td>Yes</td></tr>
+<tr><td>Hivemind / libp2p</td><td>Peer-to-peer network with a distributed hash table (DHT)</td><td>Yes</td></tr>
+</tbody></table></div>
+<h3>Testing with a bad network without leaving home</h3>
+<p>Linux ships <code>tc netem</code>, which simulates latency, low speed and packet loss on an interface. It's perfect for testing the system as if it were spread across half the world:</p>
+<pre><code># simulate a home connection: 50 ms latency, 60 Mbit/s, 0.5% loss
+sudo tc qdisc add dev eth0 root netem delay 50ms rate 60mbit loss 0.5%
+# show and remove
+tc qdisc show dev eth0
+sudo tc qdisc del dev eth0 root</code></pre>
+<p>With containers you can simulate dozens of "homes" on a single computer, each with its network broken in its own way.</p>
+<details><summary>Review: why doesn't a central server scale to 300 nodes?</summary><p>Because it has to receive everyone's data: 300 × 2 GB = 600 GB per round.</p></details>
+<details><summary>Review: what's the problem with a ring when many nodes are spread around the world?</summary><p>There are about 2 × N rounds and each pays the latency; also, if one node drops out, the ring breaks.</p></details>
+<div class="pie"><button class="lei" data-c="i4">Mark as read</button><a href="#en-c16">Next: Training over the internet →</a></div>
+</section>

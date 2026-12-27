@@ -1,0 +1,59 @@
+<section class="cap" id="en-c15" data-t="14. Training on a cluster">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Training on a cluster</h2>
+<div class="corto"><b>In a nutshell</b>To use many graphics cards at once you have to split the work: either each one gets part of the data, or each one gets a piece of the model. Splitting forces them to talk, and that's where the network rules.</div>
+<h3>Two basic ways to split</h3>
+<figure>
+<svg aria-label="Data parallelism versus pipeline parallelism" role="img" viewBox="0 0 400 270">
+<text class="t b" text-anchor="middle" x="100" y="20">Split the data</text>
+<g>
+<rect class="sk" height="70" rx="8" width="50" x="15" y="35"></rect><rect class="sk" height="70" rx="8" width="50" x="75" y="35"></rect><rect class="sk" height="70" rx="8" width="50" x="135" y="35"></rect>
+<g class="s b" style="fill:var(--bg)" text-anchor="middle"><text x="40" y="65">model</text><text x="40" y="82">(whole)</text><text x="100" y="65">model</text><text x="100" y="82">(whole)</text><text x="160" y="65">model</text><text x="160" y="82">(whole)</text></g>
+<g class="s" text-anchor="middle"><text x="40" y="125">data A</text><text x="100" y="125">data B</text><text x="160" y="125">data C</text></g>
+<path class="lp" d="M40 140 C 40 165, 160 165, 160 140M100 140V160" marker-end="url(#ap)"></path>
+<text class="s" text-anchor="middle" x="100" y="185">they pool</text><text class="s" text-anchor="middle" x="100" y="202">what they learned</text>
+</g>
+<text class="t b" text-anchor="middle" x="300" y="20">Split the model</text>
+<g>
+<rect class="pk" height="70" rx="8" width="50" x="215" y="35"></rect><rect class="pk" height="70" opacity=".8" rx="8" width="50" x="275" y="35"></rect><rect class="pk" height="70" opacity=".6" rx="8" width="50" x="335" y="35"></rect>
+<g class="s b" style="fill:var(--bg)" text-anchor="middle"><text x="240" y="65">layers</text><text x="240" y="82">1–8</text><text x="300" y="65">layers</text><text x="300" y="82">9–16</text><text x="360" y="65">layers</text><text x="360" y="82">17–24</text></g>
+<path class="ls" d="M266 70h8M326 70h8" marker-end="url(#a)"></path>
+<text class="s" text-anchor="middle" x="300" y="125">each card, one piece</text>
+<text class="s" text-anchor="middle" x="300" y="185">like an assembly</text><text class="s" text-anchor="middle" x="300" y="202">line</text>
+</g>
+<text class="s" text-anchor="middle" x="200" y="250">in practice both are combined (and a few more)</text>
+</svg>
+<figcaption>Left: each card has the full model. Right: the model doesn't fit on one, so it's split.</figcaption>
+</figure>
+<h3>Split the data</h3>
+<p>Each card has a copy of the model and studies a different part of the data. After every step, they all share what they've learned (their gradients), average it and update the same way. This pooling is called <b>all-reduce</b>.</p>
+<div class="ej"><b>Example.</b> Three students prepare for the same exam. Each does different exercises and, at the end of each afternoon, they meet to pool what they've learned. That way they cover three times as many exercises.</div>
+<p>The problem: they have to meet <b>after every step</b>, and what's shared is as big as the whole model. With a 1-billion model, 2 GB each time.</p>
+<h3>Saving memory by splitting (ZeRO and FSDP)</h3>
+<p>If every card keeps a copy of everything, memory is wasted. With <b>ZeRO</b> or <b>FSDP</b> each one keeps only a slice and asks the others for what it's missing just when it needs it. You save a lot of memory, but they talk even more.</p>
+<h3>Split the model</h3>
+<ul>
+<li><b>By layers (pipeline):</b> each card takes a few layers. The text passes from one to the next like an assembly line. Only intermediate results are sent, which are much smaller than the model. That's how Pluralis trained an 8-billion model on home cards.</li>
+<li><b>By matrix slices (tensor):</b> each multiplication is split across several cards. It requires a huge amount of talking, so it only works inside the same server.</li>
+</ul>
+<p>The gaps where one stage waits for the previous one are called <b>bubbles</b>.</p><h3>The network is everything</h3>
+<figure>
+<svg aria-label="Connection speed, logarithmic scale: NVLink, InfiniBand, PCIe, 1 Gbit fibre and home upload" role="img" viewBox="0 0 400 250">
+<g class="t"><text x="10" y="38">NVLink</text><text x="10" y="80">InfiniBand</text><text x="10" y="122">PCIe 4.0</text><text x="10" y="164">1 Gb fibre</text><text x="10" y="206">home upload</text></g>
+<g>
+<rect class="sk" height="24" rx="4" width="210" x="105" y="22"></rect>
+<rect class="sk" height="24" opacity=".85" rx="4" width="160" x="105" y="64"></rect>
+<rect class="sk" height="24" opacity=".7" rx="4" width="151" x="105" y="106"></rect>
+<rect class="pk" height="24" opacity=".8" rx="4" width="53" x="105" y="148"></rect>
+<rect class="pk" height="24" rx="2" width="5" x="105" y="190"></rect>
+</g>
+<g class="s"><text x="321" y="39">~900 GB/s</text><text x="271" y="81">~50 GB/s</text><text x="262" y="123">~32 GB/s</text><text x="164" y="165">0.125 GB/s</text><text x="116" y="207">~0.0075 GB/s</text></g>
+<text class="s" text-anchor="middle" x="200" y="240">bars on a logarithmic scale</text>
+</svg>
+<figcaption>Between cards in the same server and a home connection there's a factor of more than 100,000. Approximate values.</figcaption>
+</figure>
+<p>The techniques in this chapter are designed for data centres with very fast networks. They don't work as-is over the internet. That's what chapters [[i4]] and [[c16]] are about.</p>
+<details><summary>Review: what is shared when splitting the data, and how often?</summary><p>The gradients, after every step.</p></details>
+<details><summary>Review: why does splitting by layers suit slow connections better?</summary><p>Because only the intermediate results between stages are sent, which are much smaller than the model.</p></details>
+<div class="pie"><button class="lei" data-c="c15">Mark as read</button><a href="#en-i4">Next: The network: moving gigabytes from home →</a></div>
+</section>

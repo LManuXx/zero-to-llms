@@ -1,0 +1,66 @@
+<section class="cap" id="en-i2" data-t="12. The node: a graphics card in someone's home">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>The node: a graphics card in someone's home</h2>
+<div class="corto"><b>In a nutshell</b>What decides what each card is good for is, in order: its memory (VRAM), its connection's upload speed, how many hours it's on and, only after that, its power.</div>
+<h3>Four kinds of node</h3>
+<figure>
+<svg aria-label="Kinds of graphics cards by memory and their role" role="img" viewBox="0 0 400 260">
+<path class="lm" d="M20 200H390"></path>
+<rect class="pk" height="40" opacity=".7" rx="6" width="70" x="30" y="160"></rect>
+<rect class="pk" height="60" rx="6" width="70" x="120" y="140"></rect>
+<rect class="sk" height="100" rx="6" width="70" x="210" y="100"></rect>
+<rect class="sk" height="160" opacity=".75" rx="6" width="70" x="300" y="40"></rect>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle"><text x="65" y="186">8 GB</text><text x="155" y="176">12 GB</text><text x="245" y="156">16 GB</text><text x="335" y="126">24–32 GB</text></g>
+<g class="s" text-anchor="middle">
+<text x="65" y="222">data</text><text x="65" y="240">exams</text>
+<text x="155" y="222">+ teacher</text><text x="155" y="240">+ tests</text>
+<text x="245" y="222">training</text><text x="245" y="240">the model</text>
+<text x="335" y="222">big teacher</text><text x="335" y="240">anchors</text>
+</g>
+</svg>
+<figcaption>Height = the card's memory. Below, the typical role of each kind.</figcaption>
+</figure>
+<div class="tw"><table class="stack">
+<thead><tr><th>Memory</th><th>Examples</th><th>Can do</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>RTX 4060, 5060, 3060 Ti</td><td>Clean and filter data, generate with small compressed models, exams</td></tr>
+<tr><td>12 GB</td><td>RTX 3060 12 GB, 4070, 5070</td><td>All of the above + run a compressed 7–8B teacher + small experiments</td></tr>
+<tr><td>16 GB</td><td>RTX 4060 Ti 16 GB, 4070 Ti Super, 4080, 5060 Ti 16 GB, 5070 Ti, 5080</td><td>Train a full copy of a model of up to ~1 billion parameters</td></tr>
+<tr><td>24–32 GB</td><td>RTX 3090, 4090, 5090</td><td>Big teachers, somewhat larger models, "trusted" nodes with more responsibility</td></tr>
+</tbody></table></div>
+<p>The reason for the line between 12 and 16 GB is in chapter [[c5]]: training with AdamW uses about 16 bytes per parameter, plus activations.</p>
+<h3>What to measure on each node</h3>
+<ul>
+<li><b>Free VRAM</b>, not total: the desktop, the browser or a game also use the card.</li>
+<li><b>Real BF16 performance</b>: measured with a large matrix multiplication (lab in chapter [[c18]]). The number on the box is no use.</li>
+<li><b>Memory bandwidth</b>: limits inference and small operations.</li>
+<li><b>Real upload and download</b>, and how stable they are.</li>
+<li><b>Available hours</b>: a 24/7 node is not the same as one that's only on at night.</li>
+<li><b>Operating system</b>: native Linux, Windows with WSL2…</li>
+</ul>
+<p>All that goes into a <b>node profile</b> that the coordinator uses to decide what to send it.</p>
+<h3>What home graphics cards don't have</h3>
+<ul>
+<li><b>NVLink:</b> data-centre cards talk to each other at hundreds of GB/s. Home cards, even two in the same PC, communicate over PCIe, which is much slower.</li>
+<li><b>Lots of memory:</b> a data-centre card has 80 GB or more.</li>
+<li><b>A controlled environment:</b> stable temperature, power and network, with no other programs competing.</li>
+</ul>
+<h3>Electricity, heat and noise</h3>
+<p>An RTX 5080 can draw about 360 W on its own. Running 24 hours a day for a month, that's about 260 kWh, roughly €40–55 at €0.15–0.20/kWh. Volunteers need to be told up front.</p>
+<p>A very useful trick: <b>power limiting</b>. Lowering the limit by 20–30% usually costs much less performance than that, and cuts heat, noise and the bill. It takes one command:</p>
+<pre><code># show current power draw and limits
+nvidia-smi --query-gpu=name,power.draw,power.limit,temperature.gpu --format=csv
+# set the limit to 250 W (needs administrator rights)
+sudo nvidia-smi -pl 250</code></pre>
+<div class="ej"><b>Example.</b> It's like driving at 100 instead of 120: it takes a bit longer, but you use quite a lot less fuel. It's worth measuring for each card model and recommending a default limit.</div>
+<h3>Different cards, different speeds</h3>
+<p>A 5080 does many more steps per second than a 4060 Ti 16 GB. If everyone has to sync at the same time, the fast ones wait for the slow ones. There are three ways out:</p>
+<ul>
+<li>Give each node work in proportion to its speed (more steps or bigger batches for the fast one).</li>
+<li>Sync by time, not by step count: "every 30 minutes, everyone sends what they have".</li>
+<li>Group similar nodes together.</li>
+</ul>
+<details><summary>Review: why doesn't a 12 GB card usually train the main model?</summary><p>Because training uses about 16 bytes per parameter plus activations; 12 GB doesn't even fit a 1-billion model, and free VRAM is even less.</p></details>
+<details><summary>Review: what's the advantage of limiting the card's power?</summary><p>You lose little performance and save a good deal of electricity, heat and noise.</p></details>
+<div class="pie"><button class="lei" data-c="i2">Mark as read</button><a href="#en-i3">Next: The software environment →</a></div>
+</section>

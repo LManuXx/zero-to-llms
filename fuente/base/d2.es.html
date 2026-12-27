@@ -1,0 +1,47 @@
+<section class="cap" id="d2" data-t="24. Herramientas para preparar datos">
+<p class="kicker">Parte IV · Datos y evaluación</p>
+<h2>Herramientas para preparar datos</h2>
+<div class="corto"><b>En pocas palabras</b>Casi todo el embudo de limpieza ya está programado en herramientas abiertas. Se pueden usar en un solo ordenador, en un clúster o repartidas en una cola de tareas.</div>
+<h3>Las herramientas grandes</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Herramienta</th><th>De quién</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/huggingface/datatrove">datatrove</a></td><td>Hugging Face</td><td>Pipelines de datos a escala: leer, filtrar, quitar duplicados y escribir. Con ella se hicieron FineWeb y FineWeb2</td></tr>
+<tr><td><a href="https://github.com/huggingface/fineweb-2">fineweb-2</a></td><td>Hugging Face</td><td>El pipeline exacto de FineWeb2, con los ajustes por idioma. Perfecto para copiar</td></tr>
+<tr><td><a href="https://github.com/NVIDIA-NeMo/Curator">NeMo Curator</a></td><td>NVIDIA</td><td>Lo mismo, acelerado con GPU: quitar duplicados exactos, casi-duplicados (MinHash) y por significado, clasificadores de calidad, datos personales y descontaminación</td></tr>
+<tr><td><a href="https://github.com/epfml/fineweb2-hq">fineweb2-hq</a></td><td>EPFL</td><td>El código del clasificador de calidad multilingüe de FineWeb2-HQ</td></tr>
+<tr><td>Herramientas de Olmo 3</td><td>Ai2</td><td>datamap-rs (procesar datos), duplodocus (duplicados), decon (quitar exámenes de los datos)</td></tr>
+</tbody></table></div>
+<h3>Piezas sueltas útiles</h3>
+<ul>
+<li><b>trafilatura:</b> saca el texto principal de una página HTML.</li>
+<li><b>Detectores de idioma:</b> fastText y GlotLID. Distinguen el español de idiomas cercanos como el gallego o el catalán, algo que importa mucho aquí.</li>
+<li><b>datasketch:</b> MinHash en Python, para entender y prototipar la deduplicación.</li>
+<li><b>tokenizers</b> (Hugging Face) y <b>SentencePiece:</b> para entrenar un tokenizador propio.</li>
+<li><b>datasets</b> (Hugging Face): leer conjuntos enormes por partes (streaming), sin descargarlos enteros.</li>
+<li><b>distilabel:</b> pipelines de datos sintéticos con modelos (reescribir, generar, puntuar).</li>
+<li><b>Argilla:</b> anotación por personas. Ideal para que la comunidad revise muestras, puntúe calidad o escriba ejemplos.</li>
+</ul>
+<h3>Cómo encaja con la cola de tareas</h3>
+<figure>
+<svg viewBox="0 0 400 200" role="img" aria-label="El pipeline de datos dividido en tareas para la cola">
+<g text-anchor="middle">
+<rect x="5" y="20" width="90" height="44" rx="8" class="bx"/><text x="50" y="40" class="t b">extraer</text><text x="50" y="56" class="s">CPU</text>
+<rect x="105" y="20" width="90" height="44" rx="8" class="bx"/><text x="150" y="40" class="t b">idioma</text><text x="150" y="56" class="s">CPU</text>
+<rect x="205" y="20" width="90" height="44" rx="8" class="bx"/><text x="250" y="40" class="t b">filtros</text><text x="250" y="56" class="s">CPU</text>
+<rect x="305" y="20" width="90" height="44" rx="8" class="sk"/><text x="350" y="40" class="t b" style="fill:var(--bg)">calidad</text><text x="350" y="56" class="s b" style="fill:var(--bg)">GPU pequeña</text>
+<rect x="105" y="110" width="190" height="44" rx="8" class="pk"/><text x="200" y="130" class="t b" style="fill:var(--bg)">quitar duplicados</text><text x="200" y="146" class="s b" style="fill:var(--bg)">dos pasadas: huellas y cubos</text>
+</g>
+<path d="M97 42h6M197 42h6M297 42h6" class="ls" marker-end="url(#a)"/>
+<path d="M350 66 C 350 100, 320 120, 298 128" class="ls" marker-end="url(#a)"/>
+<text x="200" y="185" text-anchor="middle" class="s">cada caja: miles de tareas sueltas, una por fragmento</text>
+</svg>
+<figcaption>Solo la deduplicación necesita ver datos de varios fragmentos a la vez; todo lo demás es trabajo independiente.</figcaption>
+</figure>
+<p>Una opción es no reinventar: tomar los pasos de datatrove o del pipeline de FineWeb2, envolver cada paso para que procese un fragmento, y meter esos trabajos en una cola. Los nodos sin gráfica o con gráficas pequeñas hacen casi todo.</p>
+<h3>Proteger los exámenes</h3>
+<p>Antes de entrenar, hay que buscar en los datos cualquier trozo de los exámenes que se vayan a usar (capítulo [[d3]]) y quitarlo. Herramientas como decon (Ai2) o los módulos de descontaminación de NeMo Curator lo automatizan.</p>
+<details><summary>Repaso: ¿qué herramienta usarías para copiar el pipeline de FineWeb2 tal cual?</summary><p>El repositorio fineweb-2 de Hugging Face, basado en datatrove.</p></details>
+<details><summary>Repaso: ¿para qué sirve Argilla?</summary><p>Para que personas de la comunidad revisen, puntúen o escriban ejemplos de datos.</p></details>
+<div class="pie"><button class="lei" data-c="d2">Marcar como leído</button><a href="#d3">Siguiente: Evaluar en la práctica →</a></div>
+</section>

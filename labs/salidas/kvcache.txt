@@ -1,0 +1,8 @@
+Llama-3-8B shape: 128 KiB per token, 1.00 GiB per 8192-token sequence
+same model without GQA (32 KV heads): 512 KiB per token
+use_cache=True  0.55 s
+use_cache=False 1.01 s
+same tokens: True
+acceptance 0.6, k=4 drafts -> 2.31 tokens per big-model pass
+acceptance 0.8, k=4 drafts -> 3.36 tokens per big-model pass
+acceptance 0.9, k=4 drafts -> 4.10 tokens per big-model pass

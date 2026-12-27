@@ -1,0 +1,50 @@
+<section class="cap" id="i8" data-t="20. Monitorización: ver qué pasa">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Monitorización: ver qué pasa</h2>
+<div class="corto"><b>En pocas palabras</b>Hay que vigilar tres capas: la gráfica de cada nodo, el ordenador y la red de cada nodo, y el entrenamiento en sí. Y como los nodos están detrás de routers, son ellos los que mandan sus datos, no el servidor el que los pide.</div>
+<figure>
+<svg viewBox="0 0 400 280" role="img" aria-label="Maqueta de panel de monitorización con nodos activos, tokens por segundo, curva de pérdida y lista de nodos">
+<rect x="5" y="5" width="390" height="270" rx="12" class="bx"/>
+<g>
+<rect x="18" y="18" width="115" height="62" rx="8" fill="var(--bg2)"/><text x="28" y="38" class="s">nodos activos</text><text x="28" y="68" class="t b sk" style="font-size:24px">287</text>
+<rect x="142" y="18" width="115" height="62" rx="8" fill="var(--bg2)"/><text x="152" y="38" class="s">tokens/s totales</text><text x="152" y="68" class="t b sk" style="font-size:24px">1,9 M</text>
+<rect x="266" y="18" width="115" height="62" rx="8" fill="var(--bg2)"/><text x="276" y="38" class="s">última sincro</text><text x="276" y="68" class="t b pk" style="font-size:24px">41 s</text>
+</g>
+<rect x="18" y="92" width="200" height="170" rx="8" fill="var(--bg2)"/>
+<text x="28" y="112" class="s">pérdida</text>
+<path d="M30 130 C 60 210, 100 225, 205 238" class="ls" stroke-width="2.5"/>
+<path d="M120 228l4 -12 4 12" class="lp" stroke-width="2"/><text x="132" y="212" class="s pk">pico</text>
+<rect x="228" y="92" width="153" height="170" rx="8" fill="var(--bg2)"/>
+<text x="238" y="112" class="s">nodos</text>
+<g class="s"><text x="238" y="138">madrid-07</text><text x="238" y="162">cdmx-31</text><text x="238" y="186">bsas-12</text><text x="238" y="210">sevilla-02</text><text x="238" y="234">bogota-09</text></g>
+<g><circle cx="368" cy="134" r="5" class="sk"/><circle cx="368" cy="158" r="5" class="sk"/><circle cx="368" cy="182" r="5" fill="#ffd166"/><circle cx="368" cy="206" r="5" class="sk"/><circle cx="368" cy="230" r="5" class="pk"/></g>
+</svg>
+<figcaption>Una maqueta de cómo podría ser el panel. Los datos son de ejemplo. Amarillo: nodo lento. Rosa: nodo caído.</figcaption>
+</figure>
+<h3>Las tres capas</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Capa</th><th>Qué medir</th><th>Herramienta típica</th></tr></thead>
+<tbody>
+<tr><td>Gráfica</td><td>Temperatura, consumo, uso, memoria, frecuencia, si está bajando el ritmo por calor (throttling)</td><td>nvidia-smi, DCGM exporter</td></tr>
+<tr><td>Ordenador y red</td><td>CPU, RAM, disco, subida y bajada, latencia al coordinador</td><td>node_exporter</td></tr>
+<tr><td>Entrenamiento</td><td>Pérdida, tokens por segundo, tiempo de sincronización, tamaño de los cambios de cada nodo, nodos vivos</td><td>Métricas propias, W&amp;B</td></tr>
+</tbody></table></div>
+<pre><code># lo más rápido para empezar: preguntar a la gráfica cada 5 segundos
+nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,utilization.gpu,memory.used,clocks.sm \
+  --format=csv -l 5</code></pre>
+<h3>Empujar en vez de preguntar</h3>
+<p>Prometheus, el sistema de métricas más usado, normalmente <i>pregunta</i> a cada máquina. Pero el servidor no puede entrar en las casas (el router no le deja). Así que aquí se hace al revés: el nodo <b>empuja</b> sus métricas hacia el servidor cada cierto tiempo. Opciones: un agente en el nodo que reenvía (remote write), una pasarela que recibe métricas (Pushgateway) o mandarlas junto con los latidos al coordinador.</p>
+<h3>Alertas que sirven</h3>
+<ul>
+<li>La pérdida sube de golpe o aparece «NaN» (no es un número): algo ha explotado.</li>
+<li>Los cambios que manda un nodo son mucho más grandes que los del resto: nodo averiado o tramposo.</li>
+<li>Una ronda de sincronización tarda el triple de lo normal.</li>
+<li>Caen más del 20% de los nodos en poco tiempo: probablemente un fallo central (una actualización mala, el coordinador), no de ellos.</li>
+<li>Una gráfica pasa de 85 °C o baja el ritmo por calor: avisar al voluntario.</li>
+</ul>
+<h3>Un panel para los voluntarios</h3>
+<p>Además del panel interno, un panel público motiva mucho: cuántas gráficas hay, tokens procesados, cómo baja la pérdida y una clasificación de quién aporta más. Pero con cuidado: nada de IPs, ubicaciones precisas ni nombres reales sin permiso.</p>
+<details><summary>Repaso: ¿por qué los nodos empujan sus métricas en vez de que el servidor las pida?</summary><p>Porque el servidor no puede abrir conexiones hacia los nodos: los routers de casa no lo permiten.</p></details>
+<details><summary>Repaso: ¿qué indica que un nodo mande cambios mucho más grandes que los demás?</summary><p>Que puede estar averiado o haciendo trampa. Hay que revisarlo y apartarlo si hace falta.</p></details>
+<div class="pie"><button class="lei" data-c="i8">Marcar como leído</button><a href="#i9">Siguiente: Seguridad y confianza →</a></div>
+</section>

@@ -1,0 +1,50 @@
+<section class="cap" id="i9" data-t="21. Seguridad y confianza">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Seguridad y confianza</h2>
+<div class="corto"><b>En pocas palabras</b>La seguridad va en las dos direcciones: proteger a los voluntarios del software que ejecutan, y proteger el entrenamiento de los resultados malos que puedan mandar algunos nodos.</div>
+<figure>
+<svg viewBox="0 0 400 200" role="img" aria-label="Seguridad en dos direcciones entre el proyecto y los voluntarios">
+<rect x="10" y="60" width="120" height="80" rx="12" class="pk"/><text x="70" y="96" text-anchor="middle" class="t b" style="fill:var(--bg)">proyecto</text><text x="70" y="116" text-anchor="middle" class="s b" style="fill:var(--bg)">modelo y datos</text>
+<rect x="270" y="60" width="120" height="80" rx="12" class="sk"/><text x="330" y="96" text-anchor="middle" class="t b" style="fill:var(--bg)">voluntarios</text><text x="330" y="116" text-anchor="middle" class="s b" style="fill:var(--bg)">sus ordenadores</text>
+<path d="M134 80H266" class="ls" stroke-width="2.5" marker-end="url(#a)"/><text x="200" y="40" text-anchor="middle" class="s">el software en su casa:</text><text x="200" y="56" text-anchor="middle" class="s">no puede hacer daño</text>
+<path d="M266 120H134" class="lp" stroke-width="2.5" marker-end="url(#ap)"/><text x="200" y="152" text-anchor="middle" class="s">sus resultados en el modelo:</text><text x="200" y="168" text-anchor="middle" class="s">no pueden estropearlo</text>
+</svg>
+<figcaption>Dos problemas distintos, con soluciones distintas.</figcaption>
+</figure>
+<h3>Proteger a los voluntarios</h3>
+<ul>
+<li><b>Contenedor y sin root:</b> el software corre aislado, con un usuario normal, con límites de memoria y CPU, y solo con acceso a una carpeta de caché.</li>
+<li><b>Solo conexiones salientes:</b> el nodo no abre puertos en el router de nadie.</li>
+<li><b>Imágenes firmadas:</b> el nodo solo ejecuta imágenes firmadas por el proyecto (por ejemplo, con cosign). Si alguien suplanta el registro, el nodo lo rechaza.</li>
+<li><b>Código abierto y revisado:</b> cualquiera puede ver lo que ejecuta. Los cambios pasan revisión de al menos dos personas.</li>
+<li><b>Botón de parar:</b> el voluntario puede parar y reanudar cuando quiera, y elegir horarios y límite de potencia.</li>
+</ul>
+<h3>Proteger el entrenamiento</h3>
+<p>Un nodo puede mandar algo malo por varias razones: gráfica inestable o con overclock, un error de software, o alguien que quiere estropear el modelo o colar algo en él.</p>
+<ul>
+<li><b>Empezar con gente de confianza:</b> al principio, una lista cerrada de participantes conocidos. Abrir poco a poco.</li>
+<li><b>Comprobar al azar:</b> repetir tareas en otro nodo y comparar (capítulo [[i5]]).</li>
+<li><b>Detectar raros:</b> comparar lo que manda cada nodo con lo que mandan los demás. Si uno se sale mucho, se aparta.</li>
+<li><b>Media robusta:</b> en vez de la media normal, usar la mediana o una media que descarta los extremos. Un solo valor disparatado ya no lo arrastra todo.</li>
+<li><b>Puntuar contribuciones:</b> medir si lo que manda cada nodo hace bajar la pérdida en unos datos de prueba. Templar lo hace con un sistema llamado Gauntlet.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 400 170" role="img" aria-label="La media se desvía por un valor disparatado y la mediana no">
+<path d="M20 110H380" class="lm"/>
+<g class="sk"><circle cx="110" cy="110" r="8"/><circle cx="125" cy="110" r="8"/><circle cx="135" cy="110" r="8"/><circle cx="150" cy="110" r="8"/></g>
+<circle cx="360" cy="110" r="8" class="pk"/><text x="392" y="140" text-anchor="end" class="s pk">nodo averiado</text>
+<path d="M176 60V100" class="lp" marker-end="url(#ap)"/><text x="176" y="50" text-anchor="middle" class="t pk">media</text>
+<path d="M135 150V122" class="ls" marker-end="url(#a)"/><text x="135" y="166" text-anchor="middle" class="t sk">mediana</text>
+</svg>
+<figcaption>Un solo valor disparatado mueve la media lejos del grupo. La mediana casi no se entera.</figcaption>
+</figure>
+<div class="ej"><b>Ejemplo.</b> Es como preguntar la hora a cinco personas: si una dice algo disparatado, te quedas con lo que dice la mayoría.</div><h3>Proteger datos, claves y personas</h3>
+<ul>
+<li><b>Ninguna clave en los nodos:</b> para subir resultados se usan enlaces firmados de un solo uso y con caducidad, no credenciales del almacén.</li>
+<li><b>Mínimos datos personales:</b> si el proyecto guarda correos, IPs o nombres de usuarios europeos, aplica el RGPD. Lo más sencillo es guardar lo mínimo y explicarlo claramente.</li>
+<li><b>Licencias:</b> datos y modelos profesores con licencias que permitan el uso previsto, y apuntadas en el manifiesto.</li>
+</ul>
+<details><summary>Repaso: ¿por qué la mediana protege mejor que la media?</summary><p>Porque un solo valor extremo apenas la mueve, mientras que la media se va hacia él.</p></details>
+<details><summary>Repaso: ¿cómo sube un nodo resultados sin tener claves del almacén?</summary><p>Con enlaces firmados de un solo uso y caducidad que le da el coordinador.</p></details>
+<div class="pie"><button class="lei" data-c="i9">Marcar como leído</button><a href="#c17">Siguiente: Inferencia y edge →</a></div>
+</section>

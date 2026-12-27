@@ -1,0 +1,3 @@
+tool: {"herramienta": "buscar", "args": {"q": "habitantes madrid"}} -> 3,4 millones (2024)
+tool: {"herramienta": "calculadora", "args": {"expr": "3.4e6 / 604.3"}} -> 5626.344530862155
+final: Unos 5626 habitantes por km².

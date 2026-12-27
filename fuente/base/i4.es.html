@@ -1,0 +1,70 @@
+<section class="cap" id="i4" data-t="15. La red: mover gigas desde casa">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>La red: mover gigas desde casa</h2>
+<div class="corto"><b>En pocas palabras</b>Mandar algo tarda «tamaño ÷ velocidad de subida + latencia». En casa la subida es pequeña, así que hay que mandar poco, comprimir mucho y elegir bien quién habla con quién.</div>
+<h3>Dos números: ancho de banda y latencia</h3>
+<ul>
+<li><b>Ancho de banda:</b> cuántos datos por segundo caben en el tubo. En casa importa sobre todo la <b>subida</b>, que suele ser mucho menor que la bajada.</li>
+<li><b>Latencia:</b> cuánto tarda un mensaje en llegar, aunque sea pequeño. Entre dos ciudades de España, decenas de milisegundos; con Latinoamérica, más de cien.</li>
+</ul>
+<div class="f">tiempo ≈ tamaño ÷ subida + latencia</div>
+<div class="ej"><b>Ejemplo.</b> Una autopista: el ancho de banda es el número de carriles; la latencia, la distancia. Para mandar un camión (un mensaje grande) importan los carriles. Para mandar mil motos una detrás de otra (mil mensajes pequeños), importa sobre todo la distancia.</div>
+<h3>Cuánto se tarda de verdad</h3>
+<p>Un modelo de 1.000 millones de parámetros en BF16 ocupa 2 GB. Con una subida de 60 Mbit/s (7,5 MB/s):</p>
+<div class="tw"><table>
+<thead><tr><th>Qué se manda</th><th>Tamaño</th><th>Tiempo</th></tr></thead>
+<tbody>
+<tr><td>Una vez el modelo entero</td><td>2 GB</td><td>~4,5 min</td></tr>
+<tr><td>Puesta en común en anillo (≈ 2 veces el tamaño)</td><td>~4 GB</td><td>~9 min</td></tr>
+<tr><td>Lo mismo, comprimido ×100</td><td>~40 MB</td><td>~5 s</td></tr>
+</tbody></table></div>
+<p>Con sincronización en cada paso (un paso por segundo, por ejemplo) sería imposible. Con DiLoCo (capítulo [[c16]]), que sincroniza cada cientos de pasos y comprime, entra en lo razonable.</p>
+<h3>¿Quién habla con quién?</h3>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="Dos formas de ponerse en común: servidor central y anillo">
+<text x="100" y="20" text-anchor="middle" class="t b">Servidor central</text>
+<circle cx="100" cy="110" r="30" class="pk"/><text x="100" y="115" text-anchor="middle" class="s b" style="fill:var(--bg)">servidor</text>
+<g class="sk"><circle cx="40" cy="50" r="14"/><circle cx="160" cy="50" r="14"/><circle cx="30" cy="140" r="14"/><circle cx="170" cy="140" r="14"/><circle cx="70" cy="190" r="14"/><circle cx="130" cy="190" r="14"/></g>
+<path d="M50 60L82 94M150 60L118 94M43 136L76 118M157 136L124 118M76 178L92 132M124 178L108 132" class="lp" stroke-width="2.5"/>
+<text x="100" y="222" text-anchor="middle" class="s">todo pasa por un punto</text>
+<text x="300" y="20" text-anchor="middle" class="t b">Anillo</text>
+<g class="sk"><circle cx="300" cy="50" r="14"/><circle cx="352" cy="80" r="14"/><circle cx="352" cy="140" r="14"/><circle cx="300" cy="170" r="14"/><circle cx="248" cy="140" r="14"/><circle cx="248" cy="80" r="14"/></g>
+<g class="ls"><path d="M314 56L336 70" marker-end="url(#a)"/><path d="M352 96V122" marker-end="url(#a)"/><path d="M338 149L316 162" marker-end="url(#a)"/><path d="M286 162L264 150" marker-end="url(#a)"/><path d="M248 124V98" marker-end="url(#a)"/><path d="M262 71L284 57" marker-end="url(#a)"/></g>
+<text x="300" y="200" text-anchor="middle" class="s">cada uno pasa trozos</text><text x="300" y="216" text-anchor="middle" class="s">al siguiente</text>
+</svg>
+<figcaption>Con servidor central, el servidor recibe lo de todos. En anillo, cada nodo manda y recibe lo mismo, pero hay muchas vueltas.</figcaption>
+</figure>
+<ul>
+<li><b>Servidor central (parameter server):</b> cada nodo sube su parte una vez y el servidor hace la media. Fácil de montar, pero el servidor recibe lo de todos: con 300 nodos y 2 GB cada uno, 600 GB por ronda. Su conexión de bajada manda.</li>
+<li><b>Anillo (ring all-reduce):</b> cada nodo pasa trozos al siguiente. Nadie es cuello de botella: cada uno manda unas 2 veces el tamaño, tenga 3 o 300 vecinos. Pero hay unas 2 × N vueltas, y cada vuelta paga la latencia: con 300 nodos y 50 ms, 30 segundos solo de esperas. Y si uno se cae, el anillo se rompe.</li>
+<li><b>Árbol o por grupos:</b> nodos agrupados (por región, por ejemplo). Cada grupo se pone de acuerdo dentro y luego los grupos entre sí. Es lo que más se usa a gran escala.</li>
+</ul>
+<h3>El problema del router de casa (NAT)</h3>
+<p>Casi todos los voluntarios están detrás de un router que no deja entrar conexiones. Dos nodos en casas distintas, en principio, no pueden hablarse directamente. Soluciones:</p>
+<ul>
+<li><b>Todo por el servidor:</b> los nodos solo hacen conexiones salientes hacia el coordinador o un servidor de relevo. Siempre funciona, pero todo el tráfico pasa por ahí.</li>
+<li><b>Perforar el NAT (hole punching):</b> un servidor ayuda a que dos nodos abran a la vez conexiones el uno hacia el otro. Funciona en muchos routers, no en todos.</li>
+<li><b>Relevos (relays):</b> cuando lo anterior falla, un servidor intermedio reenvía el tráfico.</li>
+<li><b>Librerías que lo hacen por ti:</b> libp2p (la usa Hivemind) incluye todo esto.</li>
+</ul>
+<h3>Las librerías de comunicación</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Librería</th><th>Para qué</th><th>¿Sirve por internet?</th></tr></thead>
+<tbody>
+<tr><td>NCCL</td><td>GPUs de NVIDIA en un centro de datos</td><td>No: espera red rápida y que nadie falle</td></tr>
+<tr><td>Gloo</td><td>Comunicación por CPU y TCP en PyTorch</td><td>Para pruebas; no tolera bien caídas</td></tr>
+<tr><td>PCCL (Prime Intellect)</td><td>Diseñada para internet: nodos que entran y salen</td><td>Sí</td></tr>
+<tr><td>Hivemind / libp2p</td><td>Red entre pares con tabla distribuida (DHT)</td><td>Sí</td></tr>
+</tbody></table></div>
+<h3>Probar con una red mala sin salir de casa</h3>
+<p>Linux trae <code>tc netem</code>, que simula latencia, poca velocidad y pérdidas en una interfaz. Es perfecto para probar el sistema como si estuviera repartido por medio mundo:</p>
+<pre><code># simular una conexión doméstica: 50 ms de latencia, 60 Mbit/s, 0,5% de pérdidas
+sudo tc qdisc add dev eth0 root netem delay 50ms rate 60mbit loss 0.5%
+# ver y quitar
+tc qdisc show dev eth0
+sudo tc qdisc del dev eth0 root</code></pre>
+<p>Con contenedores puedes simular decenas de «casas» en un solo ordenador, cada una con su red estropeada a su manera.</p>
+<details><summary>Repaso: ¿por qué el servidor central no escala a 300 nodos?</summary><p>Porque tiene que recibir lo de todos: 300 × 2 GB = 600 GB por ronda.</p></details>
+<details><summary>Repaso: ¿qué problema tiene el anillo con muchos nodos repartidos por el mundo?</summary><p>Que hay unas 2 × N vueltas y cada una paga la latencia; además, si un nodo se cae, el anillo se rompe.</p></details>
+<div class="pie"><button class="lei" data-c="i4">Marcar como leído</button><a href="#c16">Siguiente: Entrenar por internet →</a></div>
+</section>

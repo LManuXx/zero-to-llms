@@ -1,0 +1,51 @@
+<section class="cap" id="c4" data-t="4. Entrenar de verdad">
+<p class="kicker">Parte I · Lo mínimo de machine learning</p>
+<h2>Entrenar de verdad</h2>
+<div class="corto"><b>En pocas palabras</b>Se entrena por lotes de ejemplos, con un optimizador más listo que «bajar la cuesta» a secas, y con un tamaño de paso que cambia durante el entrenamiento.</div>
+<h3>Lotes, pasos y tokens</h3>
+<ul>
+<li><b>Batch (lote):</b> en vez de ajustar después de cada ejemplo, se miran muchos y se promedia. Como preguntar a 100 personas en vez de a una: la respuesta es más fiable.</li>
+<li><b>Paso (step):</b> cada vez que se giran las perillas.</li>
+<li><b>Tokens vistos:</b> en los LLM el progreso se mide en trozos de texto leídos. Un entrenamiento grande lee billones.</li>
+</ul>
+<p>Si el lote no cabe en la memoria de la gráfica, se procesa por trozos y se suman los resultados antes de ajustar. Se llama <b>acumulación de gradientes</b>.</p>
+<h3>Optimizadores: cómo dar el paso</h3>
+<ul>
+<li><b>SGD:</b> lo básico. Mirar la pendiente y dar un paso.</li>
+<li><b>Momentum:</b> recordar hacia dónde ibas. Como una bola que rueda: no se para en cada bache y coge velocidad en las cuestas largas.</li>
+<li><b>AdamW:</b> el más usado. Además de la inercia, ajusta el paso de cada perilla por separado: las que se mueven mucho, con cuidado; las que apenas se mueven, con más decisión. Para eso guarda dos números extra por cada perilla.</li>
+<li><b>Muon:</b> el nuevo. Solo guarda un número extra por perilla, así que gasta menos memoria, y en varios estudios aprende lo mismo con menos datos. Kimi K2 lo usó en un modelo de un billón de parámetros.</li>
+</ul>
+<div class="nota"><b>Importante.</b> Esos «números extra por perilla» ocupan mucha memoria. Con AdamW y mil millones de perillas son 8 GB solo para eso. En gráficas de casa, cada GB cuenta.</div>
+<h3>El tamaño del paso cambia con el tiempo</h3>
+<p>Al principio los pesos son aleatorios y los gradientes, muy bruscos. Se empieza con pasos pequeños, se suben, y al final se bajan para «aterrizar» con suavidad.</p>
+<figure>
+<svg viewBox="0 0 400 200" role="img" aria-label="Dos calendarios de learning rate: coseno y WSD">
+<path d="M40 160H385M40 20V160" class="lm"/>
+<text x="210" y="190" text-anchor="middle" class="s">tiempo de entrenamiento →</text>
+<text x="30" y="30" text-anchor="end" class="s" transform="rotate(-90 30 30)">tamaño del paso</text>
+<path d="M40 160L70 40 C 150 40, 260 120, 380 158" class="ls" stroke-width="3"/>
+<path d="M40 160L70 50H320L380 158" class="lp" stroke-width="3"/>
+<g class="t"><text x="160" y="68" class="sk">coseno</text><text x="250" y="44" class="pk">WSD</text></g>
+<text x="56" y="182" class="s">warmup</text><text x="352" y="182" class="s">bajada</text>
+</svg>
+<figcaption>Las dos formas más usadas. Las dos empiezan con una subida corta (warmup).</figcaption>
+</figure>
+<ul>
+<li><b>Coseno:</b> sube y luego va bajando poco a poco hasta el final. Tienes que saber de antemano cuánto vas a entrenar.</li>
+<li><b>WSD (warmup-stable-decay):</b> sube, se mantiene plano mucho tiempo y baja de golpe al final. La ventaja: si a mitad del camino descubres que tienes más tiempo, alargas el tramo plano y no pasa nada. Para un proyecto de voluntarios, donde no sabes cuántas gráficas habrá, viene perfecto.</li>
+</ul>
+<h3>Cuando algo explota</h3>
+<ul>
+<li><b>Picos de pérdida (loss spikes):</b> de repente el error se dispara. A veces se recupera solo. Si no, se vuelve a una copia guardada y se saltan los datos que lo provocaron.</li>
+<li><b>Recortar el gradiente (clipping):</b> si un paso sale demasiado grande, se recorta. Como un limitador de velocidad.</li>
+<li><b>Normalizar:</b> capas que reajustan los números para que no crezcan ni se encojan sin control.</li>
+<li><b>Checkpoints:</b> copias de seguridad cada cierto tiempo. Si algo se rompe, se sigue desde ahí.</li>
+</ul>
+<h3>Hiperparámetros y ablaciones</h3>
+<p>Los <b>hiperparámetros</b> son los ajustes que eliges tú antes de empezar: tamaño del paso, del lote, número de capas… No los aprende el modelo.</p>
+<p>Una <b>ablación</b> es un experimento en el que cambias <i>una sola cosa</i> para ver qué efecto tiene. Como cocinar dos veces la misma receta cambiando solo la sal. Los laboratorios hacen cientos de ablaciones en modelos pequeños antes de lanzar el grande. Y es algo que una comunidad con muchas gráficas sueltas puede hacer muy bien: cada gráfica, un experimento.</p>
+<details><summary>Repaso: ¿por qué WSD encaja bien con un proyecto de voluntarios?</summary><p>Porque puedes alargar el entrenamiento sin reiniciarlo si aparece más potencia de la esperada.</p></details>
+<details><summary>Repaso: ¿qué es una ablación?</summary><p>Un experimento en el que cambias una sola cosa para medir su efecto.</p></details>
+<div class="pie"><button class="lei" data-c="c4">Marcar como leído</button><a href="#c6">Siguiente: Tokens y embeddings →</a></div>
+</section>

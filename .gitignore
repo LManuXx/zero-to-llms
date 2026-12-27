@@ -1,0 +1,6 @@
+quijote.txt
+labs/quijote.txt
+__pycache__/
+*.bin
+*.pt
+labs/research/runs/

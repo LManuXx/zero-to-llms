@@ -1,0 +1,40 @@
+<section class="cap" id="c9" data-t="8. Variantes de arquitectura">
+<p class="kicker">Parte II · Lo mínimo de LLMs</p>
+<h2>Variantes de arquitectura</h2>
+<div class="corto"><b>En pocas palabras</b>Casi todas las mejoras del Transformer buscan lo mismo: que ocupe menos memoria, que calcule menos o que sea más rápido en aparatos pequeños.</div>
+<h3>Atención que ocupa menos</h3>
+<ul>
+<li><b>GQA:</b> varias cabezas comparten las mismas etiquetas y contenidos. Si 4 cabezas comparten, la KV cache ocupa 4 veces menos. Es lo normal hoy.</li>
+<li><b>MLA</b> (DeepSeek): comprime etiquetas y contenidos, como un ZIP, y los descomprime al usarlos.</li>
+<li><b>Ventana deslizante:</b> algunas capas solo miran las últimas N palabras, no todo el texto.</li>
+</ul>
+<h3>Mixture of Experts: muchos especialistas</h3>
+<p>En vez de una sola red «MLP» por bloque, hay muchas: los <b>expertos</b>. Un pequeño <b>router</b> decide, para cada palabra, qué 2 o 3 expertos la procesan. Los demás descansan.</p>
+<figure>
+<svg viewBox="0 0 400 210" role="img" aria-label="Un router envía un token a dos de ocho expertos">
+<rect x="10" y="85" width="70" height="40" rx="8" class="pk"/><text x="45" y="110" text-anchor="middle" class="t b" style="fill:var(--bg)">«gato»</text>
+<path d="M82 105h28" class="ls" marker-end="url(#a)"/>
+<rect x="112" y="80" width="80" height="50" rx="10" class="bx"/><text x="152" y="110" text-anchor="middle" class="t b">router</text>
+<g class="bx"><rect x="250" y="8" width="130" height="18" rx="5"/><rect x="250" y="56" width="130" height="18" rx="5"/><rect x="250" y="80" width="130" height="18" rx="5"/><rect x="250" y="128" width="130" height="18" rx="5"/><rect x="250" y="152" width="130" height="18" rx="5"/><rect x="250" y="176" width="130" height="18" rx="5"/></g>
+<g class="sk"><rect x="250" y="32" width="130" height="18" rx="5"/><rect x="250" y="104" width="130" height="18" rx="5"/></g>
+<g class="s"><text x="315" y="21" text-anchor="middle">experto 1</text><text x="315" y="69" text-anchor="middle">experto 3</text><text x="315" y="93" text-anchor="middle">experto 4</text><text x="315" y="141" text-anchor="middle">experto 6</text><text x="315" y="165" text-anchor="middle">experto 7</text><text x="315" y="189" text-anchor="middle">experto 8</text></g>
+<g class="t b" text-anchor="middle" style="fill:var(--bg)"><text x="315" y="45">2 · animales</text><text x="315" y="117">5 · sustantivos</text></g>
+<path d="M194 98L246 44M194 108L246 112" class="ls" marker-end="url(#a)"/>
+</svg>
+<figcaption>Solo trabajan 2 de 8 expertos. Las especialidades del dibujo son ilustrativas: en la realidad no son tan claras.</figcaption>
+</figure>
+<div class="ej"><b>Ejemplo.</b> Un hospital con muchos especialistas. Recepción (el router) te manda al cardiólogo y al de digestivo, no a los 40 médicos. El hospital «sabe» muchísimo, pero a ti solo te atienden dos.</div>
+<p>Así, DeepSeek-V3 tiene 671.000 millones de perillas, pero cada palabra solo usa unos 37.000 millones. Calcula como un modelo mediano y sabe como uno enorme.</p>
+<p>La pega: todos los expertos tienen que estar cargados en memoria, aunque no trabajen. En gráficas de casa, con poca memoria, esto es un problema.</p>
+<h3>Híbridos: no todo es atención</h3>
+<p>Como la atención se encarece con el cuadrado del texto, se buscan alternativas que lleven una especie de «resumen» de tamaño fijo en vez de mirarlo todo:</p>
+<ul>
+<li><b>SSM</b> (como Mamba): van leyendo y actualizando un estado, como quien toma apuntes.</li>
+<li><b>Convoluciones cortas:</b> cada palabra solo mira a sus vecinas cercanas, con un filtro. Liquid AI construyó sus modelos LFM2 sobre todo con esto y unas pocas capas de atención. Midió la velocidad directamente en móviles y portátiles, y le salió hasta el doble de rápido en procesador que otros modelos de su tamaño.</li>
+</ul>
+<h3>Predecir varias palabras a la vez</h3>
+<p>Con <b>MTP</b> (multi-token prediction), el modelo aprende a adivinar la siguiente palabra y también las 2 o 3 siguientes. DeepSeek vio que así aprende mejor. Y al usarlo sirve para ir más rápido (lo verás en el capítulo [[c17]]).</p>
+<details><summary>Repaso: un modelo MoE tiene 30.000 millones de perillas y 3.000 millones activas. ¿Qué gasta como uno grande y qué como uno pequeño?</summary><p>Memoria como uno grande (hay que cargar todo). Cálculo por palabra como uno pequeño.</p></details>
+<details><summary>Repaso: ¿qué buscan GQA y MLA?</summary><p>Que la KV cache ocupe menos memoria.</p></details>
+<div class="pie"><button class="lei" data-c="c9">Marcar como leído</button><a href="#m1">Siguiente: La vida de un modelo, vista desde la infraestructura →</a></div>
+</section>

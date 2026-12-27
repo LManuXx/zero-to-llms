@@ -1,0 +1,9 @@
+true expected accuracy: A 55.9%, B 54.2%
+measured accuracy A = 55.8%, B = 55.0%, difference 0.8 points
+A: 55.8% ± 4.4 (95% CI)
+B: 55.0% ± 4.4 (95% CI)
+paired bootstrap 95% CI of the difference: [-4.2, 5.8] points
+only A right: 84, only B right: 80, McNemar exact p = 0.815
+to detect 5 points at ~60% accuracy (unpaired, 95%/80%): ~1505 questions
+to detect 2 points at ~60% accuracy (unpaired, 95%/80%): ~9407 questions
+to detect 1 points at ~60% accuracy (unpaired, 95%/80%): ~37631 questions

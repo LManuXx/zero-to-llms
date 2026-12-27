@@ -1,0 +1,5 @@
+p=4 m=4   v=1  bubble = 42.9%
+p=4 m=16  v=1  bubble = 15.8%
+p=4 m=64  v=1  bubble =  4.5%
+p=8 m=16  v=1  bubble = 30.4%
+p=8 m=16  v=4  bubble =  9.9%

@@ -1,0 +1,58 @@
+<section class="cap" id="en-c6" data-t="5. Tokens and embeddings">
+<p class="kicker">Part II · Just enough LLMs</p>
+<h2>Tokens and embeddings</h2>
+<div class="corto"><b>In a nutshell</b>Text is chopped into pieces (tokens) and each piece is turned into a list of numbers (an embedding). Pieces with similar meanings end up with similar numbers.</div>
+<h3>Chopping up the text</h3>
+<p>The model doesn't read letters or words: it reads <b>tokens</b>. A token can be a whole word, a piece of one or a symbol. Common words are usually a single token. Rare ones are split into several.</p>
+<figure>
+<svg aria-label="The Spanish word inconstitucionalmente split into tokens by two different tokenizers" role="img" viewBox="0 0 400 190">
+<text class="t b" text-anchor="middle" x="200" y="24">«inconstitucionalmente»</text>
+<text class="s" x="10" y="60">tokenizer built for English</text>
+<g>
+<rect class="bx" height="30" rx="6" width="44" x="10" y="68"></rect><rect class="bx" height="30" rx="6" width="52" x="58" y="68"></rect><rect class="bx" height="30" rx="6" width="40" x="114" y="68"></rect><rect class="bx" height="30" rx="6" width="40" x="158" y="68"></rect><rect class="bx" height="30" rx="6" width="60" x="202" y="68"></rect><rect class="bx" height="30" rx="6" width="56" x="266" y="68"></rect>
+</g>
+<g class="t" text-anchor="middle"><text x="32" y="89">inc</text><text x="84" y="89">onst</text><text x="134" y="89">itu</text><text x="178" y="89">cion</text><text x="232" y="89">alm</text><text x="294" y="89">ente</text></g>
+<text class="t b pk" text-anchor="end" x="390" y="89">6</text>
+<text class="s" x="10" y="132">tokenizer built for Spanish</text>
+<g class="sk"><rect height="30" rx="6" width="40" x="10" y="140"></rect><rect height="30" rx="6" width="100" x="54" y="140"></rect><rect height="30" rx="6" width="70" x="158" y="140"></rect><rect height="30" rx="6" width="64" x="232" y="140"></rect></g>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle"><text x="30" y="161">in</text><text x="104" y="161">constitu</text><text x="193" y="161">cional</text><text x="264" y="161">mente</text></g>
+<text class="t b sk" text-anchor="end" x="390" y="161">4</text>
+</svg>
+<figcaption>Illustrative example: the exact splits depend on each tokenizer. The point is that one built for Spanish makes fewer cuts, into pieces that make more sense.</figcaption>
+</figure>
+<p>How do you decide where to cut? With a method called <b>BPE</b>, which is very simple:</p>
+<ol>
+<li>You start with single letters (actually, bytes).</li>
+<li>You look through a pile of text for the pair that appears together most often. For example, "q" + "u".</li>
+<li>You merge it into a new piece: "qu".</li>
+<li>You repeat thousands of times. Pieces like "tion", "ing" or "con" appear.</li>
+</ol>
+<p>The set of all the pieces is the <b>vocabulary</b>. It usually has between 32,000 and 256,000.</p>
+<div class="nota"><b>Important.</b> If the tokenizer was built from English text, it splits Spanish into more pieces. That has two costs: with the same compute the model reads less real text, and the conversation's memory fills up sooner. If you train from scratch for Spanish, a custom tokenizer can be a cheap improvement.</div>
+<h3>From piece to list of numbers</h3>
+<p>Each token in the vocabulary is assigned a list of numbers: its <b>embedding</b>. It's like coordinates on a map. At first they're random. With training, tokens used in similar contexts end up close together.</p>
+<figure>
+<svg aria-label="Embedding map with words grouped by meaning" role="img" viewBox="0 0 400 230">
+<rect class="bx" height="220" rx="10" width="390" x="5" y="5"></rect>
+<g class="sk"><circle cx="70" cy="60" r="6"></circle><circle cx="130" cy="50" r="6"></circle><circle cx="75" cy="115" r="6"></circle><circle cx="135" cy="105" r="6"></circle></g>
+<g class="t"><text x="80" y="64">king</text><text x="140" y="54">queen</text><text x="85" y="119">man</text><text x="145" y="109">woman</text></g>
+<path class="ls" d="M70 60L75 108M130 50L134 98" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<g class="pk"><circle cx="280" cy="60" r="6"></circle><circle cx="325" cy="85" r="6"></circle><circle cx="290" cy="105" r="6"></circle></g>
+<g class="t"><text x="290" y="64">dog</text><text x="335" y="89">cat</text><text x="300" y="109">horse</text></g>
+<g fill="#ffd166"><circle cx="160" cy="180" r="6"></circle><circle cx="215" cy="195" r="6"></circle><circle cx="270" cy="175" r="6"></circle></g>
+<g class="t"><text x="125" y="200">fridge</text><text x="190" y="218">toaster</text><text x="280" y="179">oven</text></g>
+<text class="s" text-anchor="middle" x="200" y="150">similar things end up close together</text>
+</svg>
+<figcaption>Simplified drawing in 2 dimensions. In a real model each token has thousands of coordinates. Notice that the arrow from "king" to "man" is the same as from "queen" to "woman".</figcaption>
+</figure>
+<p>All the embeddings together form a huge table: one row per token. With 65,000 tokens and 2,048 numbers each, that's 133 million knobs. In a small model, that table can be a big share of the total.</p>
+<p>That's why many small models use <b>tied embeddings</b>: the same table is used to turn tokens into numbers at the start and numbers into tokens at the end. It saves half.</p>
+<pre><code>from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM3-3B")
+sentence = "La desestabilización institucional preocupaba a los ciudadanos."
+ids = tok.encode(sentence)
+print(len(ids), [tok.decode([i]) for i in ids])   # see how it splits it</code></pre>
+<details><summary>Review: why does a tokenizer built for English hurt Spanish?</summary><p>Because it splits words into more pieces: the model reads less text with the same compute and its memory fills up sooner.</p></details>
+<details><summary>Review: what is an embedding?</summary><p>The list of numbers that represents a token. Tokens with similar meanings have similar lists.</p></details>
+<div class="pie"><button class="lei" data-c="c6">Mark as read</button><a href="#en-c7">Next: What a language model is →</a></div>
+</section>

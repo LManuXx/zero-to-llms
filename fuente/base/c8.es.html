@@ -1,0 +1,102 @@
+<section class="cap" id="c8" data-t="7. El Transformer por dentro">
+<p class="kicker">Parte II · Lo mínimo de LLMs</p>
+<h2>El Transformer por dentro</h2>
+<div class="corto"><b>En pocas palabras</b>Es una pila de bloques iguales. Cada bloque hace dos cosas: que cada palabra mire a las anteriores para coger contexto (atención) y luego «pensar» sobre lo que ha cogido (MLP).</div>
+<h3>El problema que resuelve</h3>
+<p>Lee esta frase: «El gato no se subió al sofá porque <b>estaba</b> cansado». ¿Quién estaba cansado, el gato o el sofá? Tú lo sabes porque relacionas «estaba» con «gato». El modelo necesita hacer lo mismo: que cada palabra pueda buscar en las anteriores la información que le hace falta.</p>
+<figure>
+<svg viewBox="0 0 400 170" role="img" aria-label="La palabra estaba presta atención sobre todo a gato">
+<g class="t" text-anchor="middle">
+<text x="30" y="140">El</text><text x="80" y="140" class="b">gato</text><text x="130" y="140">no</text><text x="170" y="140">se</text><text x="215" y="140">subió</text><text x="262" y="140">al</text><text x="300" y="140">sofá</text><text x="360" y="140" class="b pk">estaba</text>
+</g>
+<path d="M355 120 C 300 10, 130 10, 85 120" class="lp" stroke-width="6" marker-end="url(#ap)"/>
+<path d="M352 122 C 340 80, 315 80, 303 122" class="lp" stroke-width="2" opacity=".6"/>
+<path d="M350 122 C 320 60, 240 60, 218 122" class="lp" stroke-width="1.5" opacity=".4"/>
+<text x="210" y="165" text-anchor="middle" class="s">el grosor de cada flecha = cuánta atención presta</text>
+</svg>
+<figcaption>«Estaba» presta mucha atención a «gato» y poca al resto. Esos pesos no los programa nadie: se aprenden.</figcaption>
+</figure>
+<h3>Cómo funciona la atención: un buscador</h3>
+<p>Cada palabra genera tres cosas:</p>
+<ul>
+<li><b>Pregunta (Query):</b> «busco quién es el sujeto».</li>
+<li><b>Etiqueta (Key):</b> «yo soy un sustantivo, un animal».</li>
+<li><b>Contenido (Value):</b> la información que entrega si la eligen.</li>
+</ul>
+<p>Cada palabra compara su pregunta con las etiquetas de todas las anteriores. Cuanto más encajan, más puntuación. Se pasa por softmax (porcentajes) y se mezclan los contenidos según esos porcentajes.</p>
+<div class="ej"><b>Ejemplo.</b> Es como buscar en una biblioteca. Tu pregunta es lo que quieres saber; las etiquetas, los títulos de los libros; el contenido, lo que hay dentro. Coges un poco de cada libro según lo bien que su título encaja con tu pregunta.</div>
+<div class="f">Atención = softmax( Preguntas · Etiquetas / √d ) · Contenidos</div>
+<h3>No se vale mirar el futuro</h3>
+<p>Como el modelo tiene que adivinar la siguiente palabra, no puede mirarla. Cada palabra solo puede atender a las anteriores y a sí misma. Esto se llama <b>máscara causal</b>.</p>
+<figure>
+<svg viewBox="0 0 400 220" role="img" aria-label="Cuadrícula triangular: cada palabra solo ve las anteriores">
+<g class="t" text-anchor="end"><text x="88" y="56">El</text><text x="88" y="92">gato</text><text x="88" y="128">se</text><text x="88" y="164">sentó</text><text x="88" y="200">en</text></g>
+<g class="t" text-anchor="middle"><text x="116" y="28">El</text><text x="152" y="28">gato</text><text x="188" y="28">se</text><text x="224" y="28">sentó</text><text x="260" y="28">en</text></g>
+<g class="sk">
+<rect x="100" y="38" width="32" height="32" rx="4"/>
+<rect x="100" y="74" width="32" height="32" rx="4"/><rect x="136" y="74" width="32" height="32" rx="4"/>
+<rect x="100" y="110" width="32" height="32" rx="4"/><rect x="136" y="110" width="32" height="32" rx="4"/><rect x="172" y="110" width="32" height="32" rx="4"/>
+<rect x="100" y="146" width="32" height="32" rx="4"/><rect x="136" y="146" width="32" height="32" rx="4"/><rect x="172" y="146" width="32" height="32" rx="4"/><rect x="208" y="146" width="32" height="32" rx="4"/>
+<rect x="100" y="182" width="32" height="32" rx="4"/><rect x="136" y="182" width="32" height="32" rx="4"/><rect x="172" y="182" width="32" height="32" rx="4"/><rect x="208" y="182" width="32" height="32" rx="4"/><rect x="244" y="182" width="32" height="32" rx="4"/>
+</g>
+<g class="bx"><rect x="136" y="38" width="32" height="32" rx="4"/><rect x="172" y="38" width="32" height="32" rx="4"/><rect x="208" y="38" width="32" height="32" rx="4"/><rect x="244" y="38" width="32" height="32" rx="4"/><rect x="172" y="74" width="32" height="32" rx="4"/><rect x="208" y="74" width="32" height="32" rx="4"/><rect x="244" y="74" width="32" height="32" rx="4"/><rect x="208" y="110" width="32" height="32" rx="4"/><rect x="244" y="110" width="32" height="32" rx="4"/><rect x="244" y="146" width="32" height="32" rx="4"/></g>
+<text x="290" y="110" class="s">azul: puede mirar</text><text x="290" y="130" class="s">oscuro: prohibido</text><text x="290" y="150" class="s">(es el futuro)</text>
+</svg>
+<figcaption>Cada fila es una palabra mirando. Solo ve las columnas de su izquierda.</figcaption>
+</figure>
+<h3>Varias cabezas</h3>
+<p>Se hacen varias atenciones a la vez, más pequeñas, llamadas <b>cabezas</b>. Cada una se especializa sola en algo: una en quién es el sujeto, otra en concordancias de género, otra en la palabra anterior… Al final se juntan.</p>
+<h3>Y el orden de las palabras</h3>
+<p>La atención, por sí sola, no sabe en qué orden van las palabras: «el perro muerde al hombre» y «el hombre muerde al perro» le parecerían iguales. Hay que meter la posición. El método actual, <b>RoPE</b>, gira un poco los vectores según su posición, como las agujas de un reloj. Así, al compararlos, el modelo sabe a qué distancia están.</p>
+<h3>Un bloque completo</h3>
+<figure>
+<svg viewBox="0 0 400 300" role="img" aria-label="Bloque Transformer con atención, MLP y conexiones residuales">
+<path d="M120 290V10" class="ls" stroke-width="3" marker-end="url(#a)"/>
+<text x="110" y="295" text-anchor="end" class="s">entrada</text><text x="110" y="22" text-anchor="end" class="s">salida</text>
+<path d="M120 245H185V225" class="lm" marker-end="url(#a)"/>
+<rect x="160" y="196" width="140" height="28" rx="6" class="bx"/><text x="230" y="215" text-anchor="middle" class="t">normalizar</text>
+<path d="M230 196V186" class="lm"/>
+<rect x="160" y="150" width="140" height="36" rx="8" class="sk"/><text x="230" y="173" text-anchor="middle" class="t b" style="fill:var(--bg)">atención</text>
+<path d="M160 168H130" class="ls" marker-end="url(#a)"/><circle cx="120" cy="168" r="10" class="d" stroke="var(--sky)" stroke-width="2"/><text x="120" y="173" text-anchor="middle" class="t b">+</text>
+<path d="M120 130H185V112" class="lm" marker-end="url(#a)"/>
+<rect x="160" y="84" width="140" height="28" rx="6" class="bx"/><text x="230" y="103" text-anchor="middle" class="t">normalizar</text>
+<path d="M230 84V74" class="lm"/>
+<rect x="160" y="38" width="140" height="36" rx="8" class="pk"/><text x="230" y="61" text-anchor="middle" class="t b" style="fill:var(--bg)">MLP</text>
+<path d="M160 56H130" class="ls" marker-end="url(#a)"/><circle cx="120" cy="56" r="10" class="d" stroke="var(--sky)" stroke-width="2"/><text x="120" y="61" text-anchor="middle" class="t b">+</text>
+<text x="315" y="173" class="s">mezcla info</text><text x="315" y="190" class="s">entre palabras</text>
+<text x="315" y="61" class="s">«piensa» cada</text><text x="315" y="78" class="s">palabra sola</text>
+<text x="20" y="150" class="s">autopista</text><text x="20" y="167" class="s">(residual)</text>
+</svg>
+<figcaption>La línea azul vertical es la «autopista»: cada parte solo suma algo a lo que ya había. Un modelo apila decenas de estos bloques.</figcaption>
+</figure>
+<ul>
+<li><b>Conexión residual (la autopista):</b> cada parte no sustituye lo que había, solo <i>suma</i> una corrección. Así la información y el aprendizaje fluyen sin perderse por el camino, aunque haya decenas de bloques.</li>
+<li><b>Normalizar (RMSNorm):</b> reajusta los números para que estén en una escala razonable.</li>
+<li><b>MLP:</b> una red pequeña que procesa cada palabra por separado. Aquí están dos tercios de las perillas. Se cree que guarda buena parte de lo que el modelo «sabe».</li>
+</ul>
+<p>Al final de la pila, una última capa convierte el resultado en una puntuación por cada token del vocabulario.</p>
+<h3>Por qué los contextos largos son caros</h3>
+<p>Cada palabra se compara con todas las anteriores. Con 10 palabras son unas 50 comparaciones. Con 1.000 palabras, medio millón. El coste crece con el <b>cuadrado</b>: el doble de texto cuesta el cuádruple. Por eso casi todo el entrenamiento se hace con textos cortos y solo al final se alarga.</p>
+<h3>La KV cache: no repetir trabajo</h3>
+<p>Al generar, las etiquetas y contenidos de las palabras anteriores no cambian. Se guardan en memoria para no recalcularlos en cada palabra nueva. Esa memoria es la <b>KV cache</b>. En conversaciones largas puede ocupar más que el propio modelo.</p>
+<p>Muchas de las mejoras del capítulo siguiente existen solo para que la KV cache ocupe menos.</p><p>Si quieres verlo en código, así es la atención en PyTorch:</p>
+<pre><code>import torch.nn as nn, torch.nn.functional as F
+
+class Atencion(nn.Module):
+    def __init__(self, d, cabezas):
+        super().__init__()
+        self.h, self.dh = cabezas, d // cabezas
+        self.qkv = nn.Linear(d, 3 * d, bias=False)   # preguntas, etiquetas, contenidos
+        self.out = nn.Linear(d, d, bias=False)
+
+    def forward(self, x):                            # x: (lote, palabras, d)
+        B, T, d = x.shape
+        q, k, v = self.qkv(x).split(d, dim=-1)
+        q, k, v = [t.view(B, T, self.h, self.dh).transpose(1, 2) for t in (q, k, v)]
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)  # con máscara causal
+        return self.out(y.transpose(1, 2).reshape(B, T, d))</code></pre>
+<details><summary>Repaso: explica la atención con tus palabras.</summary><p>Cada palabra busca entre las anteriores las que le interesan (comparando su pregunta con sus etiquetas) y se queda con una mezcla de su información.</p></details>
+<details><summary>Repaso: si pasas de 4.000 a 8.000 palabras de contexto, ¿cuánto sube el coste de la atención?</summary><p>Unas cuatro veces: el doble de largo, al cuadrado.</p></details>
+<details><summary>Repaso: ¿para qué sirve la autopista residual?</summary><p>Para que la información y el aprendizaje lleguen sin perderse a través de muchos bloques.</p></details>
+<div class="pie"><button class="lei" data-c="c8">Marcar como leído</button><a href="#c9">Siguiente: Variantes de arquitectura →</a></div>
+</section>

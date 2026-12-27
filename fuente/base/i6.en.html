@@ -1,0 +1,62 @@
+<section class="cap" id="en-i6" data-t="18. Data at scale">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Data at scale</h2>
+<div class="corto"><b>In a nutshell</b>Data goes from the raw internet to token files ready for training. Along the way it's cleaned, split into manageable shards, stored with its fingerprint and distributed so each node knows exactly what it has to read.</div>
+<h3>The cleaning funnel</h3>
+<figure>
+<svg aria-label="Data cleaning funnel, from raw internet to quality data" role="img" viewBox="0 0 400 260">
+<g text-anchor="middle">
+<rect fill="#4f7aa3" height="34" rx="6" width="380" x="10" y="8"></rect><text class="t b" x="200" y="30">raw internet</text>
+<rect class="sk" height="34" opacity=".55" rx="6" width="320" x="40" y="50"></rect><text class="t b" x="200" y="72">extract text from HTML</text>
+<rect class="sk" height="34" opacity=".7" rx="6" width="250" x="75" y="92"></rect><text class="t b" style="fill:var(--bg)" x="200" y="114">detect the language</text>
+<rect class="sk" height="34" opacity=".85" rx="6" width="190" x="105" y="134"></rect><text class="t b" style="fill:var(--bg)" x="200" y="156">junk filters</text>
+<rect class="sk" height="34" rx="6" width="140" x="130" y="176"></rect><text class="t b" style="fill:var(--bg)" x="200" y="198">remove duplicates</text>
+<rect class="pk" height="34" rx="6" width="90" x="155" y="218"></rect><text class="t b" style="fill:var(--bg)" x="200" y="240">quality</text>
+</g>
+</svg>
+<figcaption>Each step throws part away. In the end a small fraction of the original remains. Widths are indicative.</figcaption>
+</figure>
+<ol>
+<li><b>Extract the text:</b> remove menus, ads and HTML code.</li>
+<li><b>Detect the language</b> with a fast classifier.</li>
+<li><b>Junk filters:</b> pages with many repeated lines, hardly any words or full of symbols.</li>
+<li><b>Remove duplicates:</b> with <b>MinHash</b>, a fingerprint of each document that finds near-copies without comparing everything with everything.</li>
+<li><b>Quality filter:</b> a large model scores a sample ("does this teach anything?") and those scores are used to train a small classifier that scores the rest.</li>
+<li><b>Privacy and exams:</b> remove personal data and any text that appears in the evaluation exams.</li>
+</ol>
+<p>Starting sources for Spanish: FineWeb2 (more than 1,000 languages), the Barcelona Supercomputing Center corpora, Wikipedia, public texts and public-domain books.</p>
+<h3>Each step, a separate task</h3>
+<p>Almost the whole funnel is distributed with the queue from the previous chapter: "clean shard 812", "score shard 812". What it uses most is CPU, disk and download; only the quality filter and synthetic data generation need a GPU. Even a computer without a graphics card can help.</p>
+<p>The exception is <b>removing duplicates</b>: documents from different shards have to be compared. It's done in two passes: each node computes fingerprints for its shard, then similar fingerprints are grouped (into "buckets") and each bucket is checked separately.</p>
+<h3>Formats</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Stage</th><th>Typical format</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Clean text</td><td>Parquet</td><td>Columnar and compressed; you read only what you need</td></tr>
+<tr><td>Tokens ready for training</td><td>Flat binary of integers (uint16 or uint32)</td><td>Memory-mapped and read without any processing</td></tr>
+<tr><td>Index</td><td>JSON manifest listing shards and their fingerprints</td><td>Know what's there and check it isn't corrupted</td></tr>
+</tbody></table></div>
+<p>Quick maths: if the vocabulary has fewer than 65,536 tokens, each token fits in 2 bytes. A trillion tokens is about 2 TB. With a larger vocabulary, 4 bytes per token and about 4 TB.</p>
+<pre><code>import numpy as np
+tokens = np.memmap("shard_00812.bin", dtype=np.uint16, mode="r")
+print(len(tokens))                  # how many tokens there are
+batch = tokens[1_000_000:1_002_048] # 2,048 tokens, without loading anything else</code></pre>
+<h3>Splitting and distributing</h3>
+<ul>
+<li><b>Reasonably sized shards:</b> hundreds of MB to a few GB. Not so small that there are millions of files, nor so big that an interrupted download hurts.</li>
+<li><b>Manifest:</b> an index with each shard, its size, how many tokens it holds and its SHA-256 fingerprint.</li>
+<li><b>Deterministic assignment:</b> each node knows which shards are its own and in what order, from a seed and its ID. If it restarts, it carries on where it left off.</li>
+<li><b>Nobody downloads everything:</b> with 200 nodes and a trillion tokens, each needs about 10–20 GB.</li>
+</ul>
+<h3>Where to store it</h3>
+<ul>
+<li><b>S3-compatible object storage:</b> the standard. Some providers don't charge for downloads (Cloudflare R2, for example), and that matters when hundreds of nodes download data.</li>
+<li><b>Hugging Face Hub:</b> public dataset repositories, with partial downloads. And publishing there is part of running an open project.</li>
+<li><b>Local cache on each node:</b> whatever is downloaded is kept and reused. The fingerprint is checked before use.</li>
+</ul>
+<h3>Data generated by other models</h3>
+<p>Rewriting web pages as textbooks, generating problems with solutions or translating good English data are tasks for the queue. They're perfect for 8–12 GB cards running a compressed model. Each result should record which model and version generated it: if something goes wrong later, it has to be traceable.</p>
+<details><summary>Review: how much space does a trillion tokens take with a 50,000-token vocabulary?</summary><p>About 2 TB: each token fits in 2 bytes (uint16).</p></details>
+<details><summary>Review: what is the manifest for?</summary><p>To know which shards exist, how many tokens they hold and to check with their fingerprint that they're not corrupted.</p></details>
+<div class="pie"><button class="lei" data-c="i6">Mark as read</button><a href="#en-i7">Next: Checkpoints and distributing weights →</a></div>
+</section>

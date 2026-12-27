@@ -1,0 +1,8 @@
+8B params, 8 GPUs, GB per GPU (without activations):
+  DDP             128.0
+  ZeRO-1           44.0
+  ZeRO-2           30.0
+  ZeRO-3 / FSDP    16.0
+  TP=8             16.0
+  TP=2 + FSDP      16.0
+activations, 32 layers, seq 8192, batch 1, hidden 4096: 36.5 GB

@@ -1,0 +1,9 @@
+merges=0    tokens/palabra=4.62
+merge 1: 'u' + 'e'
+merge 2: 'd' + 'e'
+merge 3: 'e' + 'n'
+merge 4: 'o' + 's'
+merge 5: 'q' + 'ue'
+merges=100  tokens/palabra=2.67
+merges=300  tokens/palabra=2.13
+merges=1000 tokens/palabra=1.68

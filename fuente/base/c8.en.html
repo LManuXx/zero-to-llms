@@ -1,0 +1,102 @@
+<section class="cap" id="en-c8" data-t="7. Inside the Transformer">
+<p class="kicker">Part II · Just enough LLMs</p>
+<h2>Inside the Transformer</h2>
+<div class="corto"><b>In a nutshell</b>It's a stack of identical blocks. Each block does two things: lets each word look at the previous ones to pick up context (attention) and then "think" about what it picked up (MLP).</div>
+<h3>The problem it solves</h3>
+<p>Read this sentence: "The cat didn't sit on the sofa because <b>it</b> was tired". Who was tired, the cat or the sofa? You know because you link "it" with "cat". The model needs to do the same: let each word search the previous ones for the information it needs.</p>
+<figure>
+<svg aria-label="The word it pays attention mostly to cat" role="img" viewBox="0 0 400 170">
+<g class="t" text-anchor="middle">
+<text x="30" y="140">The</text><text class="b" x="80" y="140">cat</text><text x="130" y="140">didn't</text><text x="170" y="140">sit</text><text x="215" y="140">on</text><text x="262" y="140">the</text><text x="300" y="140">sofa</text><text class="b pk" x="360" y="140">it</text>
+</g>
+<path class="lp" d="M355 120 C 300 10, 130 10, 85 120" marker-end="url(#ap)" stroke-width="6"></path>
+<path class="lp" d="M352 122 C 340 80, 315 80, 303 122" opacity=".6" stroke-width="2"></path>
+<path class="lp" d="M350 122 C 320 60, 240 60, 218 122" opacity=".4" stroke-width="1.5"></path>
+<text class="s" text-anchor="middle" x="210" y="165">arrow thickness = how much attention it pays</text>
+</svg>
+<figcaption>"It" pays a lot of attention to "cat" and little to the rest. Nobody programs these weights: they're learned.</figcaption>
+</figure>
+<h3>How attention works: a search engine</h3>
+<p>Each word produces three things:</p>
+<ul>
+<li><b>Query:</b> "I'm looking for the subject".</li>
+<li><b>Key:</b> "I'm a noun, an animal".</li>
+<li><b>Value:</b> the information it hands over if chosen.</li>
+</ul>
+<p>Each word compares its query with the keys of all the previous ones. The better they match, the higher the score. That goes through softmax (percentages) and the values are mixed according to those percentages.</p>
+<div class="ej"><b>Example.</b> It's like searching a library. Your query is what you want to know; the keys, the book titles; the value, what's inside. You take a bit from each book according to how well its title matches your query.</div>
+<div class="f">Atención = softmax( Preguntas · Etiquetas / √d ) · Contenidos</div>
+<h3>No peeking at the future</h3>
+<p>Since the model has to guess the next word, it can't look at it. Each word can only attend to the previous ones and itself. This is called the <b>causal mask</b>.</p>
+<figure>
+<svg aria-label="Triangular grid: each word only sees the previous ones" role="img" viewBox="0 0 400 220">
+<g class="t" text-anchor="end"><text x="88" y="56">The</text><text x="88" y="92">cat</text><text x="88" y="128">sat</text><text x="88" y="164">on</text><text x="88" y="200">the</text></g>
+<g class="t" text-anchor="middle"><text x="116" y="28">The</text><text x="152" y="28">cat</text><text x="188" y="28">sat</text><text x="224" y="28">on</text><text x="260" y="28">the</text></g>
+<g class="sk">
+<rect height="32" rx="4" width="32" x="100" y="38"></rect>
+<rect height="32" rx="4" width="32" x="100" y="74"></rect><rect height="32" rx="4" width="32" x="136" y="74"></rect>
+<rect height="32" rx="4" width="32" x="100" y="110"></rect><rect height="32" rx="4" width="32" x="136" y="110"></rect><rect height="32" rx="4" width="32" x="172" y="110"></rect>
+<rect height="32" rx="4" width="32" x="100" y="146"></rect><rect height="32" rx="4" width="32" x="136" y="146"></rect><rect height="32" rx="4" width="32" x="172" y="146"></rect><rect height="32" rx="4" width="32" x="208" y="146"></rect>
+<rect height="32" rx="4" width="32" x="100" y="182"></rect><rect height="32" rx="4" width="32" x="136" y="182"></rect><rect height="32" rx="4" width="32" x="172" y="182"></rect><rect height="32" rx="4" width="32" x="208" y="182"></rect><rect height="32" rx="4" width="32" x="244" y="182"></rect>
+</g>
+<g class="bx"><rect height="32" rx="4" width="32" x="136" y="38"></rect><rect height="32" rx="4" width="32" x="172" y="38"></rect><rect height="32" rx="4" width="32" x="208" y="38"></rect><rect height="32" rx="4" width="32" x="244" y="38"></rect><rect height="32" rx="4" width="32" x="172" y="74"></rect><rect height="32" rx="4" width="32" x="208" y="74"></rect><rect height="32" rx="4" width="32" x="244" y="74"></rect><rect height="32" rx="4" width="32" x="208" y="110"></rect><rect height="32" rx="4" width="32" x="244" y="110"></rect><rect height="32" rx="4" width="32" x="244" y="146"></rect></g>
+<text class="s" x="290" y="110">blue: can look</text><text class="s" x="290" y="130">dark: forbidden</text><text class="s" x="290" y="150">(it's the future)</text>
+</svg>
+<figcaption>Each row is a word looking. It only sees the columns to its left.</figcaption>
+</figure>
+<h3>Several heads</h3>
+<p>Several smaller attentions run at once, called <b>heads</b>. Each one specializes on its own: one in who the subject is, another in gender agreement, another in the previous word… At the end they're combined.</p>
+<h3>And word order</h3>
+<p>Attention on its own doesn't know what order the words are in: "the dog bites the man" and "the man bites the dog" would look the same. Position has to be added. The current method, <b>RoPE</b>, rotates the vectors slightly according to their position, like the hands of a clock. That way, when comparing them, the model knows how far apart they are.</p>
+<h3>A complete block</h3>
+<figure>
+<svg aria-label="Transformer block with attention, MLP and residual connections" role="img" viewBox="0 0 400 300">
+<path class="ls" d="M120 290V10" marker-end="url(#a)" stroke-width="3"></path>
+<text class="s" text-anchor="end" x="110" y="295">input</text><text class="s" text-anchor="end" x="110" y="22">output</text>
+<path class="lm" d="M120 245H185V225" marker-end="url(#a)"></path>
+<rect class="bx" height="28" rx="6" width="140" x="160" y="196"></rect><text class="t" text-anchor="middle" x="230" y="215">normalize</text>
+<path class="lm" d="M230 196V186"></path>
+<rect class="sk" height="36" rx="8" width="140" x="160" y="150"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="230" y="173">attention</text>
+<path class="ls" d="M160 168H130" marker-end="url(#a)"></path><circle class="d" cx="120" cy="168" r="10" stroke="var(--sky)" stroke-width="2"></circle><text class="t b" text-anchor="middle" x="120" y="173">+</text>
+<path class="lm" d="M120 130H185V112" marker-end="url(#a)"></path>
+<rect class="bx" height="28" rx="6" width="140" x="160" y="84"></rect><text class="t" text-anchor="middle" x="230" y="103">normalize</text>
+<path class="lm" d="M230 84V74"></path>
+<rect class="pk" height="36" rx="8" width="140" x="160" y="38"></rect><text class="t b" style="fill:var(--bg)" text-anchor="middle" x="230" y="61">MLP</text>
+<path class="ls" d="M160 56H130" marker-end="url(#a)"></path><circle class="d" cx="120" cy="56" r="10" stroke="var(--sky)" stroke-width="2"></circle><text class="t b" text-anchor="middle" x="120" y="61">+</text>
+<text class="s" x="315" y="173">mixes info</text><text class="s" x="315" y="190">among words</text>
+<text class="s" x="315" y="61">"thinks" about</text><text class="s" x="315" y="78">each word</text>
+<text class="s" x="20" y="150">highway</text><text class="s" x="20" y="167">(residual)</text>
+</svg>
+<figcaption>The vertical blue line is the "highway": each part only adds something to what was already there. A model stacks dozens of these blocks.</figcaption>
+</figure>
+<ul>
+<li><b>Residual connection (the highway):</b> each part doesn't replace what was there, it only <i>adds</i> a correction. That way information and learning flow through without getting lost, even with dozens of blocks.</li>
+<li><b>Normalize (RMSNorm):</b> rescales the numbers so they stay in a reasonable range.</li>
+<li><b>MLP:</b> a small network that processes each word separately. Two thirds of the knobs are here. It's thought to hold much of what the model "knows".</li>
+</ul>
+<p>At the end of the stack, a final layer turns the result into a score for each token in the vocabulary.</p>
+<h3>Why long contexts are expensive</h3>
+<p>Each word is compared with all the previous ones. With 10 words that's about 50 comparisons. With 1,000 words, half a million. The cost grows with the <b>square</b>: twice the text costs four times as much. That's why almost all training is done on short texts and only lengthened at the end.</p>
+<h3>The KV cache: don't redo work</h3>
+<p>When generating, the keys and values of the previous words don't change. They're kept in memory so they aren't recomputed for each new word. That memory is the <b>KV cache</b>. In long conversations it can take up more than the model itself.</p>
+<p>Many of the improvements in the next chapter exist only to make the KV cache smaller.</p><p>If you want to see it in code, this is attention in PyTorch:</p>
+<pre><code>import torch.nn as nn, torch.nn.functional as F
+
+class Attention(nn.Module):
+    def __init__(self, d, heads):
+        super().__init__()
+        self.h, self.dh = heads, d // heads
+        self.qkv = nn.Linear(d, 3 * d, bias=False)   # queries, keys, values
+        self.out = nn.Linear(d, d, bias=False)
+
+    def forward(self, x):                            # x: (batch, words, d)
+        B, T, d = x.shape
+        q, k, v = self.qkv(x).split(d, dim=-1)
+        q, k, v = [t.view(B, T, self.h, self.dh).transpose(1, 2) for t in (q, k, v)]
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)  # with causal mask
+        return self.out(y.transpose(1, 2).reshape(B, T, d))</code></pre>
+<details><summary>Review: explain attention in your own words.</summary><p>Each word searches the previous ones for those it cares about (comparing its query with their keys) and keeps a mix of their information.</p></details>
+<details><summary>Review: if you go from 4,000 to 8,000 words of context, how much does the cost of attention rise?</summary><p>About four times: twice as long, squared.</p></details>
+<details><summary>Review: what is the residual highway for?</summary><p>So that information and learning get through many blocks without getting lost.</p></details>
+<div class="pie"><button class="lei" data-c="c8">Mark as read</button><a href="#en-c9">Next: Architecture variants →</a></div>
+</section>

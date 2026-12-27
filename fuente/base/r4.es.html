@@ -1,0 +1,37 @@
+<section class="cap" id="r4" data-t="29. Líneas de investigación abiertas">
+<p class="kicker">Parte V · Investigación y entrenamiento</p>
+<h2>Líneas de investigación abiertas</h2>
+<div class="corto"><b>En pocas palabras</b>Con poco cómputo, la ventaja está en ser más listos: optimizadores que aprenden con menos datos, mejor selección de datos, destilación, comunicación comprimida y experimentos pequeños bien diseñados.</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Línea</th><th>Idea</th><th>Por qué interesa</th><th>Dónde mirar</th></tr></thead>
+<tbody>
+<tr><td>Muon y variantes</td><td>Optimizador que ortogonaliza las actualizaciones</td><td>Aprende con menos datos y gasta menos memoria que AdamW</td><td>modded-nanogpt (NorMuon), Kimi K2 (MuonClip)</td></tr>
+<tr><td>Comunicación mínima</td><td>DiLoCo, Streaming DiLoCo, SparseLoCo, MuLoCo</td><td>Es lo que hace viable entrenar por internet</td><td><a href="https://arxiv.org/abs/2311.08105">DiLoCo</a>, <a href="https://arxiv.org/abs/2508.15706">SparseLoCo</a></td></tr>
+<tr><td>Selección de datos</td><td>Clasificadores de calidad y búsqueda de la mejor mezcla</td><td>Con pocos tokens, cada token tiene que valer</td><td>FineWeb2-HQ, RegMix, CLIMB, Olmix</td></tr>
+<tr><td>Tokenizador</td><td>Vocabulario pensado para español e inglés</td><td>Más texto real por el mismo cómputo</td><td>Alfa 1, trabajos sobre tokenizadores multilingües</td></tr>
+<tr><td>Destilación</td><td>Aprender de las probabilidades de un profesor</td><td>Más aprendizaje por token</td><td>LFM2, Ministral 3</td></tr>
+<tr><td>Arquitecturas híbridas</td><td>Convoluciones cortas o SSM con poca atención</td><td>Modelos más rápidos en hardware normal</td><td>LFM2</td></tr>
+<tr><td>Predecir varios tokens</td><td>MTP</td><td>Mejor aprendizaje y decodificación más rápida</td><td>DeepSeek-V3</td></tr>
+<tr><td>Investigación automática</td><td>Agentes que proponen y prueban cambios solos</td><td>Muchas gráficas sueltas = muchos experimentos pequeños en paralelo</td><td>Rondas de «autoresearch» en nanochat; Prime Intellect con el speedrun de nanoGPT</td></tr>
+</tbody></table></div>
+<h3>Cómo hacer buena investigación con poco</h3>
+<ul>
+<li><b>Una sola cosa cada vez:</b> cada experimento cambia un único factor respecto a una receta base.</li>
+<li><b>Bases bien ajustadas:</b> en modded-nanogpt se ha visto que una idea nueva parece mejor solo porque la base estaba mal ajustada. Antes de comparar, afina la base.</li>
+<li><b>Modelos sustitutos:</b> probar en 100–300M lo que luego se usará en 1B, y comprobar en unos pocos casos que lo aprendido se mantiene al crecer.</li>
+<li><b>Evaluación fiable:</b> exámenes con señal temprana, varias formulaciones y varias semillas.</li>
+<li><b>Todo apuntado y publicado:</b> configuración, código, resultados y fallos. Un experimento que no se puede repetir no cuenta.</li>
+</ul>
+<div class="ej"><b>Ejemplo.</b> Una gráfica de 16 GB puede entrenar un modelo de 150M con 3.000 millones de tokens en un día y medio, si rinde 20 TFLOPS reales (6 × 150 millones × 3.000 millones ≈ 2,7 × 10¹⁸ operaciones). Con 200 gráficas así, son unos 130 experimentos al día.</div>
+<h3>Ideas para primeros experimentos</h3>
+<ol>
+<li>AdamW frente a Muon en un modelo de 150M en español.</li>
+<li>Tokenizador propio frente al de un modelo existente: misma pérdida, ¿cuántos menos tokens?</li>
+<li>FineWeb2 en español frente a FineWeb2-HQ: ¿cuánto vale el filtro de calidad?</li>
+<li>Proporción de inglés: 0%, 20%, 40%.</li>
+<li>DiLoCo con 4, 16 y 64 nodos simulados: ¿cuánto se pierde frente a entrenar normal?</li>
+</ol>
+<details><summary>Repaso: ¿por qué hay que ajustar bien la base antes de comparar una idea nueva?</summary><p>Porque con una base mal ajustada cualquier cambio parece una mejora.</p></details>
+<details><summary>Repaso: ¿qué ventaja tiene una comunidad con muchas gráficas pequeñas para investigar?</summary><p>Que puede lanzar muchos experimentos pequeños en paralelo.</p></details>
+<div class="pie"><button class="lei" data-c="r4">Marcar como leído</button><a href="#c18">Siguiente: Laboratorio de infraestructura →</a></div>
+</section>

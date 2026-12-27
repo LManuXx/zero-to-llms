@@ -1,0 +1,4 @@
+saved with 4 processes, files: .metadata, __0_0.distcp, __1_0.distcp, __2_0.distcp, __3_0.distcp
+model fingerprint: e72654ff36c40335
+manifest written by 4 processes, checksums ok = True
+loaded with 2 processes, model fingerprint: e72654ff36c40335, optimizer step = 3

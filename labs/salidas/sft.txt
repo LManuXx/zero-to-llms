@@ -1,0 +1,6 @@
+pretrained, accuracy before SFT: 0.0%
+SFT  100 steps, masked prompt,   accuracy on unseen words 1.3%
+SFT  300 steps, masked prompt,   accuracy on unseen words 76.7%
+SFT  300 steps, loss on everything, accuracy on unseen words 67.3%
+SFT 1000 steps, masked prompt,   accuracy on unseen words 97.7%
+SFT 300 steps from a random model (no pretraining): 96.3%

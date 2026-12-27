@@ -1,0 +1,22 @@
+C = 3e+12 FLOPs
+   D= 48  N=  87792  tokens= 6000640  tokens/param=  68.4  val loss 1.611
+   D= 64  N= 153920  tokens= 3379200  tokens/param=  22.0  val loss 1.670
+   D= 96  N= 341472  tokens= 1503232  tokens/param=   4.4  val loss 1.834
+   D=128  N= 602752  tokens=  843776  tokens/param=   1.4  val loss 1.962
+   D=192  N=1346496  tokens=  372736  tokens/param=   0.3  val loss 2.175
+   best size is at the edge of the range: no optimum fitted
+C = 1e+13 FLOPs
+   D= 48  N=  87792  tokens=20008960  tokens/param= 227.9  val loss 1.411
+   D= 64  N= 153920  tokens=11268096  tokens/param=  73.2  val loss 1.402
+   D= 96  N= 341472  tokens= 5009408  tokens/param=  14.7  val loss 1.456
+   D=128  N= 602752  tokens= 2818048  tokens/param=   4.7  val loss 1.519
+   D=192  N=1346496  tokens= 1253376  tokens/param=   0.9  val loss 1.714
+   fitted optimum N = 139320, about 86 tokens per parameter
+C = 3e+13 FLOPs
+   D= 48  N=  87792  tokens=60035072  tokens/param= 683.8  val loss 1.345
+   D= 64  N= 153920  tokens=33804288  tokens/param= 219.6  val loss 1.314
+   D= 96  N= 341472  tokens=15036416  tokens/param=  44.0  val loss 1.308
+   D=128  N= 602752  tokens= 8462336  tokens/param=  14.0  val loss 1.318
+   D=192  N=1346496  tokens= 3760128  tokens/param=   2.8  val loss 1.378
+   fitted optimum N = 283430, about 62 tokens per parameter
+N_opt grows as C^0.65 between the fitted budgets (Chinchilla: ~0.5)

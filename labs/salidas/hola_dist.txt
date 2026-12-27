@@ -1,0 +1,4 @@
+rank 0/4 local_rank 0 host mi-pc sum=4
+rank 1/4 local_rank 1 host mi-pc sum=4
+rank 2/4 local_rank 0 host mi-pc sum=4
+rank 3/4 local_rank 1 host mi-pc sum=4

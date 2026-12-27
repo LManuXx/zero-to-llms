@@ -1,0 +1,6 @@
+C=1e+19  N=2.62e+08 params  D=6.36e+09 tokens  D/N=24.2  loss=2.930
+C=1e+21  N=2.78e+09 params  D=6.00e+10 tokens  D/N=21.6  loss=2.308
+C=1e+23  N=2.95e+10 params  D=5.65e+11 tokens  D/N=19.2  loss=2.035
+N=3e+09  D=5.6e+10  D/N=   19  loss=2.309
+N=1e+09  D=1.7e+11  D/N=  167  loss=2.341
+N=3e+08  D=5.6e+11  D/N= 1852  loss=2.468

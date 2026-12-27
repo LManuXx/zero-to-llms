@@ -1,0 +1,71 @@
+<section class="cap" id="c16" data-t="16. Entrenar por internet">
+<p class="kicker">Parte III · Infraestructura</p>
+<h2>Entrenar por internet</h2>
+<div class="corto"><b>En pocas palabras</b>La solución para entrenar con conexiones lentas es hablar poco: cada gráfica trabaja sola cientos de pasos y solo de vez en cuando se pone en común, enviando un resumen comprimido.</div>
+<h3>DiLoCo: reunirse menos</h3>
+<p>En vez de ponerse en común en cada paso, cada gráfica trabaja sola durante, por ejemplo, 500 pasos. Luego todas comparten <i>cuánto ha cambiado</i> su modelo, se hace la media y se sigue desde ahí.</p>
+<figure>
+<svg viewBox="0 0 400 220" role="img" aria-label="Comparación: sincronizar en cada paso frente a DiLoCo, que sincroniza cada muchos pasos">
+<text x="10" y="22" class="t b">Normal: hablar en cada paso</text>
+<g class="sk">
+<rect x="10" y="34" width="20" height="16" rx="3"/><rect x="44" y="34" width="20" height="16" rx="3"/><rect x="78" y="34" width="20" height="16" rx="3"/><rect x="112" y="34" width="20" height="16" rx="3"/><rect x="146" y="34" width="20" height="16" rx="3"/><rect x="180" y="34" width="20" height="16" rx="3"/><rect x="214" y="34" width="20" height="16" rx="3"/><rect x="248" y="34" width="20" height="16" rx="3"/><rect x="282" y="34" width="20" height="16" rx="3"/><rect x="316" y="34" width="20" height="16" rx="3"/><rect x="350" y="34" width="20" height="16" rx="3"/>
+</g>
+<g class="pk"><rect x="31" y="34" width="12" height="16"/><rect x="65" y="34" width="12" height="16"/><rect x="99" y="34" width="12" height="16"/><rect x="133" y="34" width="12" height="16"/><rect x="167" y="34" width="12" height="16"/><rect x="201" y="34" width="12" height="16"/><rect x="235" y="34" width="12" height="16"/><rect x="269" y="34" width="12" height="16"/><rect x="303" y="34" width="12" height="16"/><rect x="337" y="34" width="12" height="16"/><rect x="371" y="34" width="12" height="16"/></g>
+<text x="10" y="72" class="s">con internet lento, los tramos rosas serían enormes</text>
+<text x="10" y="110" class="t b">DiLoCo: trabajar solo y hablar de vez en cuando</text>
+<g><rect x="10" y="122" width="160" height="16" rx="3" class="sk"/><rect x="172" y="122" width="22" height="16" class="pk"/><rect x="196" y="122" width="160" height="16" rx="3" class="sk"/><rect x="358" y="122" width="22" height="16" class="pk"/></g>
+<g><rect x="10" y="144" width="160" height="16" rx="3" class="sk" opacity=".75"/><rect x="172" y="144" width="22" height="16" class="pk"/><rect x="196" y="144" width="160" height="16" rx="3" class="sk" opacity=".75"/><rect x="358" y="144" width="22" height="16" class="pk"/></g>
+<g><rect x="10" y="166" width="160" height="16" rx="3" class="sk" opacity=".5"/><rect x="172" y="166" width="22" height="16" class="pk"/><rect x="196" y="166" width="160" height="16" rx="3" class="sk" opacity=".5"/><rect x="358" y="166" width="22" height="16" class="pk"/></g>
+<text x="90" y="210" text-anchor="middle" class="s">500 pasos en solitario</text><text x="290" y="210" text-anchor="middle" class="s">rosa: poner en común</text>
+</svg>
+<figcaption>Azul: entrenar. Rosa: hablar con los demás. Con DiLoCo se habla cientos de veces menos. Cada fila de abajo es una gráfica distinta.</figcaption>
+</figure>
+<div class="ej"><b>Ejemplo.</b> Un grupo de traductores con un libro enorme. Si se llaman después de cada frase, pierden todo el día al teléfono. Si cada uno traduce un capítulo y se reúnen una vez a la semana para unificar el estilo, avanzan muchísimo más.</div>
+<p>Los pasos, uno a uno:</p>
+<ol>
+<li>Todas las gráficas empiezan con el mismo modelo.</li>
+<li>Cada una entrena sola unos cientos de pasos, con sus propios datos.</li>
+<li>Cada una calcula cuánto ha cambiado su modelo. Eso se llama <b>pseudo-gradiente</b>.</li>
+<li>Se hace la media de todos los cambios y se aplica al modelo común, con un poco de inercia.</li>
+<li>Todas reciben el nuevo modelo común y vuelta a empezar.</li>
+</ol>
+<pre><code># DiLoCo en pseudocódigo
+comun = modelo_inicial()
+while True:
+    mio = copia(comun)
+    for _ in range(500):                    # 500 pasos sin hablar con nadie
+        mio = paso_de_entrenamiento(mio, mis_datos())
+    cambio = comun - mio                    # el pseudo-gradiente
+    media = media_de_todos(cambio)          # la única vez que se habla
+    comun = aplicar_con_inercia(comun, media)</code></pre>
+<p>Prime Intellect entrenó así un modelo de 10.000 millones con gráficas repartidas por varios países.</p>
+<h3>Mandar menos: comprimir</h3>
+<p>Además de hablar menos, se puede mandar menos en cada conversación:</p>
+<ul>
+<li><b>Menos bits:</b> mandar cada número con 4 u 8 bits en vez de 16.</li>
+<li><b>Solo lo importante:</b> mandar solo el 1–3% de cambios más grandes, con su posición.</li>
+<li><b>No olvidar lo que no se mandó:</b> lo que se queda fuera se guarda y se suma a la siguiente vez. Así no se pierde nada a la larga. Se llama <b>error feedback</b>.</li>
+</ul>
+<p><b>SparseLoCo</b> junta todo esto y comprime más de 100 veces. Se ha usado para entrenar un modelo de 72.000 millones con participantes de todo el mundo.</p>
+<div class="ej"><b>Ejemplo.</b> Mandar solo lo importante es la misma idea que JPEG o MP3: quedarte con lo que más pesa y tirar el detalle que apenas se nota.</div><h3>Los problemas de verdad</h3>
+<ul>
+<li><b>Gente que entra y sale:</b> alguien apaga el ordenador, se va la luz, se corta la red. El sistema tiene que seguir sin esa gráfica y dejar que se reincorpore.</li>
+<li><b>Gráficas distintas:</b> una 5080 hace muchos más pasos que una 4060 en el mismo tiempo. O se da más trabajo a la rápida, o todos esperan a la lenta.</li>
+<li><b>Tramposos o averías:</b> una gráfica puede mandar basura, por error o a propósito, y estropear el modelo. Se usan listas de participantes de confianza, se repite trabajo al azar para comprobarlo o se mide si lo que manda cada uno mejora de verdad el modelo.</li>
+<li><b>Modelos que no caben:</b> si el modelo no cabe en una gráfica de casa, hay que repartirlo por capas entre varias, y todo se complica.</li>
+</ul>
+<h3>Quién lo ha conseguido ya</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Proyecto</th><th>Tamaño</th><th>Texto leído</th><th>Gráficas</th></tr></thead>
+<tbody>
+<tr><td>INTELLECT-1 (2024)</td><td>10.000 M</td><td>1 billón</td><td>De centro de datos, en varios países</td></tr>
+<tr><td>INTELLECT-2 (2025)</td><td>32.000 M</td><td>Fase de RL</td><td>Variadas, repartidas</td></tr>
+<tr><td>Consilience (Nous)</td><td>40.000 M</td><td>—</td><td>Red Psyche</td></tr>
+<tr><td>Covenant-72B (2026)</td><td>72.000 M</td><td>~1,1 billones</td><td>De centro de datos</td></tr>
+<tr><td>Pluralis-8B (2026)</td><td>8.600 M</td><td>500.000 M</td><td>330 nodos, sobre todo gráficas de casa</td></tr>
+</tbody></table></div>
+<details><summary>Repaso: explica DiLoCo en una frase.</summary><p>Cada gráfica entrena sola cientos de pasos y solo entonces se ponen en común los cambios.</p></details>
+<details><summary>Repaso: ¿para qué sirve el error feedback?</summary><p>Para no perder lo que no se envía al comprimir: se guarda y se suma al siguiente envío.</p></details>
+<details><summary>Repaso: ¿qué limita más en casa, la potencia o la conexión?</summary><p>La conexión de subida y la memoria de la gráfica, mucho más que la potencia.</p></details>
+<div class="pie"><button class="lei" data-c="c16">Marcar como leído</button><a href="#i5">Siguiente: La cola de tareas →</a></div>
+</section>

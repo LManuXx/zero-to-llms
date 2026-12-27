@@ -1,0 +1,10 @@
+step   0 loss  25.8496 grad norm   7.15
+step  50 loss   0.1138 grad norm   0.99
+step 100 loss   0.0299 grad norm   0.48
+step 150 loss   0.0198 grad norm   0.39
+skipped step 120 (loss 2.08e+09)
+skipped step 160 (loss nan)
+final loss 0.0134, all weights finite = True
+    8 GPUs, each failing once every 5 years on average -> one failure every 5475.0 h
+ 1024 GPUs, each failing once every 5 years on average -> one failure every   42.8 h
+16384 GPUs, each failing once every 5 years on average -> one failure every    2.7 h

@@ -1,0 +1,50 @@
+<section class="cap" id="r1" data-t="26. Frameworks de entrenamiento">
+<p class="kicker">Parte V · Investigación y entrenamiento</p>
+<h2>Frameworks de entrenamiento</h2>
+<div class="corto"><b>En pocas palabras</b>Hay una escalera de herramientas: desde repositorios de pocos cientos de líneas para aprender, hasta plataformas para miles de gráficas. Cada una sirve para algo distinto, según lo que quieras hacer.</div>
+<figure>
+<svg viewBox="0 0 400 230" role="img" aria-label="Escalera de frameworks de entrenamiento de más sencillo a más complejo">
+<g>
+<rect x="10" y="170" width="90" height="44" rx="8" class="sk" opacity=".55"/>
+<rect x="105" y="130" width="90" height="84" rx="8" class="sk" opacity=".75"/>
+<rect x="200" y="90" width="90" height="124" rx="8" class="sk"/>
+<rect x="295" y="40" width="95" height="174" rx="8" class="pk"/>
+</g>
+<g class="t b" text-anchor="middle" style="fill:var(--bg)">
+<text x="55" y="190">micrograd</text><text x="55" y="206" class="s b" style="fill:var(--bg)">autograd</text>
+<text x="150" y="152">nanochat</text><text x="150" y="170" class="s b" style="fill:var(--bg)">todo el ciclo</text>
+<text x="245" y="112">nanotron</text><text x="245" y="130">torchtitan</text><text x="245" y="148">OLMo-core</text>
+<text x="342" y="64">Megatron</text><text x="342" y="82" class="s b" style="fill:var(--bg)">miles de GPUs</text>
+</g>
+<text x="200" y="228" text-anchor="middle" class="s">más sencillo ← → más potente y más complejo</text>
+</svg>
+<figcaption>Cuanto más a la derecha, más escala y más cosas que entender.</figcaption>
+</figure>
+<div class="tw"><table class="stack">
+<thead><tr><th>Repositorio</th><th>Qué es</th><th>Cuándo encaja</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></td><td>Un GPT en unos cientos de líneas. Su autor lo declaró obsoleto en noviembre de 2025 y remite a nanochat</td><td>Solo como lectura histórica</td></tr>
+<tr><td><a href="https://github.com/karpathy/nanochat">nanochat</a></td><td>Todo el ciclo en unas 8.000 líneas: tokenizador, preentrenamiento, ajuste, RL opcional e interfaz de chat. Publicado por Karpathy en octubre de 2025</td><td>El mejor punto de partida para aprender y para tener una referencia con la que comparar. Alguien lo ha entrenado en una sola RTX 5070 Ti en unos 13 días</td></tr>
+<tr><td><a href="https://github.com/KellerJordan/modded-nanogpt">modded-nanogpt</a></td><td>Competición para entrenar un GPT-2 pequeño lo más rápido posible</td><td>Aquí nació el optimizador Muon. Un catálogo vivo de trucos que funcionan</td></tr>
+<tr><td><a href="https://github.com/huggingface/nanotron">nanotron</a></td><td>El framework de Hugging Face para preentrenar</td><td>Con él se hizo SmolLM3, y sus configuraciones son públicas</td></tr>
+<tr><td><a href="https://github.com/pytorch/torchtitan">torchtitan</a></td><td>Plataforma de PyTorch para entrenar a gran escala con todos los tipos de paralelismo, FP8 y checkpoints distribuidos</td><td>Código limpio y nativo de PyTorch; buena base para añadir cosas propias</td></tr>
+<tr><td><a href="https://github.com/allenai/OLMo-core">OLMo-core</a></td><td>El código de preentrenamiento de los modelos Olmo de Ai2</td><td>Todo abierto: código, datos y registros</td></tr>
+<tr><td><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a></td><td>El framework de NVIDIA para miles de gráficas</td><td>Excesivo para proyectos pequeños, pero muchas ideas salen de aquí</td></tr>
+</tbody></table></div>
+<h3>Y para entrenar por internet</h3>
+<ul>
+<li><b>PCCL</b> (Prime Intellect): librería de comunicación tolerante a caídas, útil como base para DiLoCo.</li>
+<li><b>Psyche</b> (Nous Research): red completa para entrenar con hardware mezclado.</li>
+<li><b>Hivemind:</b> la librería veterana para entrenar con voluntarios.</li>
+</ul>
+<h3>Cómo elegir</h3>
+<ol>
+<li><b>Para aprender:</b> nanochat, que también funciona en CPU con un modelo diminuto.</li>
+<li><b>Para los experimentos pequeños:</b> nanochat o un fork propio. Es corto, se entiende entero y es fácil de cambiar.</li>
+<li><b>Para entrenamientos grandes:</b> torchtitan, nanotron u OLMo-core en un clúster; por internet, una capa de DiLoCo encima o Psyche.</li>
+</ol>
+<div class="nota"><b>Importante.</b> No hay un framework mejor para todo. Uno sencillo se entiende y se cambia rápido; uno potente escala más, pero cuesta más dominarlo.</div>
+<details><summary>Repaso: ¿qué cubre nanochat que no cubre nanoGPT?</summary><p>Todo el ciclo: tokenizador, ajuste fino, RL opcional y una interfaz para chatear, no solo el preentrenamiento.</p></details>
+<details><summary>Repaso: ¿dónde nació el optimizador Muon?</summary><p>En la competición modded-nanogpt.</p></details>
+<div class="pie"><button class="lei" data-c="r1">Marcar como leído</button><a href="#r2">Siguiente: Recetas abiertas que copiar →</a></div>
+</section>

@@ -1,0 +1,70 @@
+<section class="cap" id="en-i5" data-t="17. The task queue">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>The task queue</h2>
+<div class="corto"><b>In a nutshell</b>Separate work is distributed like SETI@home: the coordinator has a list of tasks, each node takes one "on loan" for a while, does it and returns it. If it doesn't come back in time, it goes to someone else.</div>
+<h3>How it works</h3>
+<figure>
+<svg aria-label="Task states: pending, leased, delivered and verified, with expiry and retry" role="img" viewBox="0 0 400 250">
+<g text-anchor="middle">
+<rect class="bx" height="44" rx="10" width="100" x="10" y="30"></rect><text class="t b" x="60" y="57">pending</text>
+<rect class="sk" height="44" rx="10" width="100" x="150" y="30"></rect><text class="t b" style="fill:var(--bg)" x="200" y="57">leased</text>
+<rect class="sk" height="44" opacity=".75" rx="10" width="100" x="290" y="30"></rect><text class="t b" style="fill:var(--bg)" x="340" y="57">delivered</text>
+<rect class="pk" height="44" rx="10" width="100" x="290" y="170"></rect><text class="t b" style="fill:var(--bg)" x="340" y="197">verified</text>
+<rect class="bx" height="44" rx="10" width="100" x="150" y="170"></rect><text class="t b" x="200" y="197">rejected</text>
+</g>
+<path class="ls" d="M112 46h34" marker-end="url(#a)"></path><text class="s" text-anchor="middle" x="130" y="24">requested</text>
+<path class="ls" d="M252 46h34" marker-end="url(#a)"></path><text class="s" text-anchor="middle" x="270" y="24">uploaded</text>
+<path class="ls" d="M340 76v90" marker-end="url(#a)"></path>
+<path class="lp" d="M200 76 C 200 130, 80 130, 64 80" marker-end="url(#ap)"></path><text class="s" text-anchor="middle" x="125" y="146">expires or fails</text><text class="s" text-anchor="middle" x="125" y="162">→ back to the queue</text>
+<path class="lp" d="M320 76 C 300 130, 260 140, 246 168" marker-end="url(#ap)"></path><text class="s" text-anchor="middle" x="270" y="232">doesn't match another node</text>
+</svg>
+<figcaption>The life cycle of a task. Nothing is lost: whatever doesn't come back goes back into the queue.</figcaption>
+</figure>
+<ol>
+<li>The coordinator has a task table: "clean shard 4,812", "compute what the teacher would say for shard 77", "run exam X on checkpoint 12,000"…</li>
+<li>A node asks for work, saying what it can do (free memory, card type).</li>
+<li>The coordinator <b>leases</b> it a suitable task, with a deadline: say, 30 minutes.</li>
+<li>While it works, the node sends an "I'm still alive" message now and then (<b>heartbeat</b>). If it stops sending them or misses the deadline, the task goes back to the queue.</li>
+<li>When done, it uploads the result to storage and notifies the coordinator.</li>
+<li>Some tasks are checked (see below) before being accepted.</li>
+</ol>
+<p>It's the same idea as a watchdog timer: if it doesn't get a signal in time, it treats the work as lost and recovers it.</p><h3>Golden rules</h3>
+<ul>
+<li><b>Idempotent tasks:</b> doing the same task twice gives the same result and breaks nothing. So if two nodes do it by mistake, no harm done.</li>
+<li><b>Content-addressed results:</b> each result is stored with its fingerprint (for example, SHA-256). That way any corruption is detected and nothing is ever overwritten by accident.</li>
+<li><b>Small tasks:</b> minutes, not hours. If a node drops out, little is lost.</li>
+<li><b>Limited retries:</b> if a task fails three times on different nodes, the problem is probably the task, not the nodes. It's set aside for review.</li>
+</ul>
+<h3>Checking without trusting</h3>
+<ul>
+<li><b>Random redundancy:</b> a percentage of tasks is given to two nodes. If the results don't match, you check which one is wrong.</li>
+<li><b>With a tolerance:</b> since two different cards don't give bit-for-bit identical results (chapter [[i3]]), comparisons allow a small margin.</li>
+<li><b>Reputation:</b> nodes that fail checks get less work, or none.</li>
+</ul>
+<h3>A node in 25 lines</h3>
+<pre><code>import time, hashlib, requests   # simplified sketch
+
+COORD = "https://coordinator.example"
+profile = {"vram_gb": 8, "gpu": "RTX 4060", "version": "1.4.2"}
+
+while True:
+    r = requests.post(f"{COORD}/tasks/request", json=profile, timeout=30)
+    if r.status_code == 204:          # no work for me
+        time.sleep(60); continue
+    task = r.json()                   # {"id", "type", "input", "deadline_s"}
+    try:
+        result = run(task, heartbeat=lambda: requests.post(
+            f"{COORD}/tasks/{task['id']}/heartbeat", timeout=10))
+        digest = hashlib.sha256(result).hexdigest()
+        upload_to_storage(digest, result)
+        requests.post(f"{COORD}/tasks/{task['id']}/done",
+                      json={"digest": digest}, timeout=30)
+    except Exception as e:
+        requests.post(f"{COORD}/tasks/{task['id']}/failed",
+                      json={"error": str(e)[:500]}, timeout=30)</code></pre>
+<h3>No need to start from scratch</h3>
+<p><b>BOINC</b>, the system behind many volunteer science projects, has been solving exactly this problem for two decades. There are also generic task queues (Celery, Redis, PostgreSQL-based queues). They may be enough as they are, or serve as inspiration for something custom.</p>
+<details><summary>Review: what happens if a node switches off in the middle of a task?</summary><p>It stops sending heartbeats, the lease expires and the task goes back into the queue for another node.</p></details>
+<details><summary>Review: why should tasks be idempotent?</summary><p>Because then doing the same task twice (through a retry or a mistake) breaks nothing.</p></details>
+<div class="pie"><button class="lei" data-c="i5">Mark as read</button><a href="#en-i6">Next: Data at scale →</a></div>
+</section>

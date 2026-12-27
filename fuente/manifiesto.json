@@ -1,0 +1,479 @@
+[
+ {
+  "archivo": "index.html",
+  "dir": "general",
+  "prefijo": "",
+  "es": "De cero a LLMs",
+  "en": "From Zero to LLMs",
+  "corto_es": "Base",
+  "corto_en": "Core",
+  "desc": "Libro abierto y bilingüe para aprender modelos de lenguaje desde cero, con tres especializaciones: infraestructura, datos y evaluación, y research y training.",
+  "partes": [
+   {
+    "es": "Parte I · Bases",
+    "en": "Part I · Foundations",
+    "caps": [
+     {
+      "id": "c0",
+      "es": "Cómo usar este libro",
+      "en": "How to use this book"
+     },
+     {
+      "id": "historia",
+      "es": "Una historia breve",
+      "en": "A brief history"
+     },
+     {
+      "id": "c1",
+      "es": "Qué es que una máquina aprenda",
+      "en": "What it means for a machine to learn"
+     },
+     {
+      "id": "c2",
+      "es": "Las matemáticas justas",
+      "en": "Just enough math"
+     },
+     {
+      "id": "c3",
+      "es": "Redes neuronales y backprop",
+      "en": "Neural networks and backprop"
+     },
+     {
+      "id": "c4",
+      "es": "Entrenar de verdad",
+      "en": "Training for real"
+     }
+    ]
+   },
+   {
+    "es": "Parte II · Cómo funciona un LLM",
+    "en": "Part II · How an LLM works",
+    "caps": [
+     {
+      "id": "c6",
+      "es": "Tokens y embeddings",
+      "en": "Tokens and embeddings"
+     },
+     {
+      "id": "c7",
+      "es": "Qué es un modelo de lenguaje",
+      "en": "What a language model is"
+     },
+     {
+      "id": "c8",
+      "es": "El Transformer por dentro",
+      "en": "Inside the Transformer"
+     },
+     {
+      "id": "c9",
+      "es": "Variantes de arquitectura",
+      "en": "Architecture variants"
+     },
+     {
+      "id": "m1",
+      "es": "La vida de un modelo",
+      "en": "The life of a model"
+     },
+     {
+      "id": "escala",
+      "es": "Leyes de escala",
+      "en": "Scaling laws"
+     },
+     {
+      "id": "razon",
+      "es": "Razonamiento y multimodalidad",
+      "en": "Reasoning and multimodality"
+     },
+     {
+      "id": "c17",
+      "es": "Inferencia y edge",
+      "en": "Inference and edge devices"
+     }
+    ]
+   },
+   {
+    "es": "Parte III · Usar LLMs",
+    "en": "Part III · Using LLMs",
+    "caps": [
+     {
+      "id": "prompt",
+      "es": "Escribir buenos prompts",
+      "en": "Writing good prompts"
+     },
+     {
+      "id": "rag",
+      "es": "RAG: responder con tus documentos",
+      "en": "RAG: answering from your documents"
+     },
+     {
+      "id": "agentes",
+      "es": "Herramientas y agentes",
+      "en": "Tools and agents"
+     }
+    ]
+   },
+   {
+    "es": "Parte IV · Ajustar un modelo",
+    "en": "Part IV · Fine-tuning a model",
+    "caps": [
+     {
+      "id": "lora",
+      "es": "Ajustar con LoRA",
+      "en": "Fine-tuning with LoRA"
+     },
+     {
+      "id": "pref",
+      "es": "Preferencias y refuerzo: RLHF, DPO y GRPO",
+      "en": "Preferences and reinforcement: RLHF, DPO and GRPO"
+     }
+    ]
+   },
+   {
+    "es": "Parte V · Límites",
+    "en": "Part V · Limits",
+    "caps": [
+     {
+      "id": "riesgos",
+      "es": "Límites y riesgos",
+      "en": "Limits and risks"
+     },
+     {
+      "id": "interp",
+      "es": "Mirar dentro: interpretabilidad",
+      "en": "Looking inside: interpretability"
+     }
+    ]
+   },
+   {
+    "es": "Parte VI · Práctica y consulta",
+    "en": "Part VI · Practice and reference",
+    "caps": [
+     {
+      "id": "blabs",
+      "es": "Laboratorios de la base",
+      "en": "Core labs"
+     },
+     {
+      "id": "c20",
+      "es": "Glosario",
+      "en": "Glossary"
+     },
+     {
+      "id": "c21",
+      "es": "Recursos para seguir",
+      "en": "Resources to keep going"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "archivo": "infraestructura.html",
+  "dir": "infra",
+  "prefijo": "I",
+  "es": "Infraestructura",
+  "en": "Infrastructure",
+  "corto_es": "Infraestructura",
+  "corto_en": "Infrastructure",
+  "desc": "Especialización en infraestructura para LLMs: GPU, redes, paralelismo, clústeres, checkpoints, fallos, inferencia y RL.",
+  "partes": [
+   {
+    "es": "Primer contacto",
+    "en": "First contact",
+    "caps": [
+     {
+      "id": "c5",
+      "es": "La GPU por dentro: números y memoria",
+      "en": "Inside the GPU: numbers and memory"
+     },
+     {
+      "id": "i3",
+      "es": "El entorno de software",
+      "en": "The software environment"
+     },
+     {
+      "id": "c15",
+      "es": "Entrenar en un clúster",
+      "en": "Training on a cluster"
+     }
+    ]
+   },
+   {
+    "es": "A fondo",
+    "en": "In depth",
+    "caps": [
+     {
+      "id": "xgpu",
+      "es": "La GPU a fondo",
+      "en": "The GPU in depth"
+     },
+     {
+      "id": "xred",
+      "es": "Redes y comunicaciones colectivas",
+      "en": "Networks and collective communication"
+     },
+     {
+      "id": "xpar",
+      "es": "Paralelismo",
+      "en": "Parallelism"
+     },
+     {
+      "id": "xclu",
+      "es": "Clústeres: Slurm y Kubernetes",
+      "en": "Clusters: Slurm and Kubernetes"
+     },
+     {
+      "id": "xalm",
+      "es": "Almacenamiento y checkpoints",
+      "en": "Storage and checkpoints"
+     },
+     {
+      "id": "xfal",
+      "es": "Fallos, observabilidad y costes",
+      "en": "Failures, observability and cost"
+     },
+     {
+      "id": "xinf",
+      "es": "Servir modelos",
+      "en": "Serving models"
+     },
+     {
+      "id": "xrl",
+      "es": "Infraestructura para RL",
+      "en": "Infrastructure for RL"
+     }
+    ]
+   },
+   {
+    "es": "Opcional · Entrenar entre muchas casas",
+    "en": "Optional · Training across many homes",
+    "caps": [
+     {
+      "id": "i1",
+      "es": "El mapa de la infraestructura",
+      "en": "The infrastructure map"
+     },
+     {
+      "id": "i2",
+      "es": "El nodo: una gráfica en casa de alguien",
+      "en": "The node: a graphics card in someone's home"
+     },
+     {
+      "id": "i4",
+      "es": "La red: mover gigas desde casa",
+      "en": "The network: moving gigabytes from home"
+     },
+     {
+      "id": "c16",
+      "es": "Entrenar por internet",
+      "en": "Training over the internet"
+     },
+     {
+      "id": "i5",
+      "es": "La cola de tareas",
+      "en": "The task queue"
+     },
+     {
+      "id": "i7",
+      "es": "Checkpoints y reparto de pesos",
+      "en": "Checkpoints and distributing weights"
+     },
+     {
+      "id": "i8",
+      "es": "Monitorización: ver qué pasa",
+      "en": "Monitoring: seeing what's going on"
+     },
+     {
+      "id": "i9",
+      "es": "Seguridad y confianza",
+      "en": "Security and trust"
+     },
+     {
+      "id": "c18",
+      "es": "Laboratorio de infraestructura",
+      "en": "Infrastructure lab"
+     },
+     {
+      "id": "c19",
+      "es": "Cómo se organizan los equipos",
+      "en": "How the teams are organized"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "archivo": "datos-evals.html",
+  "dir": "datos",
+  "prefijo": "D",
+  "es": "Datos y evaluación",
+  "en": "Data and evaluation",
+  "corto_es": "Datos y evals",
+  "corto_en": "Data and evals",
+  "desc": "Especialización en datos y evaluación de LLMs: filtrado, deduplicación, mezclas, sintéticos, tokenizadores, estadística, jueces y agentes.",
+  "partes": [
+   {
+    "es": "Primer contacto",
+    "en": "First contact",
+    "caps": [
+     {
+      "id": "i6",
+      "es": "Datos a escala",
+      "en": "Data at scale"
+     },
+     {
+      "id": "d1",
+      "es": "Datos en español: de dónde salen",
+      "en": "Spanish data: where it comes from"
+     },
+     {
+      "id": "d2",
+      "es": "Herramientas para preparar datos",
+      "en": "Tools for preparing data"
+     },
+     {
+      "id": "d3",
+      "es": "Evaluar en la práctica",
+      "en": "Evaluation in practice"
+     }
+    ]
+   },
+   {
+    "es": "Datos a fondo",
+    "en": "Data in depth",
+    "caps": [
+     {
+      "id": "yfil",
+      "es": "Extracción y filtrado web",
+      "en": "Web extraction and filtering"
+     },
+     {
+      "id": "yded",
+      "es": "Deduplicación a escala",
+      "en": "Deduplication at scale"
+     },
+     {
+      "id": "ycal",
+      "es": "Clasificadores de calidad y mezclas",
+      "en": "Quality classifiers and mixtures"
+     },
+     {
+      "id": "ysin",
+      "es": "Datos sintéticos y reescritura",
+      "en": "Synthetic data and rephrasing"
+     },
+     {
+      "id": "ytok",
+      "es": "Tokenizadores a fondo",
+      "en": "Tokenizers in depth"
+     }
+    ]
+   },
+   {
+    "es": "Evaluación a fondo",
+    "en": "Evaluation in depth",
+    "caps": [
+     {
+      "id": "yest",
+      "es": "Diseñar benchmarks: estadística",
+      "en": "Designing benchmarks: statistics"
+     },
+     {
+      "id": "yjue",
+      "es": "Jueces LLM y sus sesgos",
+      "en": "LLM judges and their biases"
+     },
+     {
+      "id": "yage",
+      "es": "Evaluar agentes y detectar contaminación",
+      "en": "Evaluating agents and detecting contamination"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "archivo": "research.html",
+  "dir": "research",
+  "prefijo": "R",
+  "es": "Research y training",
+  "en": "Research and training",
+  "corto_es": "Research",
+  "corto_en": "Research",
+  "desc": "Especialización en investigación y entrenamiento de LLMs: escala, ablaciones, arquitecturas, optimizadores, preentrenamiento, post-entrenamiento y RL.",
+  "partes": [
+   {
+    "es": "Primer contacto",
+    "en": "First contact",
+    "caps": [
+     {
+      "id": "r1",
+      "es": "Frameworks de entrenamiento",
+      "en": "Training frameworks"
+     },
+     {
+      "id": "r2",
+      "es": "Recetas abiertas que copiar",
+      "en": "Open recipes to copy"
+     },
+     {
+      "id": "r3",
+      "es": "Post-entrenamiento con herramientas actuales",
+      "en": "Post-training with today's tools"
+     },
+     {
+      "id": "r4",
+      "es": "Líneas de investigación abiertas",
+      "en": "Open research directions"
+     }
+    ]
+   },
+   {
+    "es": "A fondo",
+    "en": "In depth",
+    "caps": [
+     {
+      "id": "zesc",
+      "es": "Leyes de escala y presupuesto",
+      "en": "Scaling laws and budgets"
+     },
+     {
+      "id": "zabl",
+      "es": "Diseñar ablaciones fiables",
+      "en": "Designing reliable ablations"
+     },
+     {
+      "id": "zarq",
+      "es": "Arquitecturas: MoE y atención",
+      "en": "Architectures: MoE and attention"
+     },
+     {
+      "id": "zopt",
+      "es": "Optimizadores: de AdamW a Muon",
+      "en": "Optimizers: from AdamW to Muon"
+     },
+     {
+      "id": "zpre",
+      "es": "Preentrenar y diagnosticar",
+      "en": "Pretraining and diagnosis"
+     },
+     {
+      "id": "zpos",
+      "es": "SFT, preferencias y destilación",
+      "en": "SFT, preferences and distillation"
+     },
+     {
+      "id": "zrl",
+      "es": "RL y modelos de razonamiento",
+      "en": "RL and reasoning models"
+     },
+     {
+      "id": "zpap",
+      "es": "Leer y reproducir un paper",
+      "en": "Reading and reproducing a paper"
+     }
+    ]
+   }
+  ]
+ }
+]

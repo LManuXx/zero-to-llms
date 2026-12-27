@@ -1,0 +1,51 @@
+<section class="cap" id="m1" data-t="9. La vida de un modelo, vista desde la infraestructura">
+<p class="kicker">Parte II · Lo mínimo de LLMs</p>
+<h2>La vida de un modelo, vista desde la infraestructura</h2>
+<div class="corto"><b>En pocas palabras</b>Un modelo pasa por cuatro fases: preparar datos, preentrenar, post-entrenar y evaluar. Cada una le pide cosas muy distintas a la infraestructura, y solo una necesita que las gráficas estén sincronizadas.</div>
+<figure>
+<svg viewBox="0 0 400 250" role="img" aria-label="Fases de la vida de un modelo y lo que pide cada una a la infraestructura">
+<g text-anchor="middle">
+<rect x="5" y="20" width="90" height="50" rx="10" class="sk" opacity=".75"/><text x="50" y="50" class="t b" style="fill:var(--bg)">datos</text>
+<path d="M97 45h6" class="ls" marker-end="url(#a)"/>
+<rect x="105" y="20" width="90" height="50" rx="10" class="pk"/><text x="150" y="42" class="t b" style="fill:var(--bg)">pre-</text><text x="150" y="60" class="t b" style="fill:var(--bg)">entrenar</text>
+<path d="M197 45h6" class="ls" marker-end="url(#a)"/>
+<rect x="205" y="20" width="90" height="50" rx="10" class="sk"/><text x="250" y="42" class="t b" style="fill:var(--bg)">post-</text><text x="250" y="60" class="t b" style="fill:var(--bg)">entrenar</text>
+<path d="M297 45h6" class="ls" marker-end="url(#a)"/>
+<rect x="305" y="20" width="90" height="50" rx="10" class="sk" opacity=".75"/><text x="350" y="50" class="t b" style="fill:var(--bg)">evaluar</text>
+</g>
+<g class="s" text-anchor="middle">
+<text x="50" y="100">tareas sueltas</text><text x="50" y="118">mucho disco</text><text x="50" y="136">CPU y GPU</text><text x="50" y="154">cualquier GPU</text>
+<text x="150" y="100" class="pk b">sincronizado</text><text x="150" y="118">mucha red</text><text x="150" y="136">GPUs de 16 GB+</text><text x="150" y="154">semanas</text>
+<text x="250" y="100">mezcla:</text><text x="250" y="118">generar suelto</text><text x="250" y="136">+ entrenar</text><text x="250" y="154">sincronizado</text>
+<text x="350" y="100">tareas sueltas</text><text x="350" y="118">poca red</text><text x="350" y="136">cualquier GPU</text><text x="350" y="154">horas</text>
+</g>
+<rect x="5" y="180" width="390" height="56" rx="10" class="bx"/>
+<text x="200" y="204" text-anchor="middle" class="t">solo el preentrenamiento exige que todas</text><text x="200" y="224" text-anchor="middle" class="t">las gráficas trabajen al compás</text>
+</svg>
+<figcaption>Casi todo el trabajo se puede repartir como tareas independientes. Solo una parte necesita coordinación fina.</figcaption>
+</figure>
+<h3>1. Preparar datos</h3>
+<p>Se descarga una parte enorme de internet, se limpia, se quitan repetidos, se filtra por calidad y se trocea en tokens. Cada documento se procesa por separado, así que se reparte sin problema. Lo que más pide es disco y ancho de banda de descarga. Lo verás a fondo en el capítulo [[i6]].</p>
+<h3>2. Preentrenar</h3>
+<p>El modelo lee billones de tokens intentando adivinar el siguiente. Es la fase cara: se lleva casi todo el cómputo. Y es la única en que todas las gráficas tienen que ponerse de acuerdo cada cierto tiempo, porque todas entrenan <i>el mismo</i> modelo.</p>
+<p>La cuenta que hay que saberse de memoria:</p>
+<div class="f">operaciones ≈ 6 × parámetros × tokens</div>
+<p>Los modelos pequeños actuales leen muchísimo: SmolLM3 (3.000 millones de parámetros) leyó 11 billones de tokens; LFM2.5-350M, 28 billones. Con gráficas de casa se puede leer bastante menos. Por eso la calidad de los datos importa tanto.</p>
+<p>Se hace por etapas: primero mucho texto general, luego una fase con los mejores datos (código, matemáticas, textos muy buenos) y al final textos largos para ampliar la memoria del modelo.</p>
+<h3>3. Post-entrenar</h3>
+<p>Convierte el modelo, que solo sabe continuar textos, en un asistente. Tiene tres partes típicas:</p>
+<ul>
+<li><b>Ejemplos (SFT):</b> miles de conversaciones de muestra. Es un entrenamiento normal, pero corto.</li>
+<li><b>Preferencias (DPO):</b> parejas de respuestas y cuál es mejor.</li>
+<li><b>Práctica con premios (RL):</b> el modelo intenta resolver problemas cuya respuesta se puede comprobar (matemáticas, código) y se refuerza lo que acierta. Aquí la mayor parte del trabajo es <i>generar</i> intentos, y eso sí se puede repartir como tareas sueltas.</li>
+</ul>
+<h3>Destilación: el atajo</h3>
+<p>Un modelo grande (profesor) enseña a uno pequeño (alumno). En vez de darle solo la palabra correcta, le pasa las probabilidades de todas las opciones. El alumno aprende mucho más por cada token. Así se hacen casi todos los modelos pequeños buenos de hoy.</p>
+<p>Para la infraestructura significa dos cosas: calcular lo que diría el profesor es trabajo suelto (bueno para gráficas pequeñas), pero guardarlo ocupa muchísimo. Las 32 opciones más probables por token son unos 200 bytes. Para un billón de tokens, unos 200 TB.</p>
+<h3>4. Evaluar</h3>
+<p>Se pasan baterías de exámenes (preguntas tipo test, problemas de matemáticas, código) para ver si el modelo mejora. Cada examen es independiente, así que se reparte bien. Se hace muchas veces durante el entrenamiento, con los checkpoints intermedios.</p>
+<div class="nota"><b>Importante para la infraestructura.</b> Hay dos tipos de trabajo muy distintos. El <b>trabajo suelto</b> (datos, profesor, generación, exámenes) se reparte como en SETI@home: cada nodo hace su tarea y la devuelve. El <b>trabajo sincronizado</b> (entrenar el modelo) necesita que todos se pongan de acuerdo. Son dos sistemas distintos, y conviene construirlos por separado.</div>
+<details><summary>Repaso: ¿qué fase necesita que las gráficas estén sincronizadas?</summary><p>El entrenamiento del modelo (sobre todo el preentrenamiento). El resto se puede repartir como tareas independientes.</p></details>
+<details><summary>Repaso: ¿cuántas operaciones cuesta entrenar 1.000 millones de parámetros con un billón de tokens?</summary><p>6 × 10⁹ × 10¹² = 6 × 10²¹.</p></details>
+<div class="pie"><button class="lei" data-c="m1">Marcar como leído</button><a href="#i1">Siguiente: El mapa de la infraestructura →</a></div>
+</section>

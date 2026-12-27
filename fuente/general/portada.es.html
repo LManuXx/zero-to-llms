@@ -1,0 +1,40 @@
+<section id="portada" class="portada">
+<h1>De cero a LLMs</h1>
+<p class="sub">Cómo funcionan los modelos tipo ChatGPT, cómo se entrenan, con qué datos y sobre qué máquinas. En sencillo y con dibujos.</p>
+<div class="flujo-caja" tabindex="0"><svg class="flujo" viewBox="0 0 800 300" role="img" aria-label="Esquema: texto, tokens, embeddings, bloques Transformer y probabilidades del siguiente token">
+<defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#4f9fd6"/></linearGradient></defs>
+<g font-family="Hanken Grotesk,sans-serif" font-size="15" fill="#eaf3fb">
+<rect x="10" y="110" width="120" height="70" rx="10" fill="#0e2d4d" stroke="#1f456b"/>
+<text x="70" y="140" text-anchor="middle">"El gato se</text><text x="70" y="160" text-anchor="middle">sentó en la"</text>
+<text x="70" y="205" text-anchor="middle" fill="#a9c3dc" font-size="13">texto</text>
+<path d="M135 145h25" stroke="#8fd3ff" stroke-width="2" marker-end="url(#ar)"/>
+<g fill="#0e2d4d" stroke="#8fd3ff"><rect x="165" y="95" width="56" height="26" rx="6"/><rect x="165" y="127" width="56" height="26" rx="6"/><rect x="165" y="159" width="56" height="26" rx="6"/><rect x="165" y="191" width="56" height="26" rx="6"/></g>
+<g font-size="13" text-anchor="middle"><text x="193" y="113">El</text><text x="193" y="145">␣gato</text><text x="193" y="177">␣se</text><text x="193" y="209">…</text></g>
+<text x="193" y="240" text-anchor="middle" fill="#a9c3dc" font-size="13">tokens</text>
+<path d="M226 155h24" stroke="#8fd3ff" stroke-width="2"/>
+<g>
+<rect x="255" y="95" width="10" height="122" rx="3" fill="#ff5c8a" opacity=".9"/><rect x="270" y="95" width="10" height="122" rx="3" fill="#8fd3ff" opacity=".7"/><rect x="285" y="95" width="10" height="122" rx="3" fill="#ff5c8a" opacity=".5"/><rect x="300" y="95" width="10" height="122" rx="3" fill="#8fd3ff" opacity=".9"/>
+</g>
+<text x="283" y="240" text-anchor="middle" fill="#a9c3dc" font-size="13">vectores</text>
+<path d="M316 155h24" stroke="#8fd3ff" stroke-width="2"/>
+<g>
+<rect x="352" y="70" width="210" height="170" rx="14" fill="#06192c" opacity=".7" transform="translate(10 10)"/>
+<rect x="352" y="70" width="210" height="170" rx="14" fill="#0e2d4d" stroke="#1f456b"/>
+<rect x="368" y="86" width="178" height="40" rx="8" fill="url(#gb)"/><text x="457" y="111" text-anchor="middle" fill="#0a2540" font-weight="700">atención</text>
+<rect x="368" y="134" width="178" height="40" rx="8" fill="#ff5c8a"/><text x="457" y="159" text-anchor="middle" fill="#0a2540" font-weight="700">MLP</text>
+<text x="457" y="200" text-anchor="middle">× N bloques</text>
+<path d="M370 225h174" stroke="#8fd3ff" stroke-opacity=".3"/>
+</g>
+<text x="457" y="265" text-anchor="middle" fill="#a9c3dc" font-size="13">Transformer</text>
+<path d="M567 155h24" stroke="#8fd3ff" stroke-width="2"/>
+<g font-size="14">
+<rect x="600" y="95" width="150" height="22" rx="4" fill="#8fd3ff"/><text x="606" y="111" fill="#0a2540" font-weight="700">␣silla 42%</text>
+<rect x="600" y="125" width="96" height="22" rx="4" fill="#8fd3ff" opacity=".75"/><text x="606" y="141" fill="#0a2540">␣cama 26%</text>
+<rect x="600" y="155" width="60" height="22" rx="4" fill="#8fd3ff" opacity=".55"/><text x="666" y="171">␣mesa 15%</text>
+<rect x="600" y="185" width="30" height="22" rx="4" fill="#8fd3ff" opacity=".35"/><text x="636" y="201">␣alfombra 7%</text>
+</g>
+<text x="680" y="240" text-anchor="middle" fill="#a9c3dc" font-size="13">siguiente token</text>
+</g>
+</svg></div>
+<h3>Tres especializaciones</h3><div class="tarjetas"><a href="infraestructura.html"><b>Infraestructura</b>GPU, redes, paralelismo, clústeres, fallos, inferencia y RL.</a><a href="datos-evals.html"><b>Datos y evaluación</b>Filtrar, deduplicar, mezclar, sintetizar y medir con rigor.</a><a href="research.html"><b>Research y training</b>Escala, ablaciones, arquitecturas, optimizadores y RL.</a></div>
+</section>

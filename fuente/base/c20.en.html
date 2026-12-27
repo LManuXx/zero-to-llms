@@ -1,0 +1,217 @@
+<section class="cap" id="en-c20" data-t="32. Glossary">
+<p class="kicker">Part VI · Practice</p>
+<h2>Glossary</h2>
+<p>The words you'll come across in papers, threads and repositories. Type to filter.</p>
+<label class="kicker" for="gq-en">Search term</label>
+<input autocomplete="off" id="gq-en" placeholder="E.g.: KV cache, LoRA, DiLoCo…" type="search"/>
+<p id="gn-en"></p>
+<dl id="glos-en" class="glos">
+<dt>Ablation</dt><dd>Experiment where you change a single thing to measure its effect.</dd>
+<dt>Activation</dt><dd>Intermediate result of a layer. Also, the non-linear function between layers (ReLU, GELU, SiLU).</dd>
+<dt>Active parameters</dt><dd>In an MoE, the parameters actually used for each token.</dd>
+<dt>Adam / AdamW</dt><dd>Optimizer that adapts each parameter's step using averages of the gradient and its square. AdamW handles weight decay properly.</dd>
+<dt>Agent</dt><dd>An LLM that uses tools (search, run code, call APIs) over several steps to complete a task.</dd>
+<dt>Ai2</dt><dd>Allen Institute for AI: the institute that publishes the Olmo models fully openly.</dd>
+<dt>All-gather / reduce-scatter</dt><dd>Collectives: everyone receives the whole tensor from pieces, or each receives a slice of the sum. An all-reduce is the two in a row.</dd>
+<dt>All-reduce</dt><dd>Collective operation: all nodes sum (or average) a tensor and all receive the result.</dd>
+<dt>Annealing</dt><dd>Final phase of pretraining: the LR goes down and higher-quality data is used.</dd>
+<dt>Argilla</dt><dd>Tool for people to annotate, review or write data.</dd>
+<dt>Attention</dt><dd>Mechanism by which each token combines information from others according to relevance (Q, K, V).</dd>
+<dt>Autograd</dt><dd>System that computes gradients automatically by recording the operations.</dd>
+<dt>Autoregressive</dt><dd>Generating one token at a time, using the previous ones as input.</dd>
+<dt>Backprop (backpropagation)</dt><dd>Computing gradients backwards from the loss with the chain rule.</dd>
+<dt>Bandwidth</dt><dd>How much data per second fits through a connection. At home, upload is usually the limit.</dd>
+<dt>Base (model)</dt><dd>A model after pretraining, not tuned to follow instructions.</dd>
+<dt>Batch</dt><dd>Group of examples processed before a weight update.</dd>
+<dt>Benchmark</dt><dd>Standard set of tests for comparing models.</dd>
+<dt>BF16</dt><dd>16-bit format with FP32's range and less precision. The standard for training.</dd>
+<dt>BOINC</dt><dd>Veteran platform for distributed volunteer computing (SETI@home-style science projects).</dd>
+<dt>Bootstrap</dt><dd>Resampling the data (for example, a benchmark's questions) many times to estimate a confidence interval.</dd>
+<dt>BPE</dt><dd>Byte pair encoding: a tokenization method that merges the most frequent pairs.</dd>
+<dt>Bradley-Terry</dt><dd>A model that turns pairwise comparisons into a score per participant. Used by reward models and Chatbot Arena.</dd>
+<dt>busbw / algbw</dt><dd>nccl-tests bandwidth measures: size over time (algbw) and that value corrected to compare with the hardware (busbw).</dd>
+<dt>Causal mask</dt><dd>Prevents a token from looking at future tokens.</dd>
+<dt>Chain of thought (CoT)</dt><dd>Step-by-step reasoning the model writes before answering.</dd>
+<dt>Chat template</dt><dd>Format with special tokens marking who is speaking in a conversation.</dd>
+<dt>Checkpoint</dt><dd>Saved copy of the weights and optimizer state, so you can resume.</dd>
+<dt>Chinchilla</dt><dd>Paper that set the compute-optimal split at about 20 tokens per parameter.</dd>
+<dt>Chunking</dt><dd>Splitting documents into pieces to index them in a RAG system.</dd>
+<dt>Cohen's kappa</dt><dd>Agreement between two raters minus what would occur by chance.</dd>
+<dt>Common Crawl</dt><dd>Public archive of the web, the basis of almost all pretraining data.</dd>
+<dt>Container</dt><dd>Isolated package with a program and everything it needs, which runs the same on any machine (Docker).</dd>
+<dt>Contamination</dt><dd>When a benchmark's questions are in the training data.</dd>
+<dt>Context (window)</dt><dd>Maximum number of tokens the model can consider at once.</dd>
+<dt>Context parallel (CP)</dt><dd>Splitting a very long sequence across GPUs; keys and values circulate between them.</dd>
+<dt>Continuous batching</dt><dd>Recomposing the inference batch at every step: when a request finishes, another comes in.</dd>
+<dt>cosign</dt><dd>Tool for signing and verifying container images.</dd>
+<dt>Critical batch size</dt><dd>Beyond it, doubling the batch no longer halves the steps needed.</dd>
+<dt>Cross-entropy</dt><dd>Standard LLM loss: −log of the probability given to the correct answer.</dd>
+<dt>CUDA</dt><dd>NVIDIA's platform for programming GPUs.</dd>
+<dt>Curriculum learning</dt><dd>Ordering the training data, for example from easy to hard.</dd>
+<dt>Data parallel (DP / DDP)</dt><dd>Each GPU has a copy of the model and processes different data; gradients are averaged with an all-reduce.</dd>
+<dt>datatrove</dt><dd>Hugging Face library for data pipelines at scale.</dd>
+<dt>DCGM exporter</dt><dd>NVIDIA exporter that publishes the card's metrics for Prometheus.</dd>
+<dt>DCP</dt><dd>torch.distributed.checkpoint: each process saves its shard in parallel, and it can be loaded with a different number of GPUs.</dd>
+<dt>Decode</dt><dd>Token-by-token generation phase. Limited by memory.</dd>
+<dt>Decontamination</dt><dd>Removing from the training data whatever appears in the exams.</dd>
+<dt>Deduplication</dt><dd>Removing repeated or near-identical documents from the data.</dd>
+<dt>Digest</dt><dd>Fingerprint that identifies exactly one version of a container image.</dd>
+<dt>DiLoCo</dt><dd>Distributed training that only syncs every few hundred local steps.</dd>
+<dt>Distillation</dt><dd>Training a small model to imitate a large one.</dd>
+<dt>DisTrO / DeMo</dt><dd>Nous Research methods for compressing communication when training over the internet.</dd>
+<dt>DPO</dt><dd>Direct preference optimization: tuning with preferred/rejected answer pairs without a reward model.</dd>
+<dt>DTensor</dt><dd>A PyTorch tensor split across several processes, the basis of FSDP2 and tensor parallelism.</dd>
+<dt>Embedding</dt><dd>Vector that represents a token (or a text) in the model's space.</dd>
+<dt>Environment (RL)</dt><dd>Package with problems and a way of scoring the answers, for evaluation or reinforcement training.</dd>
+<dt>Epoch</dt><dd>One full pass through all the data.</dd>
+<dt>Error feedback</dt><dd>Accumulating what isn't sent when compressing, to send it later.</dd>
+<dt>Expert parallel (EP)</dt><dd>Splitting an MoE's experts across GPUs; tokens travel with all-to-all.</dd>
+<dt>Fertility</dt><dd>Tokens per word a tokenizer produces in a language.</dd>
+<dt>Fine-tuning</dt><dd>Continuing to train an already trained model on specific data.</dd>
+<dt>FineWeb2</dt><dd>Hugging Face web-text dataset in more than 1,000 languages.</dd>
+<dt>FlashAttention</dt><dd>Attention implementation that minimizes VRAM accesses.</dd>
+<dt>FLOP / FLOPS</dt><dd>Floating-point operation / operations per second.</dd>
+<dt>FP8</dt><dd>8-bit format used for training and inference on recent GPUs.</dd>
+<dt>FSDP / ZeRO</dt><dd>Techniques that split weights, gradients and optimizer state across GPUs.</dd>
+<dt>GGUF</dt><dd>llama.cpp format for quantized models.</dd>
+<dt>Gloo</dt><dd>CPU and TCP communication library included in PyTorch.</dd>
+<dt>GQA</dt><dd>Grouped-query attention: several query heads share K and V. Shrinks the KV cache.</dd>
+<dt>Gradient</dt><dd>Vector of derivatives of the loss with respect to each parameter.</dd>
+<dt>Gradient clipping</dt><dd>Trimming the gradient if its norm exceeds a threshold.</dd>
+<dt>Grafana</dt><dd>Tool for building dashboards with charts from metrics.</dd>
+<dt>GRPO</dt><dd>RL algorithm that compares answers within a group to compute the advantage.</dd>
+<dt>Head</dt><dd>Each of the parallel attentions in a multi-head layer.</dd>
+<dt>Heartbeat</dt><dd>Periodic message a node sends to say it's still alive.</dd>
+<dt>Hole punching</dt><dd>Technique that lets two machines behind different routers talk to each other directly.</dd>
+<dt>Hyperparameter</dt><dd>A value you choose and the model doesn't learn (LR, batch, layers).</dd>
+<dt>IberoBench</dt><dd>Set of exams for Iberian languages built on lm-evaluation-harness.</dd>
+<dt>Idempotent</dt><dd>Doing it twice gives the same result as doing it once.</dd>
+<dt>Inference</dt><dd>Using a trained model to get predictions.</dd>
+<dt>InfiniBand / RDMA</dt><dd>Low-latency network between servers; RDMA allows writing directly into another machine's memory (or its GPU's).</dd>
+<dt>Instruct (model)</dt><dd>A model tuned to follow instructions and hold conversations.</dd>
+<dt>Kernel</dt><dd>Program that runs on the GPU.</dd>
+<dt>KL divergence</dt><dd>Measure of how different two probability distributions are.</dd>
+<dt>Kubernetes</dt><dd>A system for managing containers on a cluster. For training it needs layers such as Kueue or JobSet.</dd>
+<dt>KV cache</dt><dd>Memory holding the K and V of previous tokens during generation.</dd>
+<dt>La Leaderboard</dt><dd>Open leaderboard of models in the varieties of Spanish and the languages of Spain and Latin America.</dd>
+<dt>Latency</dt><dd>Time a message takes to arrive, even a small one.</dd>
+<dt>Learning rate (LR)</dt><dd>Step size in each weight update.</dd>
+<dt>Lease</dt><dd>Temporary assignment of a task to a node, with a deadline. If it expires, the task goes back to the queue.</dd>
+<dt>libp2p</dt><dd>A set of libraries for peer-to-peer networking, with discovery, NAT traversal and relays.</dd>
+<dt>Linear attention / SSM</dt><dd>Layers that summarize everything before in a fixed-size state (Mamba, Gated DeltaNet). Linear cost; combined with full attention in hybrid models.</dd>
+<dt>LLM-as-a-judge</dt><dd>Using a model to score or compare answers. It has position, length and style biases.</dd>
+<dt>lm-evaluation-harness</dt><dd>The standard tool for running exams on language models.</dd>
+<dt>Logits</dt><dd>The model's raw output before softmax: one number per vocabulary token.</dd>
+<dt>LoRA / QLoRA</dt><dd>Fine-tuning by training only small added matrices; QLoRA with the base model in 4 bits.</dd>
+<dt>Loss</dt><dd>Number that measures how badly the model does.</dd>
+<dt>Loss spike</dt><dd>Sudden jump in the loss during training.</dd>
+<dt>LSH</dt><dd>Locality-sensitive hashing: grouping MinHash signatures by bands to find near-duplicates without comparing everything.</dd>
+<dt>Manifest</dt><dd>Index of a dataset: list of shards with size, token count and fingerprint.</dd>
+<dt>McNemar test</dt><dd>A test for comparing two models on the same questions, using only those where they disagree.</dd>
+<dt>MCP</dt><dd>Model Context Protocol: a standard for connecting tools and data to a model.</dd>
+<dt>MFU</dt><dd>Model FLOPs utilization: the percentage of the GPU's peak you actually use.</dd>
+<dt>Mid-training</dt><dd>Intermediate phase with specialized or long-context data.</dd>
+<dt>MinHash</dt><dd>Hashing technique for detecting near-duplicate documents.</dd>
+<dt>Mixed precision</dt><dd>Training with a mix of formats (BF16 for compute, FP32 for the master copy).</dd>
+<dt>MLA</dt><dd>Multi-head latent attention: compresses K and V into a latent vector (DeepSeek).</dd>
+<dt>MLP / feed-forward</dt><dd>Part of each block that processes each token separately.</dd>
+<dt>mmap</dt><dd>Opening a file as if it were memory, without loading it all.</dd>
+<dt>Model collapse</dt><dd>Loss of diversity when each generation of models is trained only on what the previous one generated.</dd>
+<dt>Model merging</dt><dd>Averaging the weights of several models tuned from the same base.</dd>
+<dt>MoE</dt><dd>Mixture of experts: many MLPs and a router that picks a few per token.</dd>
+<dt>Momentum</dt><dd>Running average of past gradients that smooths the updates.</dd>
+<dt>MTP</dt><dd>Multi-token prediction: predicting several future tokens at once.</dd>
+<dt>Muon</dt><dd>Optimizer that orthogonalizes each matrix's update. One momentum buffer instead of two.</dd>
+<dt>nanochat</dt><dd>Karpathy's repository with the full life cycle of a chat model in about 8,000 lines.</dd>
+<dt>NAT</dt><dd>What a home router does to share one IP: it lets connections out but not in.</dd>
+<dt>NCCL</dt><dd>NVIDIA library for communication between GPUs.</dd>
+<dt>NeMo Curator</dt><dd>NVIDIA's GPU-accelerated tool for preparing data at scale.</dd>
+<dt>Node profile</dt><dd>Record of a node's measured capabilities: card, free VRAM, performance, network, hours.</dd>
+<dt>NoPE</dt><dd>Attention layers without explicit position encoding.</dd>
+<dt>NVIDIA Container Toolkit</dt><dd>Software that lets containers use the graphics card.</dd>
+<dt>NVIDIA driver</dt><dd>System module that controls the card. Each CUDA version requires a minimum one.</dd>
+<dt>NVLink / NVSwitch</dt><dd>A very fast direct connection between the GPUs of a server or a rack.</dd>
+<dt>Object storage</dt><dd>Network file storage with an S3-style API (Amazon S3, Cloudflare R2, MinIO…).</dd>
+<dt>On-policy distillation</dt><dd>The student generates and the teacher corrects token by token.</dd>
+<dt>Open weights</dt><dd>A model whose weights are published for download.</dd>
+<dt>Optimizer</dt><dd>Algorithm that updates the weights from the gradients.</dd>
+<dt>Overfitting</dt><dd>Memorizing the training data without generalizing.</dd>
+<dt>μP</dt><dd>A parametrization that keeps the optimal learning rate when model width changes.</dd>
+<dt>PagedAttention</dt><dd>Managing the KV cache in pages, like virtual memory (vLLM).</dd>
+<dt>Parameter server</dt><dd>Central server that receives everyone's data and returns the combined result.</dd>
+<dt>Parquet</dt><dd>Columnar, compressed file format, widely used for text data.</dd>
+<dt>pass@k</dt><dd>Probability of getting it right at least once in k attempts.</dd>
+<dt>pass^k</dt><dd>Probability of succeeding all k times in k attempts. It measures reliability, unlike pass@k.</dd>
+<dt>PCCL</dt><dd>Prime Intellect's communication library designed for training over the internet with nodes joining and leaving.</dd>
+<dt>Perplexity</dt><dd>e raised to the loss: how many tokens the model hesitates between, on average.</dd>
+<dt>Pipeline parallel</dt><dd>Splitting the model's layers across GPUs like an assembly line.</dd>
+<dt>Power limit</dt><dd>The card's power cap. Lowering it saves electricity and heat while losing little performance.</dd>
+<dt>Prefill</dt><dd>Processing the whole prompt at once before generating. Limited by compute.</dd>
+<dt>Prefix caching</dt><dd>Reusing the KV cache of a shared beginning (system prompt, document) across requests.</dd>
+<dt>Pretraining</dt><dd>The main stage: predicting the next token over trillions of tokens.</dd>
+<dt>Prometheus</dt><dd>System for collecting and storing metrics.</dd>
+<dt>Prompt injection</dt><dd>Instructions hidden in content a model processes (a web page, an email) to make it do what it shouldn't.</dd>
+<dt>Pruning</dt><dd>Removing parts of a model (layers, heads, neurons).</dd>
+<dt>Pseudo-gradient</dt><dd>In DiLoCo, the difference in weights after a round of local steps.</dd>
+<dt>Pushgateway</dt><dd>Gateway that receives metrics pushed by machines that can't be queried from outside.</dd>
+<dt>QK-norm</dt><dd>Normalizing queries and keys before attention to avoid instabilities.</dd>
+<dt>Quantization</dt><dd>Representing weights or activations with fewer bits.</dd>
+<dt>Query, Key, Value</dt><dd>The three vectors each token produces in attention.</dd>
+<dt>Rejection sampling</dt><dd>Generating many answers and keeping only those that pass a check.</dd>
+<dt>Relay</dt><dd>Intermediate server that forwards traffic between nodes that can't talk directly.</dd>
+<dt>Rephrasing</dt><dd>Rewriting existing data with an LLM in another format (textbook, questions).</dd>
+<dt>Reranking</dt><dd>Re-ordering a first search's results with a more accurate model.</dd>
+<dt>Residual</dt><dd>Connection that adds a block's input to its output.</dd>
+<dt>Ring all-reduce</dt><dd>Pooling in a ring: each node passes pieces to the next. Nobody is a bottleneck.</dd>
+<dt>RL / RLHF / RLVR</dt><dd>Reinforcement learning; from human feedback; with verifiable rewards.</dd>
+<dt>RMSNorm</dt><dd>Normalization that rescales each vector by its root mean square.</dd>
+<dt>Robust aggregation</dt><dd>Combining what the nodes send with a median or trimmed mean, so one crazy value doesn't drag everything along.</dd>
+<dt>Rollout</dt><dd>An answer generated by the model during RL, to be scored.</dd>
+<dt>Roofline</dt><dd>A model that tells whether an operation is limited by compute or by memory, according to its arithmetic intensity.</dd>
+<dt>RoPE</dt><dd>Position encoding that rotates Q and K according to position.</dd>
+<dt>Router</dt><dd>In an MoE, the small network that chooses which experts each token uses.</dd>
+<dt>SAE (sparse autoencoder)</dt><dd>A network that decomposes a model's activations into many interpretable features, few active at a time.</dd>
+<dt>Scaling law</dt><dd>Predictable relationship between size, data, compute and loss.</dd>
+<dt>Scheduler</dt><dd>Schedule that varies the learning rate during training.</dd>
+<dt>Sequence parallel (SP)</dt><dd>A complement to tensor parallelism: splits along the sequence the parts TP doesn't split.</dd>
+<dt>SFT</dt><dd>Supervised fine-tuning: tuning on instruction-and-answer examples.</dd>
+<dt>SHA-256</dt><dd>Function that computes a file's fingerprint. If a single bit changes, the fingerprint changes.</dd>
+<dt>Shard</dt><dd>A manageable-sized piece of a dataset.</dd>
+<dt>Sliding-window attention</dt><dd>Attention in which each token only looks at the last W. Interleaved with full-attention layers.</dd>
+<dt>Slurm</dt><dd>The usual job scheduler on research clusters (sbatch, srun, squeue).</dd>
+<dt>Softmax</dt><dd>Function that turns logits into probabilities that add up to 1.</dd>
+<dt>SparseLoCo</dt><dd>DiLoCo with top-k compression, quantization and error feedback.</dd>
+<dt>Speculative decoding</dt><dd>A small model proposes tokens and the big one verifies them all at once.</dd>
+<dt>Speedrun</dt><dd>A competition to train a model to a given quality in the shortest possible time.</dd>
+<dt>SSM</dt><dd>State space model: an alternative to attention with a fixed state and linear cost (Mamba).</dd>
+<dt>SwiGLU</dt><dd>Gated activation used in the MLP of almost all LLMs.</dd>
+<dt>Sycophancy</dt><dd>Agreeing with the user even when they are wrong, because human preferences reward it.</dd>
+<dt>Synthetic data</dt><dd>Data generated by another model.</dd>
+<dt>tc netem</dt><dd>Linux tool for simulating latency, loss and low speed on a network.</dd>
+<dt>Temperature</dt><dd>Divides the logits before softmax; controls how risky the sampling is.</dd>
+<dt>Tensor</dt><dd>N-dimensional array; PyTorch's basic structure.</dd>
+<dt>Tensor cores</dt><dd>GPU units specialized in multiplying matrices.</dd>
+<dt>Tensor parallel</dt><dd>Splitting each matrix across several GPUs.</dd>
+<dt>Throttling</dt><dd>When the card lowers its speed because of heat or power.</dd>
+<dt>Tied embeddings</dt><dd>Using the same embedding matrix for input and output.</dd>
+<dt>Token</dt><dd>Piece of text (word, part of a word or symbol) that the model processes.</dd>
+<dt>Tokenizer</dt><dd>Program that turns text into tokens and back.</dd>
+<dt>Top-k / top-p</dt><dd>Sampling methods that limit the candidate tokens.</dd>
+<dt>torchrun</dt><dd>PyTorch's launcher: starts one process per GPU and puts them in touch (rendezvous).</dd>
+<dt>torchtitan</dt><dd>PyTorch platform for training at large scale.</dd>
+<dt>Transformer</dt><dd>Architecture of attention and MLP blocks that LLMs are based on.</dd>
+<dt>TRL</dt><dd>Hugging Face library for fine-tuning, preferences and RL.</dd>
+<dt>Unigram / SentencePiece</dt><dd>A tokenization algorithm that starts from a large vocabulary and prunes it; SentencePiece is the library that popularized it.</dd>
+<dt>Validation</dt><dd>Data set aside to measure whether the model generalizes.</dd>
+<dt>vLLM / SGLang</dt><dd>Open-source inference servers with PagedAttention, continuous batching and prefix caching.</dd>
+<dt>Vocabulary</dt><dd>The set of all possible tokens.</dd>
+<dt>VRAM</dt><dd>The graphics card's memory.</dd>
+<dt>Warmup</dt><dd>Gradual increase of the LR at the start of training.</dd>
+<dt>Watchdog</dt><dd>Timer that treats something as hung if it gets no signal in time.</dd>
+<dt>Weight decay</dt><dd>Shrinking the weights slightly at each step, as regularization.</dd>
+<dt>Weights</dt><dd>The model's learned parameters, saved in a file.</dd>
+<dt>WSD</dt><dd>Warmup-stable-decay: an LR schedule with a long constant stretch.</dd>
+<dt>WSL2</dt><dd>Linux inside Windows, with access to the graphics card.</dd>
+</dl>
+<div class="pie"><button class="lei" data-c="c20">Mark as read</button><a href="#en-c21">Next: Resources to keep going →</a></div>
+</section>

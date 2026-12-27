@@ -1,0 +1,44 @@
+<section class="cap" id="d1" data-t="23. Datos en español: de dónde salen">
+<p class="kicker">Parte IV · Datos y evaluación</p>
+<h2>Datos en español: de dónde salen</h2>
+<div class="corto"><b>En pocas palabras</b>No hay que empezar de cero: ya existen grandes colecciones de texto en español limpias y abiertas. El trabajo es elegirlas, mezclarlas bien y añadir lo que les falta.</div>
+<h3>Texto web en español</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Conjunto</th><th>Qué es</th><th>Por qué interesa</th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">FineWeb2</a> (Hugging Face)</td><td>Texto web de casi 100 copias de Common Crawl en más de 1.000 idiomas: unos 20 TB y 5.000 millones de documentos</td><td>La base más grande y documentada. El español es el subconjunto <code>spa_Latn</code></td></tr>
+<tr><td><a href="https://huggingface.co/datasets/epfml/FineWeb2-HQ">FineWeb2-HQ</a> (EPFL)</td><td>El 10% mejor de FineWeb2 en 20 idiomas, elegido por un clasificador. El español ocupa unos 515 GB</td><td>Rinde como FineWeb2 leyendo muchos menos tokens. Interesante si hay poco cómputo</td></tr>
+<tr><td>Corpus de Salamandra / ALIA (BSC)</td><td>Los datos que usó el Barcelona Supercomputing Center para sus modelos en lenguas de España y Europa</td><td>Mucho cuidado en español y lenguas cooficiales</td></tr>
+<tr><td>Wikipedia en español</td><td>Enciclopedia</td><td>Pequeña, pero de mucha calidad y muy variada</td></tr>
+</tbody></table></div>
+<p>FineWeb2 aporta un truco interesante: en vez de tirar todos los duplicados, «rehidrata» el conjunto. Los documentos que aparecen varias veces en internet (señal de que son populares) se repiten un poco más en el entrenamiento. Sus autores vieron que eso mejora los resultados en idiomas grandes como el español.</p>
+<h3>Lo que no es web</h3>
+<ul>
+<li><b>Código:</b> The Stack v2 y derivados. Aunque el modelo sea para hablar español, el código mejora el razonamiento.</li>
+<li><b>Matemáticas:</b> conjuntos como FineMath. Casi todo está en inglés; traducir una parte es una tarea útil para la cola.</li>
+<li><b>Inglés de calidad:</b> FineWeb-Edu, DCLM o FineWeb-HQ. Un modelo «español-primero» suele llevar también una parte de inglés: hay mucho más contenido técnico de calidad.</li>
+<li><b>Datos sintéticos:</b> Cosmopedia (libros de texto generados por un modelo) y similares. Se pueden generar en español con la cola de tareas.</li>
+<li><b>Conversaciones para el post-entrenamiento:</b> SmolTalk, la mezcla de Tulu 3 o Dolci (los datos de post-entrenamiento de Olmo 3). La comunidad SomosNLP ha publicado datos y pruebas en español.</li>
+</ul>
+<h3>Una mezcla de ejemplo</h3>
+<figure>
+<svg viewBox="0 0 400 200" role="img" aria-label="Mezcla de datos de ejemplo para un modelo español-primero">
+<g class="t"><text x="10" y="36">español web</text><text x="10" y="70">inglés de calidad</text><text x="10" y="104">código</text><text x="10" y="138">matemáticas</text><text x="10" y="172">sintético y otros</text></g>
+<rect x="150" y="22" width="200" height="22" rx="4" class="pk"/><rect x="150" y="56" width="80" height="22" rx="4" class="sk"/><rect x="150" y="90" width="40" height="22" rx="4" class="sk" opacity=".8"/><rect x="150" y="124" width="24" height="22" rx="4" class="sk" opacity=".65"/><rect x="150" y="158" width="20" height="22" rx="4" class="sk" opacity=".5"/>
+<g class="t b"><text x="356" y="38">55%</text><text x="236" y="72">22%</text><text x="196" y="106">11%</text><text x="180" y="140">6%</text><text x="176" y="174">6%</text></g>
+<text x="200" y="196" text-anchor="middle" class="s">proporciones ilustrativas: la buena se encuentra con experimentos</text>
+</svg>
+<figcaption>Un punto de partida razonable. En las últimas fases suele subir la proporción de código, matemáticas y datos de mucha calidad.</figcaption>
+</figure>
+<div class="nota"><b>Importante.</b> Apunta la licencia de cada fuente en el manifiesto. FineWeb2 y FineWeb2-HQ usan ODC-By, pero no todas las fuentes permiten lo mismo, y eso decide qué se puede publicar al final.</div>
+<h3>Lo que falta en español</h3>
+<ul>
+<li>Un clasificador de calidad «educativa» pensado para el español, al estilo de FineWeb-Edu.</li>
+<li>Más matemáticas, código comentado y razonamiento en español.</li>
+<li>Variedad real: textos de México, Argentina, Colombia, Chile, el Caribe… y no solo de España.</li>
+<li>Conversaciones de calidad escritas o revisadas por hablantes nativos.</li>
+</ul>
+<details><summary>Repaso: ¿qué ventaja tiene FineWeb2-HQ si hay poco cómputo?</summary><p>Que ofrece el 10% mejor de FineWeb2: con muchos menos tokens se llega a un resultado parecido.</p></details>
+<details><summary>Repaso: ¿por qué meter inglés y código en un modelo para hablar español?</summary><p>Porque hay mucho contenido técnico de calidad en inglés y el código mejora el razonamiento.</p></details>
+<div class="pie"><button class="lei" data-c="d1">Marcar como leído</button><a href="#d2">Siguiente: Herramientas para preparar datos →</a></div>
+</section>

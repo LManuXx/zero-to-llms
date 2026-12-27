@@ -1,0 +1,85 @@
+<section class="cap" id="en-c5" data-t="11. Inside the GPU: numbers and memory">
+<p class="kicker">Part III · Infrastructure</p>
+<h2>Inside the GPU: numbers and memory</h2>
+<div class="corto"><b>In a nutshell</b>Training uses about 16 bytes per parameter. You almost always run out of memory before you run out of compute. And compute is estimated with a simple formula: 6 × parameters × tokens.</div>
+<h3>How many bits per number</h3>
+<p>Each knob is stored as a number with decimals. More bits means more precision, but more memory and slower.</p>
+<figure>
+<svg aria-label="Sign, exponent and mantissa bits in FP32, BF16, FP16 and FP8" role="img" viewBox="0 0 400 200">
+<g class="t"><text x="10" y="35">FP32</text><text x="10" y="80">BF16</text><text x="10" y="125">FP16</text><text x="10" y="170">FP8</text></g>
+<g>
+<rect class="pk" height="22" width="9" x="70" y="20"></rect><rect class="sk" height="22" width="72" x="80" y="20"></rect><rect fill="#4f7aa3" height="22" width="207" x="153" y="20"></rect>
+<rect class="pk" height="22" width="9" x="70" y="65"></rect><rect class="sk" height="22" width="72" x="80" y="65"></rect><rect fill="#4f7aa3" height="22" width="63" x="153" y="65"></rect>
+<rect class="pk" height="22" width="9" x="70" y="110"></rect><rect class="sk" height="22" width="45" x="80" y="110"></rect><rect fill="#4f7aa3" height="22" width="90" x="126" y="110"></rect>
+<rect class="pk" height="22" width="9" x="70" y="155"></rect><rect class="sk" height="22" width="36" x="80" y="155"></rect><rect fill="#4f7aa3" height="22" width="27" x="117" y="155"></rect>
+</g>
+<g class="s"><text x="366" y="36">4 B</text><text x="222" y="81">2 B</text><text x="222" y="126">2 B</text><text x="150" y="171">1 B</text></g>
+<g class="s"><text x="70" y="196">■ sign</text><text style="fill:var(--sky)" x="150" y="196">■ exponent: range</text><text style="fill:#7fa6cc" x="290" y="196">■ precision</text></g>
+</svg>
+<figcaption>BF16 cuts precision but keeps the same range as FP32. Networks care more about representing very large and very small numbers than about having many decimals.</figcaption>
+</figure>
+<ul>
+<li><b>FP32 (4 bytes):</b> the classic. Used to keep the "master" copy of the weights.</li>
+<li><b>BF16 (2 bytes):</b> the standard for training. Same range as FP32, fewer decimals.</li>
+<li><b>FP8 (1 byte):</b> the most modern option for training on new cards. DeepSeek-V3 used it.</li>
+<li><b>INT8 and INT4 (1 and half a byte):</b> for using an already trained model. Takes up much less.</li>
+</ul>
+<h3>Why training takes so much memory</h3>
+<p>For each knob in the model, five things have to be stored during training:</p>
+<figure>
+<svg aria-label="16-bytes-per-parameter bar split into five parts" role="img" viewBox="0 0 400 140">
+<rect class="sk" height="44" width="47" x="10" y="30"></rect><rect class="sk" height="44" opacity=".7" width="47" x="57" y="30"></rect>
+<rect fill="#4f7aa3" height="44" width="95" x="104" y="30"></rect><rect class="pk" height="44" opacity=".8" width="95" x="199" y="30"></rect><rect class="pk" height="44" width="95" x="294" y="30"></rect>
+<g class="t b" style="fill:var(--bg)" text-anchor="middle"><text x="33" y="57">2</text><text x="80" y="57">2</text><text style="fill:var(--ink)" x="151" y="57">4</text><text x="246" y="57">4</text><text x="341" y="57">4</text></g>
+<g class="s" text-anchor="middle"><text x="33" y="94">weight</text><text x="80" y="94">gradient</text><text x="151" y="94">FP32 copy</text><text x="246" y="94">Adam 1</text><text x="341" y="94">Adam 2</text></g>
+<text class="t b" text-anchor="middle" x="200" y="20">16 bytes per knob (+ activations)</text>
+<text class="s" text-anchor="middle" x="200" y="128">using the model only needs the first piece: 2 bytes</text>
+</svg>
+<figcaption>That's why training needs about 8 times more memory than using the model, and that's before counting activations.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Model size</th><th>To train</th><th>To use (BF16)</th><th>To use (INT4)</th></tr></thead>
+<tbody>
+<tr><td>125 million</td><td>2 GB</td><td>0.25 GB</td><td>0.07 GB</td></tr>
+<tr><td>500 million</td><td>8 GB</td><td>1 GB</td><td>0.3 GB</td></tr>
+<tr><td>1 billion</td><td>16 GB</td><td>2 GB</td><td>0.6 GB</td></tr>
+<tr><td>3 billion</td><td>48 GB</td><td>6 GB</td><td>1.7 GB</td></tr>
+</tbody></table></div>
+<p>And then there are the <b>activations</b>, which depend on how much text you feed in at once. Bottom line: a 16 GB card comfortably trains a model of about 500 million. With tricks, up to 1 billion.</p>
+<p>The most common tricks:</p>
+<ul>
+<li><b>Recompute instead of storing</b> (activation checkpointing): you don't keep the activations and recompute them when needed. About 30% more time, but much less memory.</li>
+<li><b>8-bit optimizer</b> or <b>Muon</b>: fewer extra numbers per knob.</li>
+<li><b>Spread memory across several cards</b> (chapter [[c15]]).</li>
+</ul>
+<h3>How much compute is needed</h3>
+<p>There's a rule everyone uses:</p>
+<div class="f">operaciones ≈ 6 × parámetros × tokens</div>
+<p>For each knob and each piece of text, about 6 operations are done: 2 on the way forward and 4 on the way back. A 1-billion-parameter model reading a trillion tokens is 6 × 10²¹ operations. A 6 followed by 21 zeros.</p>
+<p>Graphics cards are measured in <b>TFLOPS</b>: trillions of operations per second. But they never reach the number on the box. The percentage you actually get is called <b>MFU</b>. In a well-run data centre, 35–50%. On home cards connected over the internet, less.</p>
+<pre><code>def days(params, tokens, gpus, real_tflops):
+    operations = 6 * params * tokens
+    per_day = gpus * real_tflops * 1e12 * 86400
+    return operations / per_day
+
+print(days(1e9, 1e12, 150, 20))   # 1B, 1T tokens, 150 GPUs → about 23 days</code></pre>
+<h3>Inside the graphics card</h3>
+<p>A GPU has thousands of simple cores that all do the same thing at once on different data. It also has <b>tensor cores</b>: special circuits for multiplying blocks of matrices. That's where almost all the power comes from.</p>
+<p>The problem is almost never computing: it's <b>fetching the data</b> from memory fast enough.</p>
+<figure>
+<svg aria-label="GPU memory hierarchy, from fastest and smallest to slowest and largest" role="img" viewBox="0 0 400 210">
+<g text-anchor="middle">
+<rect class="pk" height="32" rx="6" width="100" x="150" y="10"></rect><text class="t b" style="fill:var(--bg)" x="200" y="31">registers</text>
+<rect class="pk" height="32" opacity=".75" rx="6" width="170" x="115" y="48"></rect><text class="t b" style="fill:var(--bg)" x="200" y="69">shared memory</text>
+<rect class="sk" height="32" opacity=".9" rx="6" width="240" x="80" y="86"></rect><text class="t b" style="fill:var(--bg)" x="200" y="107">L2 cache</text>
+<rect class="sk" height="32" opacity=".65" rx="6" width="310" x="45" y="124"></rect><text class="t b" style="fill:var(--bg)" x="200" y="145">VRAM (8–32 GB at home)</text>
+<rect fill="#4f7aa3" height="32" rx="6" width="380" x="10" y="162"></rect><text class="t b" x="200" y="183">PC RAM, over PCIe</text>
+</g>
+<text class="s" text-anchor="end" x="395" y="30">fast</text><text class="s" text-anchor="end" x="395" y="208">slow and big</text>
+</svg>
+<figcaption>Each step down is much bigger and much slower. Optimizing means keeping data at the top as long as possible.</figcaption>
+</figure>
+<p>FlashAttention, the best-known LLM optimization, doesn't save a single operation: it saves trips to VRAM.</p><details><summary>Review: how much memory do you need to train a 500-million-parameter model with AdamW?</summary><p>About 8 GB (500 million × 16 bytes), plus activations.</p></details>
+<details><summary>Review: how many operations does it take to train 500 million parameters on 200 billion tokens?</summary><p>6 × 500 million × 200 billion = 6 × 10²⁰.</p></details>
+<div class="pie"><button class="lei" data-c="c5">Mark as read</button><a href="#en-i2">Next: The node: a graphics card in someone's home →</a></div>
+</section>
